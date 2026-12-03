@@ -44,7 +44,9 @@ You can lose your session at any moment (usage limit, crash, the owner switching
 - **At the end**, the tree must be clean (`git status` shows nothing of yours), the ledger must say
   where things stand, and "In progress" must say "Nothing" or describe exactly what is left.
 - Sign the ledger line with the tool and model you are (for example `Codex / gpt-x`, `Gemini CLI`,
-  `Claude Code / Sonnet`), and use your own name in the commit trailer. Do not copy another model's.
+  `Claude Code / Sonnet`). **Commits carry no AI trailer** (no `Co-Authored-By` naming a tool or
+  model; the owner's ruling of 2026-12-03, so that only the owner is listed as a contributor). The
+  ledger line is where the tool and model are named.
 
 ## Picking up someone else's unfinished work
 

@@ -111,7 +111,7 @@ The work must survive a change of tool (Claude Code, Codex, Gemini CLI, Grok, An
 - **Start:** `scripts/plan.sh start` (next task, unfinished work, uncommitted changes, last commits).
 - **During:** commit every time a step's tests pass. Before a long step, write an "In progress" note in the ledger and commit it.
 - **End, or when cut off:** clean tree, ledger current, "In progress" exact. The rules for picking up another agent's unfinished work are in `AGENTS.md`; the short form is: read the note and the last commits; if uncommitted changes pass `check.sh` and clearly belong to the task, continue; otherwise stash them with a named stash, note it, and redo from the last commit. Never discard, never rewrite history.
-- **Sign your work:** the ledger line and the commit trailer name the tool and model that did it.
+- **Sign your work:** the ledger line names the tool and model that did it. Commits carry no AI trailer (no `Co-Authored-By` for a tool or model; the owner's ruling of 2026-12-03).
 - **Tool-neutral commands only:** `bash`, `python3`, `cargo`, `git`. Nothing in the plan may need a feature of one agent tool.
 
 ### 2.9 Which model may do what
