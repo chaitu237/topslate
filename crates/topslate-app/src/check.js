@@ -74,6 +74,24 @@
       found.sample = document.body.innerText.slice(0, 160).replace(/\n+/g, ' | ');
       out[id] = found;
     }
+    // Panels a screen opens (the Studio's Export): opened by their button, audited, and closed.
+    for (const p of (cfg.panels || [])) {
+      const nav = document.getElementById('nav-' + p.screen);
+      if (!nav) { out[p.id] = { missing_nav: true }; continue; }
+      nav.click();
+      await wait(800);
+      const opener = document.getElementById(p.open);
+      if (!opener || opener.disabled) { out[p.id] = { missing_open: true }; continue; }
+      opener.click();
+      await wait(800);
+      const found = audit();
+      found.dialog = !!document.querySelector('[role=dialog]');
+      const closer = document.getElementById(p.close);
+      if (closer) closer.click();
+      await wait(400);
+      found.closed = !document.querySelector('[role=dialog]');
+      out[p.id] = found;
+    }
     const opened = await palette();
     dioxus.send({ screens: out, palette: opened });
   }

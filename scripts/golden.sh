@@ -205,7 +205,14 @@ except Exception:
     door = {}
 case("E2 the app's door refuses an unapproved spend, shows the price, and makes nothing",
      p.returncode == 0 and door.get("needs_yes") is True and door.get("estimate_micros", 0) > 0 and door.get("jobs_after") == 0,
-     f"{door}")
+     f"{ {k: door.get(k) for k in ('needs_yes', 'estimate_micros', 'jobs_after')} }")
+# E18. The app's door writes a project in two sizes through the program's own render: each file is
+# written with its caption files and passes every check the command line makes.
+exported = door.get("export", [])
+case("E18 the app's door exports two sizes, each with its captions and every check passed",
+     [e.get("size") for e in exported] == ["draft-360", "draft-360-vertical"]
+     and all(e.get("passed") is True and e.get("checks", 0) >= 4 and e.get("bytes", 0) > 0 and e.get("captions") == 2 for e in exported),
+     f"{exported}")
 
 # E6. Every screen of the desktop app can be used by keyboard and read by a screen reader: each has
 # one heading, one main area, a labelled navigation, no control without a name, and the settings
@@ -255,16 +262,20 @@ def screen_ok(name, names):
     a = audit.get(name, {})
     return (a.get("h1") == 1 and a.get("main") == 1 and a.get("nav") == 1 and a.get("unnamed") == []
             and all(n in a.get("names", []) for n in names) and a.get("focus_style") is True)
-case("E6 every screen (Queue included) has a heading, a main area, a labelled nav and no unnamed control",
+case("E6 every screen (Queue and the Export panel included) has a heading, a main area, a labelled nav and no unnamed control",
      all(screen_ok(n, ns) for n, ns in [("home", ["Describe your video", "Create", "Idea to a finished video", "Tall 9:16", "AI writer (priced)", "Hindi", "Gemini (priced)"]),
                                           ("welcome", ["Gemini key", "Keep the key", "Try it with no key"]),
-                                          ("studio", ["Play", "Position in the video", "Scenes", "Split at playhead", "Shorter", "Delete scene"]),
+                                          ("studio", ["Play", "Position in the video", "Scenes", "Split at playhead", "Shorter", "Delete scene", "Export"]),
+                                          # The Export panel, opened from the Studio (E18): its sizes, copying, the hand-off.
+                                          ("studio-export", ["landscape-1080 · 1920×1080", "sharechat-vertical · 1080×1920", "Copy without redrawing, where the footage allows", "Write the video", "Hand off to another editor", "Close"]),
                                           ("generate", ["Picture", "Describe the picture", f"Placeholder {BRAND} · Free", "Show in Finder"]),
                                           ("models", ["All", "Pictures", "Video", "Check Placeholder", "Check Gemini"]),
                                           ("settings", ["Check again", "Gemini key"]),
                                           ("queue", ["Check again", "Continue"])])
      # The unfinished run's box is named by the price to type, so a screen reader says what to type.
-     and any(re.fullmatch(r"Type \$[0-9]+\.[0-9]+ to approve it", n) for n in audit.get("queue", {}).get("names", [])),
+     and any(re.fullmatch(r"Type \$[0-9]+\.[0-9]+ to approve it", n) for n in audit.get("queue", {}).get("names", []))
+     # The Export panel opens as a dialog from the Studio and closes again.
+     and audit.get("studio-export", {}).get("dialog") is True and audit.get("studio-export", {}).get("closed") is True,
      f"{ {k: (v.get('interactive'), v.get('unnamed')) for k, v in audit.items()} }")
 case("E6 the settings screen shows the health checks in words (not still waiting)",
      audit.get("settings", {}).get("settled_ms", 99999) < 15000 and audit.get("settings", {}).get("text", 0) > 600,

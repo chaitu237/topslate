@@ -293,3 +293,16 @@ table.jobs { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.jobs th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
 table.jobs td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
 table.jobs tr.open td { color: var(--warm); }
+
+/* The Export panel (E18). */
+.export-panel { width: min(640px, 94vw); max-height: 80vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.export-panel h2 { margin: 0; font-size: 18px; }
+.export-panel h3 { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.export-panel fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.export-panel label.option { display: flex; align-items: flex-start; gap: 8px; min-height: 28px; cursor: pointer; }
+.export-panel label.option small { display: block; color: var(--muted); }
+.export-panel .result { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.export-panel .result ul { list-style: none; margin: 6px 0; padding: 0; }
+.export-panel .result li.bad { color: var(--danger); }
+.export-panel .result li.ok { color: var(--ok); }
+.export-panel .actions { display: flex; gap: 8px; flex-wrap: wrap; }

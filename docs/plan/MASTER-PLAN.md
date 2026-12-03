@@ -185,7 +185,7 @@ TOPSLATE_FFMPEG_DIR=$PWD/tools/ffmpeg/out/bin target/release/topslate run <spec>
 
 ## Part 5. The phases
 
-Order: **A → B → C → I → F → D → E → J → G → H** (updated 2026-11-13 after `A8`: Hindi and Marathi cloud samples fell below bar, so Phase F moved ahead of Phase D; original order was `A → B → C → I → D → E → F → J → G → H`; I and J are the agent harness and the operator, added 2026-11-12; their tasks are in `ROADMAP-6-MONTHS.md` section 4, which also holds the week-by-week schedule; documents due at each phase exit are in `DOCS-PLAN.md` section 9). Each phase ends with an exit test and an owner yes. The first task of Phases D, E, F, G and H is to write that phase's detailed task list in this same format and get it approved; the tasks listed for them here are the required content and the exit tests are fixed.
+Order: **A → B → C → I → F → D → E → H, first release → K → L → N → M → J → G → H, second release** (revised 2026-12-03 with the owner's approval, ledger Question 64; the reasons are in `SCOPE-PROPOSAL-2026-12-03.md`. Before that the order was A → B → C → I → F → D → E → J → G → H, updated 2026-11-13 after `A8`: Hindi and Marathi cloud samples fell below bar, so Phase F moved ahead of Phase D; original order was `A → B → C → I → D → E → F → J → G → H`; I and J are the agent harness and the operator, added 2026-11-12; their tasks are in `ROADMAP-6-MONTHS.md` section 4, which also holds the week-by-week schedule; documents due at each phase exit are in `DOCS-PLAN.md` section 9). Each phase ends with an exit test and an owner yes. The first task of Phases D, E, F, G and H is to write that phase's detailed task list in this same format and get it approved; the tasks listed for them here are the required content and the exit tests are fixed.
 
 ### Phase A. Finish trust
 
@@ -289,7 +289,7 @@ Order: **A → B → C → I → F → D → E → J → G → H** (updated 2026
 
 **C6b. OpenAI-compatible text provider.** Size M. One adapter for any endpoint that speaks that protocol, cloud or a local server. Recorded fixtures, contract tests, prices as data. Write `docs/dev/adding-a-provider.md` from this task.
 
-**C6c. One picture aggregator.** Size L. **Owner chooses which and approves a spend limit.** Same recipe.
+**C6c. One aggregator for pictures and short AI video clips** (widened 2026-12-03, Question 64). Size L. **Owner chooses which and approves a spend limit.** Same recipe, through E12b's async jobs for video. *First step:* re-read the candidate services' own pages (models, prices, terms, whether output may be used commercially) and bring the owner a comparison; nothing is chosen from memory. *Test first:* against a fake server, a video job is priced before it runs, refused without an approval, survives a restart while waiting, and lands on the Studio timeline as a clip; a model with no price on file cannot run. *Measure:* one real 5-second clip, priced first, its bill equal to the estimate (owner's yes).
 
 **C8. Publish the spec.** Size M. `spec/` with the written format, a JSON Schema, five examples (including Hindi and Marathi) and `topslate spec check`. Old files must always open.
 
@@ -528,6 +528,47 @@ owner's part) in the ledger entry when it starts, as the plan's rule 2.2 require
 
 Older order, kept for the record: E1a, E1b, E2, E6, E3a, E4, E3b, E3c, E3f, E3d, E3e, E5, E7, E8.
 
+**REVISED 2026-12-03 (the owner approved ledger Question 64; reasons in `SCOPE-PROPOSAL-2026-12-03.md`).** New order after E17: E18, **E22**, **E25**, C6c (widened to video clips, once the owner has chosen a service; until then it stays waiting), **E23**, E19, E20, E21, E7, E8. E24 belongs to the first release (Phase H). The new tasks:
+
+**E22.** Checks on GitHub for every push and pull request (S)
+
+- **Do:** a GitHub Actions workflow on a macOS runner: formatting, lints, `cargo deny`, and the tests
+  that do not need the media helper; the FFmpeg helper built once and cached; a "checks" badge in the
+  README. Pull requests from forks run with no secrets.
+- **Test first:** a pull request that breaks formatting is marked failed; one that does not is marked
+  passed (shown on a test branch, both results recorded).
+- **Measure:** minutes per run (free for public repositories; recorded).
+- **Owner's part:** a yes for the workflow file (it runs on GitHub's machines).
+
+**E25.** Tests never write to a person's own folders (S)
+
+- **Do:** every place a test reaches the data folder, the projects folder, the spending file or the
+  Keychain goes through a setting the test points at a temporary folder.
+- **Test first:** a check that runs the whole test suite with `HOME` pointed at an empty temporary
+  folder and fails if anything appears under the real one's `Library/Application Support/TopSlate`
+  (the Parler `sidecar.py` write is the known case).
+- **Owner's part:** none.
+
+**E23.** A Mac app anyone can download (M)
+
+- **Do:** each release builds the app with `dx bundle`, puts the FFmpeg helper inside it, and
+  attaches an unsigned `.dmg` to a GitHub Release, with the steps to open an unsigned app written on
+  the release page. Signing and notarising stay in H1 (they need an Apple developer account).
+- **Test first:** on a clean user account on this Mac, the downloaded `.dmg` opens, the app starts,
+  and the stand-in video is made with no Rust and no build.
+- **Measure:** the download's size, and the time from download to the first video.
+- **Owner's part:** a yes for each release (a release is a publication).
+
+**E24.** The open benchmark, first public version (M)
+
+- **Do:** turn `bench/` into a page anyone can reproduce: cost per finished minute, time to the first
+  video, time and cost of a one-line change, caption timing accuracy, loudness, memory, with the
+  machine, date and method of every row. Our own numbers first; other tools only where their output
+  was measured on the same machine.
+- **Test first:** `bench/run.py --check` fails when a row has no machine, date, method or source.
+- **Owner's part:** a yes before any other tool's numbers are published.
+
+
 **E1a. The preview feeder (no window).** Size M.
 - *Do:* new crate `topslate-app` (its library has no Dioxus in it): a feeder that, for a project and a time, hands over a 960×540 frame from the one frame function, plays a range at 24 frames a second, and records every frame's time. Footage scenes come from a proxy when the file has one (D1). The safe-zone guides can be switched on.
 - *Test first:* the same bytes as the render's frame at that time; 24 frames a second sustained for ten seconds on the seed project with no frame slower than 41 ms (measured, with no window); a footage scene scrubs to any time in 100 ms or less; a time past the end gives the last frame, never a panic.
@@ -694,6 +735,7 @@ Tasks (K0 writes the detailed list):
 - K2 **mixed-language recognition** (idea 3), each word kept in the script it was said in;
 - K3 **translation** of a script, with a native reader's check;
 - K4 **dubbing in your own voice** (idea 1), cloned only from the creator's own recording, with consent recorded in the project; a local model behind the sidecar protocol, its licence read first.
+- K6 **Arabic, Chinese, Japanese and Korean scripts** (added 2026-12-03, Question 64): Noto fonts for the four scripts (pinned and checked by SHA-256, like A7); caption line   breaking for languages without spaces; right-to-left layout for Arabic (captions and callouts);   reading speeds per script in `data/captions.toml`, marked "not yet calibrated by a reader".; **Test first:** one-line scripts in each language: today refused with the characters named; after,   drawn, with Arabic read right to left (checked on images).; **Measure:** the program's size (GS10's 25 MB limit) and render speed with the new fonts.; **Owner's part:** a yes for the font downloads; a native reader for each language before the   README calls it "checked".
 
 ### Phase L. Trust: sources, safety and versions
 
@@ -739,6 +781,14 @@ Tasks (M0 writes the detailed list):
 - M6 **fix a word in your own voice** (idea 4), with the K4 consent rule.
 
 ### Phase H. Release
+
+**Split in two (2026-12-03, the owner approved ledger Question 64).** **First release, right after Phase E:**
+E23's downloadable app (unsigned), the docs and gallery (H4) and launch kit (H7), the software bill of materials (H5), the
+open benchmark's first version (E24, toward H9), and the Linux headless build (H2, moved forward so contributors on Linux can
+build and test). Its first task, H0, lists it in detail for the owner's approval. **Second release, after Phases K, L, N, M, J
+and G:** signing and notarisation (H1, needs the owner's Apple developer account), Windows (H3), the legal review (H6), the
+leaderboard and report (rest of H9), the presentation (H10) and the documentation set (H11); its list is task H12. The exit
+test below is the second release's; the first release's exit test is set in H0.
 
 **Goal:** the public can install and trust it. **Exit test:** a signed, notarised Mac build installs on a clean machine; a Linux headless build passes `check.sh` and `golden.sh`; software bill of materials published; `SECURITY.md` present; the owner approves going public.
 

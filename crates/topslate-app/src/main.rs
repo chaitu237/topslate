@@ -21,6 +21,9 @@ use topslate_media::Ffmpeg;
 use topslate_media::Picture;
 use topslate_render::{CpuCompositor, NoFootage, PictureSource, RenderError};
 
+mod export_panel;
+use export_panel::ExportPanel;
+
 const STRINGS: &str = include_str!("../../../data/ui/en.toml");
 const THEME: &str = include_str!("../../../data/ui/theme.css");
 const PAGE: &str = include_str!("page.js");
@@ -498,6 +501,10 @@ fn main() {
 #[derive(Copy, Clone)]
 struct PaletteOpen(Signal<bool>);
 
+/// Whether the Studio's Export panel is open (its button, or Cmd-E while the Studio shows).
+#[derive(Clone, Copy)]
+struct ExportOpen(Signal<bool>);
+
 /// Whether the welcome is still to be done. Asked once, at the start: asking it on every redraw
 /// would read the Keychain each time.
 #[derive(Copy, Clone)]
@@ -752,6 +759,8 @@ fn app() -> Element {
     }
     let mut palette = use_signal(|| false);
     use_context_provider(|| PaletteOpen(palette));
+    let mut export_open = use_signal(|| false);
+    use_context_provider(|| ExportOpen(export_open));
     use_effect(move || {
         // Cmd-K (or Ctrl-K) opens the command palette from anywhere. The page remembers what had
         // the focus, so closing the palette gives it back.
@@ -762,10 +771,22 @@ fn app() -> Element {
                  window.__before = document.activeElement;\
                  dioxus.send('palette');\
                }\
+               if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {\
+                 e.preventDefault();\
+                 window.__before = document.activeElement;\
+                 dioxus.send('export');\
+               }\
              });",
         );
         spawn(async move {
-            while keys.recv::<String>().await.is_ok() {
+            while let Ok(key) = keys.recv::<String>().await {
+                if key == "export" {
+                    // Cmd-E exports the project the Studio shows; elsewhere there is nothing to export.
+                    if *screen.read() == Screen::Studio {
+                        export_open.set(true);
+                    }
+                    continue;
+                }
                 let open = *palette.read();
                 palette.set(!open);
             }
@@ -785,6 +806,7 @@ fn app() -> Element {
         let config = serde_json::json!({
             "screens": ["home", "welcome", "studio", "generate", "models", "settings", "queue"],
             "loading": [text("settings", "loading"), text("queue", "loading")],
+            "panels": [{"screen": "studio", "open": "open-export", "close": "close-export", "id": "studio-export"}],
         });
         let mut run = document::eval(&format!("({CHECK})({config})"));
         spawn(async move {
@@ -2121,10 +2143,15 @@ fn StudioOpen(opened: Opened) -> Element {
     };
     let title = source.title().to_string();
     let has_dir = opened.dir.is_some();
+    let mut export_open = use_context::<ExportOpen>().0;
+    let export_dir = opened.dir.clone();
 
     rsx! {
         main { class: "studio",
             h1 { class: "visually-hidden", {text("studio", "heading")} }
+            if *export_open.read() && let Some(dir) = export_dir.clone() {
+                ExportPanel { dir, open: export_open }
+            }
             section { class: "side", "aria-label": text("studio", "panel_label"),
                 div { class: "tabs",
                     button { r#type: "button", class: "tab", "aria-pressed": "true", {text("studio", "tab_scenes")} }
@@ -2255,6 +2282,15 @@ fn StudioOpen(opened: Opened) -> Element {
                             p { key: "{n}", class: if blocking { "problem bad" } else { "problem warn" }, "{message}" }
                         }
                     }
+                }
+                button {
+                    r#type: "button",
+                    id: "open-export",
+                    class: "btn",
+                    disabled: !has_dir,
+                    title: "⌘E",
+                    onclick: move |_| export_open.set(true),
+                    {text("export", "open")}
                 }
                 p { class: "muted note", {text("studio", "read_only")} }
             }

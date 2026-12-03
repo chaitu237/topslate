@@ -40,7 +40,9 @@ const TERMINAL_ONLY: [&str; 6] = [
 /// The ending of a project folder's name (`brand.toml`).
 const PROJECT_EXTENSION: &str = topslate_brand::PROJECT_EXTENSION;
 
+mod export;
 mod queue;
+pub use export::{ExportCheck, ExportChoice, Exported};
 pub use queue::{
     CostBoard, JobShown, LeftToMake, ProjectSpending, Queue, QueueItem, Spending, StoppedRun,
 };

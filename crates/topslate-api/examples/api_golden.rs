@@ -1,6 +1,8 @@
 //! `api_golden STUDIO SPEC`: makes a project with the program, asks the door to run a priced
-//! `generate` with no approval, and prints what came back as one line of JSON. It is the measurement
-//! behind golden case E2: the door stops the spend, shows the price, and spends nothing.
+//! `generate` with no approval, then makes the free stand-ins and asks the door to export two sizes,
+//! and prints what came back as one line of JSON. It is the measurement behind golden cases E2 (the
+//! door stops the spend, shows the price, and spends nothing) and E18 (the door writes each size
+//! with the command line's checks).
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -34,13 +36,21 @@ fn main() {
         Answer::NeedsYes { estimate, .. } => (true, estimate.0),
         _ => (false, 0),
     };
-    let jobs = match api.run("status", &[dir], None) {
+    let jobs = match api.run("status", std::slice::from_ref(&dir), None) {
         Ok(Answer::Done(status)) => status["jobs"].as_array().map_or(0, Vec::len),
         _ => usize::MAX,
+    };
+    let made = api.run("generate", &[dir.clone(), "--stand-in".into()], None);
+    let export = match (made, api.export(&project, &["draft-360".into(), "draft-360-vertical".into()], false, |_| {})) {
+        (Ok(Answer::Done(_)), Ok(written)) => written
+            .iter()
+            .map(|w| json!({"size": w.size, "passed": w.passed, "checks": w.checks.len(), "bytes": w.bytes, "captions": w.captions.len()}))
+            .collect::<Vec<_>>(),
+        (made, written) => vec![json!({"error": format!("{made:?} {written:?}")})],
     };
     let _ = std::fs::remove_dir_all(&folder);
     println!(
         "{}",
-        json!({ "needs_yes": needs_yes, "estimate_micros": estimate, "jobs_after": jobs })
+        json!({ "needs_yes": needs_yes, "estimate_micros": estimate, "jobs_after": jobs, "export": export })
     );
 }

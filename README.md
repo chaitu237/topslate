@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/chaitu237/topslate/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/chaitu237/topslate/actions/workflows/checks.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-7b7bff"></a>
   <img alt="Platform: macOS on Apple silicon" src="https://img.shields.io/badge/macOS-Apple%20silicon-1a1c26">
   <img alt="Written in Rust, no unsafe code" src="https://img.shields.io/badge/Rust-no%20unsafe-ffb454">

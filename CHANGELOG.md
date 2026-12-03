@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
   terminal made from real output; a social card; `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CITATION.cff`;
   and a launch plan with ready-to-post text in `docs/launch/`.
 
+- **Export from the app (E18, 2026-12-03):** the Studio's Export panel (button or Cmd-E) writes the
+  project in any of the sizes in `data/presets.toml`, with every check in words, copy without
+  redrawing where the footage allows, and an OTIO or EDL hand-off to another editor.
+
 ### Changed
 
 - **Renamed to TopSlate (2026-12-03).** The command is `topslate`, project folders end in `.topslate`, the
