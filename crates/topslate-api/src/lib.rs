@@ -698,6 +698,8 @@ pub struct Api {
     data_dir: Option<PathBuf>,
     /// The day's spending file the program writes. Default: the program's own.
     ledger_file: Option<PathBuf>,
+    /// Where projects go. Default: `~/Movies/<the product's name>`.
+    projects_folder: Option<PathBuf>,
 }
 
 impl std::fmt::Debug for Api {
@@ -716,6 +718,7 @@ impl Api {
             secrets: None,
             data_dir: None,
             ledger_file: None,
+            projects_folder: None,
         }
     }
 
@@ -1277,8 +1280,17 @@ impl Api {
         Some(format!("data:image/png;base64,{}", base64(&bytes)))
     }
 
-    /// Where projects go by default: `~/Movies/<the product's name>`.
+    /// Where projects go (a check uses its own folder, so it never reads a person's projects).
+    pub fn with_projects_folder(mut self, dir: PathBuf) -> Api {
+        self.projects_folder = Some(dir);
+        self
+    }
+
+    /// Where projects go: the folder set, or by default `~/Movies/<the product's name>`.
     pub fn projects_folder(&self) -> PathBuf {
+        if let Some(dir) = &self.projects_folder {
+            return dir.clone();
+        }
         let home = std::env::var_os("HOME")
             .map(PathBuf::from)
             .unwrap_or_default();

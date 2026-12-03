@@ -65,7 +65,8 @@
       // The screen draws and its own checks come back: wait until the loading words are gone.
       const began = Date.now();
       await wait(600);
-      while (document.body.innerText.includes(cfg.loading) && Date.now() - began < 20000) await wait(200);
+      const loading = [].concat(cfg.loading);
+      while (loading.some(function (t) { return document.body.innerText.includes(t); }) && Date.now() - began < 20000) await wait(200);
       const found = audit();
       found.current = document.querySelector('nav [aria-current="page"]') ? document.querySelector('nav [aria-current="page"]').id : null;
       found.settled_ms = Date.now() - began;

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="TopSlate: script in, finished video out, price first">
+  <title>TopSlate: script in, finished video out, price first</title>
+  <style>
+    .t  { font-family: -apple-system, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .name { font-size: 84px; font-weight: 800; fill: #e9eaf2; letter-spacing: -2px; }
+    .tag  { font-size: 30px; font-weight: 500; fill: #9a9db0; }
+    .chip { font-size: 19px; font-weight: 600; }
+    .clap { transform-origin: 268px 128px; animation: clap 4s ease-in-out infinite; }
+    .fade1 { opacity: 0; animation: up 0.8s ease-out 0.3s forwards; }
+    .fade2 { opacity: 0; animation: up 0.8s ease-out 0.9s forwards; }
+    .fade3 { opacity: 0; animation: up 0.8s ease-out 1.5s forwards; }
+    .pulse { animation: pulse 2.4s ease-in-out 2s infinite; }
+    .scan  { animation: scan 6s linear infinite; }
+    @keyframes clap { 0%, 55%, 100% { transform: rotate(-16deg); } 62% { transform: rotate(0deg); } 70% { transform: rotate(-16deg); } }
+    @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes scan { from { transform: translateX(-400px); } to { transform: translateX(1400px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .clap, .pulse, .scan { animation: none; }
+      .fade1, .fade2, .fade3 { animation: none; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="0.22" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#7b7bff" stop-opacity="0.35"/>
+      <stop offset="0.55" stop-color="#7b7bff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#0f1015" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b8bff"/>
+      <stop offset="1" stop-color="#5a5ae6"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1280" height="360" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="360" fill="#0f1015"/>
+    <rect width="1280" height="360" fill="url(#glow)"/>
+    <rect class="scan" x="0" y="0" width="300" height="360" fill="url(#beam)"/>
+    <!-- a strip of film frames along the bottom -->
+    <g fill="#1a1c26">
+      <rect x="0" y="330" width="1280" height="30"/>
+    </g>
+    <g fill="#0f1015">
+      <rect x="20" y="338" width="22" height="14" rx="3"/><rect x="70" y="338" width="22" height="14" rx="3"/>
+      <rect x="120" y="338" width="22" height="14" rx="3"/><rect x="170" y="338" width="22" height="14" rx="3"/>
+      <rect x="220" y="338" width="22" height="14" rx="3"/><rect x="270" y="338" width="22" height="14" rx="3"/>
+      <rect x="320" y="338" width="22" height="14" rx="3"/><rect x="370" y="338" width="22" height="14" rx="3"/>
+      <rect x="420" y="338" width="22" height="14" rx="3"/><rect x="470" y="338" width="22" height="14" rx="3"/>
+      <rect x="520" y="338" width="22" height="14" rx="3"/><rect x="570" y="338" width="22" height="14" rx="3"/>
+      <rect x="620" y="338" width="22" height="14" rx="3"/><rect x="670" y="338" width="22" height="14" rx="3"/>
+      <rect x="720" y="338" width="22" height="14" rx="3"/><rect x="770" y="338" width="22" height="14" rx="3"/>
+      <rect x="820" y="338" width="22" height="14" rx="3"/><rect x="870" y="338" width="22" height="14" rx="3"/>
+      <rect x="920" y="338" width="22" height="14" rx="3"/><rect x="970" y="338" width="22" height="14" rx="3"/>
+      <rect x="1020" y="338" width="22" height="14" rx="3"/><rect x="1070" y="338" width="22" height="14" rx="3"/>
+      <rect x="1120" y="338" width="22" height="14" rx="3"/><rect x="1170" y="338" width="22" height="14" rx="3"/>
+      <rect x="1220" y="338" width="22" height="14" rx="3"/>
+    </g>
+
+    <!-- the slate -->
+    <g transform="translate(96 96)">
+      <rect x="0" y="52" width="176" height="112" rx="18" fill="url(#body)"/>
+      <path d="M72 84 L116 108 L72 132 Z" fill="#0f1015" opacity="0.85"/>
+      <g class="clap">
+        <rect x="0" y="24" width="176" height="30" rx="7" fill="#1a1c26"/>
+        <path d="M26 24 L46 24 L30 54 L10 54 Z M76 24 L96 24 L80 54 L60 54 Z M126 24 L146 24 L130 54 L110 54 Z" fill="#ffb454"/>
+      </g>
+      <circle cx="4" cy="54" r="8" fill="#ffb454"/>
+    </g>
+
+    <!-- words -->
+    <g class="t">
+      <text class="name fade1" x="340" y="160">TopSlate</text>
+      <text class="tag fade2" x="344" y="208">Script in. Finished video out. The price before any spend.</text>
+      <g class="fade3">
+        <rect x="344" y="236" width="250" height="40" rx="20" fill="#1a1c26" stroke="#2a2d3a"/>
+        <text class="chip" x="469" y="262" text-anchor="middle" fill="#e9eaf2">Multilingual · 12 scripts</text>
+        <rect x="606" y="236" width="190" height="40" rx="20" fill="#1a1c26" stroke="#2a2d3a"/>
+        <text class="chip" x="701" y="262" text-anchor="middle" fill="#e9eaf2">Agents over MCP</text>
+        <rect x="808" y="236" width="160" height="40" rx="20" fill="#1a1c26" stroke="#2a2d3a"/>
+        <text class="chip" x="888" y="262" text-anchor="middle" fill="#e9eaf2">Local models</text>
+        <g class="pulse">
+          <rect x="980" y="236" width="236" height="40" rx="20" fill="#ffb454"/>
+          <text class="chip" x="1098" y="262" text-anchor="middle" fill="#2a1a00">Price first · your yes</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

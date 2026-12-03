@@ -529,7 +529,11 @@ fn make_api() -> Api {
                 .and_then(|me| me.parent().map(|p| p.join(topslate_brand::BINARY_NAME)))
         })
         .unwrap_or_else(|| PathBuf::from(topslate_brand::BINARY_NAME));
-    let api = Api::new(exe);
+    let mut api = Api::new(exe);
+    // A check gives its own projects folder, so it never reads a person's projects.
+    if let Some(dir) = std::env::var_os("TOPSLATE_PROJECTS") {
+        api = api.with_projects_folder(PathBuf::from(dir));
+    }
     match std::env::var_os("TOPSLATE_APP_DATA") {
         Some(dir) => api.with_data_dir(PathBuf::from(dir)),
         None => api,
@@ -779,8 +783,8 @@ fn app() -> Element {
         }
         // Audit every screen in the real web view and print what was found.
         let config = serde_json::json!({
-            "screens": ["home", "welcome", "studio", "generate", "models", "settings"],
-            "loading": text("settings", "loading"),
+            "screens": ["home", "welcome", "studio", "generate", "models", "settings", "queue"],
+            "loading": [text("settings", "loading"), text("queue", "loading")],
         });
         let mut run = document::eval(&format!("({CHECK})({config})"));
         spawn(async move {

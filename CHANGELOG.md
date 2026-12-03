@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Added
+
+- **A public face (2026-12-03):** a new README with an animated banner, a demo GIF and an animated
+  terminal made from real output; a social card; `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CITATION.cff`;
+  and a launch plan with ready-to-post text in `docs/launch/`.
+
 ### Changed
 
 - **Renamed to TopSlate (2026-12-03).** The command is `topslate`, project folders end in `.topslate`, the

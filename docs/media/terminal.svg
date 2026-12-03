@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-label="A terminal: TopSlate shows the price of a video, waits for an approval, then makes it and checks it">
+<title>TopSlate in a terminal: the price first, then the video</title>
+<style>
+text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14.5px;white-space:pre}
+.l0{animation:l0 20.0s linear infinite}@keyframes l0{0%,3.00%{opacity:0}3.40%,94%{opacity:1}97%,100%{opacity:0}}.l1{animation:l1 20.0s linear infinite}@keyframes l1{0%,10.00%{opacity:0}10.40%,94%{opacity:1}97%,100%{opacity:0}}.l2{animation:l2 20.0s linear infinite}@keyframes l2{0%,15.00%{opacity:0}15.40%,94%{opacity:1}97%,100%{opacity:0}}.l3{animation:l3 20.0s linear infinite}@keyframes l3{0%,22.00%{opacity:0}22.40%,94%{opacity:1}97%,100%{opacity:0}}.l4{animation:l4 20.0s linear infinite}@keyframes l4{0%,22.75%{opacity:0}23.15%,94%{opacity:1}97%,100%{opacity:0}}.l5{animation:l5 20.0s linear infinite}@keyframes l5{0%,23.50%{opacity:0}23.90%,94%{opacity:1}97%,100%{opacity:0}}.l6{animation:l6 20.0s linear infinite}@keyframes l6{0%,24.25%{opacity:0}24.65%,94%{opacity:1}97%,100%{opacity:0}}.l7{animation:l7 20.0s linear infinite}@keyframes l7{0%,25.00%{opacity:0}25.40%,94%{opacity:1}97%,100%{opacity:0}}.l8{animation:l8 20.0s linear infinite}@keyframes l8{0%,27.00%{opacity:0}27.40%,94%{opacity:1}97%,100%{opacity:0}}.l9{animation:l9 20.0s linear infinite}@keyframes l9{0%,35.00%{opacity:0}35.40%,94%{opacity:1}97%,100%{opacity:0}}.l10{animation:l10 20.0s linear infinite}@keyframes l10{0%,46.00%{opacity:0}46.40%,94%{opacity:1}97%,100%{opacity:0}}.l11{animation:l11 20.0s linear infinite}@keyframes l11{0%,47.50%{opacity:0}47.90%,94%{opacity:1}97%,100%{opacity:0}}.l12{animation:l12 20.0s linear infinite}@keyframes l12{0%,48.50%{opacity:0}48.90%,94%{opacity:1}97%,100%{opacity:0}}.l13{animation:l13 20.0s linear infinite}@keyframes l13{0%,49.50%{opacity:0}49.90%,94%{opacity:1}97%,100%{opacity:0}}.l14{animation:l14 20.0s linear infinite}@keyframes l14{0%,50.50%{opacity:0}50.90%,94%{opacity:1}97%,100%{opacity:0}}.l15{animation:l15 20.0s linear infinite}@keyframes l15{0%,51.50%{opacity:0}51.90%,94%{opacity:1}97%,100%{opacity:0}}.l16{animation:l16 20.0s linear infinite}@keyframes l16{0%,52.50%{opacity:0}52.90%,94%{opacity:1}97%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){text{animation:none!important;opacity:1}}
+</style>
+<rect width="980" height="500" rx="14" fill="#0f1015"/>
+<rect x="0.5" y="0.5" width="979" height="499" rx="14" fill="none" stroke="#2a2d3a"/>
+<circle cx="24" cy="22" r="6" fill="#ff7b7b"/><circle cx="44" cy="22" r="6" fill="#ffb454"/><circle cx="64" cy="22" r="6" fill="#4ade80"/>
+<text x="490" y="27" text-anchor="middle" fill="#9a9db0" style="font-size:13px;animation:none;opacity:1">topslate</text>
+<text class="l0" x="28" y="64" fill="#e9eaf2"><tspan fill="#7b7bff">$ </tspan>topslate new heat-pump.topslate --spec explainer-english.video.spec.md</text>
+<text class="l1" x="28" y="88" fill="#c9cbd8">Created heat-pump.topslate</text>
+<text class="l2" x="28" y="112" fill="#e9eaf2"><tspan fill="#7b7bff">$ </tspan>topslate generate heat-pump.topslate --stand-in=priced</text>
+<text class="l3" x="28" y="136" fill="#ffb454">This would spend about $0.3136:</text>
+<text class="l4" x="28" y="160" fill="#c9cbd8">  4 × image = $0.2016</text>
+<text class="l5" x="28" y="184" fill="#c9cbd8">  4 × speech = $0.0120</text>
+<text class="l6" x="28" y="208" fill="#c9cbd8">  4 × transcribe = $0.02</text>
+<text class="l7" x="28" y="232" fill="#c9cbd8">  1 × music = $0.08</text>
+<text class="l8" x="28" y="256" fill="#ffb454">To go ahead, run it again with: topslate generate heat-pump.topslate --approve 0.32</text>
+<text class="l9" x="28" y="280" fill="#e9eaf2"><tspan fill="#7b7bff">$ </tspan>topslate run heat-pump.topslate --stand-in=priced --approve 0.32 --preset draft-360</text>
+<text class="l10" x="28" y="304" fill="#c9cbd8">Made 13 things, reused 0, spent $0.3136.</text>
+<text class="l11" x="28" y="328" fill="#c9cbd8">heat-pump.topslate/renders/heat-pump.draft-360.mp4</text>
+<text class="l12" x="28" y="352" fill="#9a9db0">  39.0 s · 935 frames · 19.6× real time</text>
+<text class="l13" x="28" y="376" fill="#4ade80">  ok  streams: video h264, audio aac</text>
+<text class="l14" x="28" y="400" fill="#4ade80">  ok  picture size: 640×360, expected 640×360</text>
+<text class="l15" x="28" y="424" fill="#4ade80">  ok  length: 935 frames (935 expected), 38958 ms</text>
+<text class="l16" x="28" y="448" fill="#4ade80">  ok  loudness: -14.0 LUFS (target -14), true peak -12.0 dBTP (ceiling -1.0)</text>
+</svg>

@@ -212,11 +212,13 @@ case("E2 the app's door refuses an unapproved spend, shows the price, and makes 
 # screen gets its health answers. Run in the real web view with a fresh app folder and the Keychain
 # off, so the welcome screen shows and no key is read.
 import tempfile
+# The audit has its own projects folder, so it never reads (or depends on) a person's own projects.
+audit_root = tempfile.mkdtemp()
 env = {**os.environ, "TOPSLATE_KEYCHAIN": "off", "TOPSLATE_PROGRAM": studio,
-       "TOPSLATE_APP_DATA": os.path.join(tempfile.mkdtemp(), "app")}
+       "TOPSLATE_APP_DATA": os.path.join(tempfile.mkdtemp(), "app"), "TOPSLATE_PROJECTS": audit_root}
 # A real project for the Studio and Generate to be checked on: a free draft, its free video, and one
 # picture made with `topslate make`, all with the stand-ins (nothing spent, nothing sent).
-check_dir = os.path.join(tempfile.mkdtemp(), "audit.topslate")
+check_dir = os.path.join(audit_root, "audit.topslate")
 quiet = dict(capture_output=True, text=True, env={**os.environ, "TOPSLATE_KEYCHAIN": "off"})
 for step in (["new", check_dir, "--title", "Chai", "--thesis", "Chai is made at dawn. The stall opens at six."],
              ["draft", check_dir],
@@ -224,6 +226,20 @@ for step in (["new", check_dir, "--title", "Chai", "--thesis", "Chai is made at 
              ["make", check_dir, "picture", "--prompt", "A clay cup of chai", "--stand-in"]):
     subprocess.run([studio] + step, **quiet)
 env["TOPSLATE_CHECK_PROJECT"] = check_dir
+# A second project whose run stopped part-way with priced stand-ins (killed after its first piece, as a
+# crash would), so the Queue shows an unfinished run with its price and the box the amount is typed in.
+stopped_dir = os.path.join(audit_root, "stopped.topslate")
+for step in (["new", stopped_dir, "--title", "Rain", "--thesis", "It rains at noon. The stall stays open. Who comes in?"],
+             ["draft", stopped_dir]):
+    subprocess.run([studio] + step, **quiet)
+child = subprocess.Popen([studio, "generate", stopped_dir, "--stand-in=priced", "--approve", "1"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                         env={**os.environ, "TOPSLATE_KEYCHAIN": "off"})
+for line in child.stderr:
+    if line.startswith("job done"):
+        break
+child.kill()
+child.wait()
 try:
     p = subprocess.run([os.environ["TOPSLATE_APP"], "--check-screens"], capture_output=True, text=True, timeout=120, env=env)
     audit_all = next((json.loads(l) for l in p.stdout.splitlines() if l.startswith("{") and "screens" in l), {})
@@ -239,13 +255,16 @@ def screen_ok(name, names):
     a = audit.get(name, {})
     return (a.get("h1") == 1 and a.get("main") == 1 and a.get("nav") == 1 and a.get("unnamed") == []
             and all(n in a.get("names", []) for n in names) and a.get("focus_style") is True)
-case("E6 the welcome, preview and settings screens each have a heading, a main area, a labelled nav and no unnamed control",
+case("E6 every screen (Queue included) has a heading, a main area, a labelled nav and no unnamed control",
      all(screen_ok(n, ns) for n, ns in [("home", ["Describe your video", "Create", "Idea to a finished video", "Tall 9:16", "AI writer (priced)", "Hindi", "Gemini (priced)"]),
                                           ("welcome", ["Gemini key", "Keep the key", "Try it with no key"]),
                                           ("studio", ["Play", "Position in the video", "Scenes", "Split at playhead", "Shorter", "Delete scene"]),
                                           ("generate", ["Picture", "Describe the picture", f"Placeholder {BRAND} · Free", "Show in Finder"]),
                                           ("models", ["All", "Pictures", "Video", "Check Placeholder", "Check Gemini"]),
-                                          ("settings", ["Check again", "Gemini key"])]),
+                                          ("settings", ["Check again", "Gemini key"]),
+                                          ("queue", ["Check again", "Continue"])])
+     # The unfinished run's box is named by the price to type, so a screen reader says what to type.
+     and any(re.fullmatch(r"Type \$[0-9]+\.[0-9]+ to approve it", n) for n in audit.get("queue", {}).get("names", [])),
      f"{ {k: (v.get('interactive'), v.get('unnamed')) for k, v in audit.items()} }")
 case("E6 the settings screen shows the health checks in words (not still waiting)",
      audit.get("settings", {}).get("settled_ms", 99999) < 15000 and audit.get("settings", {}).get("text", 0) > 600,

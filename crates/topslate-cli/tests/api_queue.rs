@@ -243,3 +243,68 @@ fn free_placeholders_continue_with_no_amount() {
     let video = api.continue_run(&dir, "", |_| {}).unwrap();
     assert!(video.video.exists());
 }
+
+#[test]
+fn past_two_hundred_finished_jobs_the_oldest_are_left_out_but_every_open_job_is_listed() {
+    let tmp = tempfile::tempdir().unwrap();
+    let api = api(tmp.path());
+    let dir = project(&api, tmp.path());
+    let out = studio(&["generate", &dir.to_string_lossy(), "--stand-in"])
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    {
+        let mut store = ProjectStore::open(&dir).unwrap();
+        let template = store.jobs().unwrap().into_iter().next().unwrap();
+        for n in 0..230 {
+            let mut row = template.clone();
+            row.id = format!("finished-{n}");
+            row.idempotency_key = format!("finished-{n}");
+            row.state = JobState::Succeeded;
+            row.created_at_ms = 1_000 + n;
+            store.put_job(&row).unwrap();
+        }
+        for n in 0..3 {
+            let mut row = template.clone();
+            row.id = format!("open-{n}");
+            row.idempotency_key = format!("open-{n}");
+            row.state = JobState::Queued;
+            row.actual = None;
+            row.created_at_ms = 10 + n;
+            store.put_job(&row).unwrap();
+        }
+    }
+    let queue = api.queue(tmp.path()).unwrap();
+    assert_eq!(
+        queue.items.len(),
+        3 + 200,
+        "every open job and 200 finished ones"
+    );
+    // The open ones come first, even though they are the oldest.
+    assert!(
+        queue.items[..3]
+            .iter()
+            .all(|i| i.state == JobShown::Stopped)
+    );
+    assert!(queue.items[3..].iter().all(|i| i.state == JobShown::Done));
+    // Then the newest finished first; the oldest finished are the ones left out.
+    let finished: Vec<i64> = queue.items[3..].iter().map(|i| i.at_ms).collect();
+    assert!(finished.windows(2).all(|w| w[0] >= w[1]), "newest first");
+    assert!(
+        !finished.contains(&1_000),
+        "the oldest finished job is left out"
+    );
+    assert!(
+        finished.contains(&(1_000 + 229)),
+        "the newest finished job is listed"
+    );
+}
+
+#[test]
+fn the_projects_folder_can_be_set_so_a_check_never_reads_a_persons_own_projects() {
+    let tmp = tempfile::tempdir().unwrap();
+    let default = api(tmp.path()).projects_folder();
+    assert!(default.ends_with(topslate_brand::DISPLAY_NAME));
+    let set = api(tmp.path()).with_projects_folder(tmp.path().join("elsewhere"));
+    assert_eq!(set.projects_folder(), tmp.path().join("elsewhere"));
+}
