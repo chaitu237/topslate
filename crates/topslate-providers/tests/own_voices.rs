@@ -28,6 +28,7 @@ fn scenes() -> Vec<SceneKey> {
         title: title.into(),
         narration: narration.into(),
         style: "documentary".into(),
+        footage: false,
     })
     .collect()
 }
@@ -184,4 +185,22 @@ async fn two_scenes_that_say_the_same_words_with_different_recordings_cannot_be_
         .await
         .unwrap_err();
     assert!(error.to_string().contains("same words"), "{error}");
+}
+
+#[tokio::test]
+async fn a_footage_scene_needs_no_recording_even_with_a_line_and_its_place_still_counts() {
+    // The cathode scene plays the creator's own clip; its line is shown, not spoken. The ending
+    // is named by its place, the fourth.
+    let mut scenes = scenes();
+    scenes[1].footage = true;
+    let (tmp, dir) = folder(&[("hook.wav", "a"), ("4.wav", "the ending")]);
+    let providers = own_voices(base(), &dir, &scenes)
+        .unwrap_or_else(|e| panic!("a footage scene asked for a recording: {e}"));
+    let out = tmp.path().join("out");
+    providers
+        .speech
+        .run(&say("Solid state cells."), &out)
+        .await
+        .unwrap();
+    assert_eq!(fs::read_to_string(&out).unwrap(), "the ending");
 }

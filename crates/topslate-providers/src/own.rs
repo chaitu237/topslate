@@ -25,6 +25,8 @@ pub struct SceneKey {
     pub title: String,
     pub narration: String,
     pub style: String,
+    /// The scene plays a clip of the creator's own video, which brings its own picture and sound.
+    pub footage: bool,
 }
 
 /// The kinds of file taken as pictures. The program that stores a picture checks it is one.
@@ -165,7 +167,7 @@ impl ImageGenerator for Own {
 }
 
 /// `base`, with the pictures taken from `folder` instead of drawn. Every scene must have exactly
-/// one picture there, or nothing is changed and the error says which. A scene's picture is the
+/// one picture there (a footage scene none: it plays its clip), or nothing is changed and the error says which. A scene's picture is the
 /// image whose name (without its ending) is the scene's id, or its title in lower case with dashes,
 /// or that begins with the scene's place in the video as a number (`2`, `02-hook`).
 ///
@@ -194,6 +196,10 @@ pub fn own_pictures(
     let mut chosen = Vec::new();
     let mut problems = Vec::new();
     for (index, scene) in scenes.iter().enumerate() {
+        // A scene that plays the creator's own clip shows that clip, not a picture.
+        if scene.footage {
+            continue;
+        }
         match files_for(scene, index + 1, &pictures).as_slice() {
             [one] => chosen.push((scene.clone(), one.path.clone())),
             [] => problems.push(format!(
@@ -250,7 +256,7 @@ pub fn own_pictures(
 pub const VOICE_PROVIDER: &str = "own-voices";
 
 /// `base`, with the voices taken from `folder` instead of made: one recording for each scene that
-/// has narration, named like a scene's picture (its id, its title in lower case with dashes, or its
+/// has narration and is not footage, named like a scene's picture (its id, its title in lower case with dashes, or its
 /// place as a number), as `.wav`, `.mp3`, `.m4a` or `.aac`. Every such scene must have exactly one,
 /// or nothing is changed and the error says which. The model name carries a digest of the
 /// recordings, so a recording that is replaced is a different request.
@@ -277,8 +283,9 @@ pub fn own_voices(
     let mut chosen = Vec::new();
     let mut problems = Vec::new();
     for (index, scene) in scenes.iter().enumerate() {
-        // A scene nobody speaks in needs no recording.
-        if scene.narration.trim().is_empty() {
+        // A scene nobody speaks in needs no recording, nor one that plays the creator's own clip
+        // with its own sound (its line is shown, not spoken).
+        if scene.narration.trim().is_empty() || scene.footage {
             continue;
         }
         match files_for(scene, index + 1, &recordings).as_slice() {
@@ -428,6 +435,7 @@ mod tests {
             title: title.into(),
             narration: narration.into(),
             style: style.into(),
+            footage: false,
         })
         .collect()
     }
@@ -531,6 +539,26 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn a_footage_scene_needs_no_picture_and_its_place_still_counts() {
+        // The second scene plays the creator's own clip; the third is named by its place.
+        let mut scenes = scenes();
+        scenes[1].footage = true;
+        let (dir, _) = folder(&["hook.png", "3-future.png"]).await;
+        let providers = own_pictures(fake::providers(&ffmpeg()), dir.path(), &scenes)
+            .unwrap_or_else(|e| panic!("a footage scene asked for a picture: {e}"));
+        let out = dir.path().join("out.png");
+        providers
+            .image
+            .run(&request(&scenes[2]), &out)
+            .await
+            .unwrap();
+        assert_eq!(
+            fs::read(&out).unwrap(),
+            fs::read(dir.path().join("3-future.png")).unwrap()
+        );
+    }
+
+    #[tokio::test]
     async fn changing_a_picture_changes_the_model_so_that_nothing_old_is_reused() {
         let (dir, _) = folder(&["hook.png", "cathode.png", "future.png"]).await;
         let first = own_pictures(fake::providers(&ffmpeg()), dir.path(), &scenes()).unwrap();
@@ -550,6 +578,7 @@ mod tests {
             title: "Something else".into(),
             narration: "Not in the list.".into(),
             style: "documentary".into(),
+            footage: false,
         };
         let out = dir.path().join("out.png");
         let error = providers

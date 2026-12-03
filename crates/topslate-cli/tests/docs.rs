@@ -153,7 +153,8 @@ fn command_reference() -> String {
     out.push_str("\n## Commands\n\n");
     for command in all["commands"].as_array().into_iter().flatten() {
         let name = command["name"].as_str().unwrap_or("");
-        command_section(&mut out, &format!("studio {name}"), command, 3);
+        let program = all["program"].as_str().unwrap_or("");
+        command_section(&mut out, &format!("{program} {name}"), command, 3);
     }
     out
 }

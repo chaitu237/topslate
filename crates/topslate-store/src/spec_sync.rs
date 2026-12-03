@@ -41,6 +41,17 @@ impl ProjectStore {
         })
     }
 
+    /// The spec the next piece of work will follow: the file on disk when it reads as a spec (a
+    /// hand edit is taken before any work), else the one the project holds. Never changes anything.
+    pub fn spec_to_follow(&self) -> Result<VideoSpec, StoreError> {
+        Ok(match self.spec_status()? {
+            SpecStatus::ChangedOnDisk => {
+                VideoSpec::parse(&fs::read_to_string(self.dir.join(SPEC_FILE))?)?
+            }
+            _ => self.spec.clone(),
+        })
+    }
+
     /// Takes the spec file as the new truth. A change to the script becomes
     /// one undoable edit; a change elsewhere (schedule, platforms, approval)
     /// is accepted without one. An invalid file is an error and changes nothing.

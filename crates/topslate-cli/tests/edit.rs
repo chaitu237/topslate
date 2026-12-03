@@ -28,7 +28,7 @@ struct Work {
 }
 
 impl Work {
-    /// Runs `studio --json <args>` on the project; the exit code and the one JSON answer.
+    /// Runs `topslate --json <args>` on the project; the exit code and the one JSON answer.
     fn run(&self, args: &[&str]) -> (i32, Value) {
         let mut all = vec!["--json", args[0], self.project.to_str().unwrap()];
         all.extend(&args[1..]);

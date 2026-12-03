@@ -543,8 +543,11 @@ pub(crate) fn engine_and_sidecars(
                 }
                 other => Failure::Failed(other.to_string()),
             })?;
+            // A hand edit to the script is taken before any work, so the folders are checked
+            // against the script the run will follow.
             store
-                .spec()
+                .spec_to_follow()
+                .map_err(|e| Failure::Failed(e.to_string()))?
                 .front
                 .scenes
                 .iter()
@@ -553,6 +556,7 @@ pub(crate) fn engine_and_sidecars(
                     title: s.title.clone(),
                     narration: s.narration.clone(),
                     style: s.opuscar_style.clone(),
+                    footage: s.footage.is_some(),
                 })
                 .collect()
         };

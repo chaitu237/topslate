@@ -144,7 +144,7 @@ fn a_tool_only_names_options_its_command_really_has_and_says_what_the_command_do
             .flat_map(|path| {
                 by_path
                     .get(path)
-                    .unwrap_or_else(|| panic!("there is no command `studio {path}`"))["arguments"]
+                    .unwrap_or_else(|| panic!("there is no command `topslate {path}`"))["arguments"]
                     .as_array()
                     .unwrap()
             })
@@ -159,7 +159,7 @@ fn a_tool_only_names_options_its_command_really_has_and_says_what_the_command_do
                 || (option == "transcribe" && options.contains(&"no-transcribe"));
             assert!(
                 real,
-                "tool `{}` has `{argument}`, but `studio {}` has no `--{option}`",
+                "tool `{}` has `{argument}`, but `topslate {}` has no `--{option}`",
                 tool.name(),
                 tool.name()
             );

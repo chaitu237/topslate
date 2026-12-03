@@ -511,12 +511,14 @@ pub struct Make {
     pub image_size: Option<Size>,
     /// Use your own pictures from this folder instead of having them drawn: free, and each scene
     /// takes the image named for its id, its title in lower case with dashes, or its number
-    /// (`2.png`, `02-hook.jpg`). Every scene needs exactly one.
+    /// (`2.png`, `02-hook.jpg`). Every scene needs exactly one, except a scene that plays
+    /// your own clip.
     #[arg(long, value_name = "FOLDER")]
     pub pictures: Option<PathBuf>,
     /// Use your own voice recordings from this folder instead of a made voice: free. One recording
-    /// (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration, named like a scene's
-    /// picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`).
+    /// (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration and is not your own clip,
+    /// named like a scene's picture: its id, its title in lower case with dashes, or its number
+    /// (`2.wav`, `02-hook.mp3`).
     #[arg(long, value_name = "FOLDER", conflicts_with = "voice_provider")]
     pub voices: Option<PathBuf>,
     /// Make no music track.

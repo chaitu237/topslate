@@ -150,3 +150,28 @@ fn a_script_edit_never_overwrites_a_hand_edit_nobody_has_accepted() {
         Err(StoreError::SpecChangedOnDisk)
     ));
 }
+
+#[test]
+fn the_spec_to_follow_is_a_valid_hand_edit_else_the_one_held_and_nothing_changes() {
+    let (_tmp, dir, s) = fresh();
+    let path = dir.join("video.spec.md");
+    let held = s.spec().clone();
+    assert_eq!(s.spec_to_follow().unwrap(), held);
+    let original = std::fs::read_to_string(&path).unwrap();
+    std::fs::write(
+        &path,
+        original.replace("Inside a sub-zero dry-room lab", "Inside a freezing lab"),
+    )
+    .unwrap();
+    assert!(
+        s.spec_to_follow().unwrap().front.scenes[0]
+            .narration
+            .starts_with("Inside a freezing lab")
+    );
+    // Only read: the project still holds its own spec.
+    assert_eq!(s.spec(), &held);
+    assert_eq!(s.spec_status().unwrap(), SpecStatus::ChangedOnDisk);
+    // A file that does not read as a spec leaves the one held.
+    std::fs::write(&path, "not a spec").unwrap();
+    assert_eq!(s.spec_to_follow().unwrap(), held);
+}

@@ -14,7 +14,7 @@ Add `--json` to any command to get one JSON value on standard output (messages a
 
 ## Commands
 
-### `studio new`
+### `topslate new`
 
 Create a project folder, from a spec file or from a brief (a title and the argument the video makes).
 
@@ -29,7 +29,7 @@ Create a project folder, from a spec file or from a brief (a title and the argum
 | `--thesis` | `THESIS` | no |  | The argument the video makes, in a sentence or two. |
 | `--shape` | `16:9|9:16` | no |  | The video's shape, with a brief: 16:9 (wide, the default) or 9:16 (tall, for phones). |
 
-### `studio research`
+### `topslate research`
 
 Research the brief and propose a script: scenes with narration, camera moves and callouts, written into the spec file.
 
@@ -49,7 +49,7 @@ Research the brief and propose a script: scenes with narration, camera moves and
 | `--project-cap` | `DOLLARS` | no | `2.00` | The most one project may spend in all. |
 | `--day-cap` | `DOLLARS` | no | `5.00` | The most that may be spent in one day across all projects. |
 
-### `studio draft`
+### `topslate draft`
 
 Write a free placeholder script from the brief's own words: one scene a sentence. No model, nothing sent anywhere, no cost. It replaces the script; `topslate research` writes a real one.
 
@@ -59,7 +59,7 @@ Write a free placeholder script from the brief's own words: one scene a sentence
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio status`
+### `topslate status`
 
 Show a project: scenes, problems, spending, finished videos.
 
@@ -69,7 +69,7 @@ Show a project: scenes, problems, spending, finished videos.
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio import`
+### `topslate import`
 
 Bring your own video files into a project. Each is checked before it is copied; a small steady copy (a proxy) is made for previews when the original is larger than 1080p, has uneven frames, or is ProRes.
 
@@ -80,7 +80,7 @@ Bring your own video files into a project. Each is checked before it is copied; 
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 | `files` | `FILES` | yes |  |  |
 
-### `studio assets`
+### `topslate assets`
 
 List the video files imported into a project.
 
@@ -90,7 +90,7 @@ List the video files imported into a project.
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio export-timeline`
+### `topslate export-timeline`
 
 Write the cut for another editor: `--otio FILE` (OpenTimelineIO) and/or `--edl FILE` (CMX3600, footage only). An existing file is not replaced.
 
@@ -103,7 +103,7 @@ Write the cut for another editor: `--otio FILE` (OpenTimelineIO) and/or `--edl F
 | `--edl` | `FILE` | no |  |  |
 | `--piece-preset` | `NAME` | no |  | The export size for a made scene's piece. Default: landscape-1080 or vertical-1080, whichever the project's shape is. |
 
-### `studio edit`
+### `topslate edit`
 
 Cut and trim scenes. Every edit is kept in the project's history and can be taken back with `topslate undo`. Times are seconds (`2.5`) or frames (`48f`); a minus sign means earlier or shorter.
 
@@ -111,7 +111,7 @@ Cut and trim scenes. Every edit is kept in the project's history and can be take
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-#### `studio edit split`
+#### `topslate edit split`
 
 Cut the scene playing at a time in two.
 
@@ -121,7 +121,7 @@ Cut the scene playing at a time in two.
 |---|---|---|---|---|
 | `--at` | `AT` | yes |  | Where to cut, from the start of the video. |
 
-#### `studio edit trim`
+#### `topslate edit trim`
 
 Move the end of a scene (or, with `--head`, its start); later scenes move with it.
 
@@ -133,7 +133,7 @@ Move the end of a scene (or, with `--head`, its start); later scenes move with i
 | `--by` | `BY` | yes |  | How much longer (or, with a minus sign, shorter) the scene's end becomes. With `--head`: how much is cut off the start (a minus sign gives it back). |
 | `--head` | none | no | `false` | Move the start of the scene. For a clip of footage the in point moves with it. |
 
-#### `studio edit roll`
+#### `topslate edit roll`
 
 Move the cut between a scene and the one after it; the video keeps its length.
 
@@ -144,7 +144,7 @@ Move the cut between a scene and the one after it; the video keeps its length.
 | `scene` | `SCENE` | yes |  |  |
 | `--by` | `BY` | yes |  | How much later (or, with a minus sign, earlier) the cut comes. |
 
-#### `studio edit slip`
+#### `topslate edit slip`
 
 Show a different part of the video in a footage scene, keeping its length.
 
@@ -155,7 +155,7 @@ Show a different part of the video in a footage scene, keeping its length.
 | `scene` | `SCENE` | yes |  |  |
 | `--by` | `BY` | yes |  | How much later (or, with a minus sign, earlier) in the video the clip starts. |
 
-#### `studio edit delete`
+#### `topslate edit delete`
 
 Remove a scene.
 
@@ -165,7 +165,7 @@ Remove a scene.
 |---|---|---|---|---|
 | `scene` | `SCENE` | yes |  |  |
 
-#### `studio edit move`
+#### `topslate edit move`
 
 Move a scene to another place in the order.
 
@@ -176,7 +176,7 @@ Move a scene to another place in the order.
 | `scene` | `SCENE` | yes |  |  |
 | `--to` | `TO` | yes |  | The new position, counting from 1. |
 
-### `studio transcribe`
+### `topslate transcribe`
 
 Hear the words of the videos you imported, with the time of each word. Uses the local recogniser (`whisper-small`, free, on this computer) unless another is named; the provider's own recogniser costs money and asks first.
 
@@ -197,7 +197,7 @@ Hear the words of the videos you imported, with the time of each word. Uses the 
 | `--project-cap` | `DOLLARS` | no | `2.00` | The most one project may spend in all. |
 | `--day-cap` | `DOLLARS` | no | `5.00` | The most that may be spent in one day across all projects. |
 
-### `studio transcript`
+### `topslate transcript`
 
 List the words heard in the project's footage scenes, numbered, with their times.
 
@@ -207,7 +207,7 @@ List the words heard in the project's footage scenes, numbered, with their times
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio highlights`
+### `topslate highlights`
 
 Ask for the best moments of the heard words. The answer is checked: inside the transcript, within the length, no shared words. A moment that misses a sentence is moved to the nearest one, and the move is said. `--stand-in` picks evenly spaced moments and spends nothing.
 
@@ -227,7 +227,7 @@ Ask for the best moments of the heard words. The answer is checked: inside the t
 | `--project-cap` | `DOLLARS` | no | `2.00` | The most one project may spend in all. |
 | `--day-cap` | `DOLLARS` | no | `5.00` | The most that may be spent in one day across all projects. |
 
-### `studio clips`
+### `topslate clips`
 
 Make one 9:16 project for each highlight, with the footage and its words as captions.
 
@@ -237,7 +237,7 @@ Make one 9:16 project for each highlight, with the footage and its words as capt
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio cut`
+### `topslate cut`
 
 Cut footage by its words: chosen words, long pauses, filler words. Everything asked for is cut as one edit, so one `topslate undo` takes it all back. A cut never clips a word.
 
@@ -250,7 +250,7 @@ Cut footage by its words: chosen words, long pauses, filler words. Everything as
 | `--pauses-over` | `SECONDS` | no |  | Shorten every silence longer than this many seconds. |
 | `--fillers` | none | no | `false` | Remove filler words ("um", and words such as "तो" only when they stand alone; the lists are in `data/fillers.toml`). |
 
-### `studio undo`
+### `topslate undo`
 
 Take back the last edit.
 
@@ -260,7 +260,7 @@ Take back the last edit.
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio redo`
+### `topslate redo`
 
 Make again the edit that was last taken back.
 
@@ -270,7 +270,7 @@ Make again the edit that was last taken back.
 |---|---|---|---|---|
 | `project_dir` | `PROJECT_DIR` | yes |  |  |
 
-### `studio estimate`
+### `topslate estimate`
 
 Show what the remaining paid work would cost. Spends nothing.
 
@@ -287,8 +287,8 @@ Show what the remaining paid work would cost. Spends nothing.
 | `--voice` | `VOICE` | no |  | The narrator's voice. Default: the project's last choice, else Kore. |
 | `--language` | `LANGUAGE` | no |  | Language code for speech and word timings, such as `en` or `mr`. |
 | `--image-size` | `IMAGE_SIZE` | no |  | Picture size. Default: the project's last choice, else 2k. One of: 1k, 2k, 4k. |
-| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one. |
-| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
+| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one, except a scene that plays your own clip. |
+| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration and is not your own clip, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
 | `--no-music` | none | no | `false` | Make no music track. |
 | `--music` | none | no | `false` | Make a music track again, after an earlier `--no-music`. |
 | `--no-transcribe` | none | no | `false` | Estimate word timings from the script instead of asking a transcriber. |
@@ -298,7 +298,7 @@ Show what the remaining paid work would cost. Spends nothing.
 | `--recogniser` | `NAME` | no |  | Hear the word timings with a sidecar instead of the provider's transcriber: free. The names are in `data/sidecars.toml`. Remembered by the project; `default` goes back. |
 | `--allow-unlisted-model` | none | no | `false` | Let a sidecar use a model file that is not in the model registry (`topslate models list`), for this run only. Without it such a sidecar is refused, because the model's licence is not known here. Not remembered, and not something an agent's tools can pass. |
 
-### `studio generate`
+### `topslate generate`
 
 Make the pictures, voices, word timings and music.
 
@@ -315,8 +315,8 @@ Make the pictures, voices, word timings and music.
 | `--voice` | `VOICE` | no |  | The narrator's voice. Default: the project's last choice, else Kore. |
 | `--language` | `LANGUAGE` | no |  | Language code for speech and word timings, such as `en` or `mr`. |
 | `--image-size` | `IMAGE_SIZE` | no |  | Picture size. Default: the project's last choice, else 2k. One of: 1k, 2k, 4k. |
-| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one. |
-| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
+| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one, except a scene that plays your own clip. |
+| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration and is not your own clip, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
 | `--no-music` | none | no | `false` | Make no music track. |
 | `--music` | none | no | `false` | Make a music track again, after an earlier `--no-music`. |
 | `--no-transcribe` | none | no | `false` | Estimate word timings from the script instead of asking a transcriber. |
@@ -329,7 +329,7 @@ Make the pictures, voices, word timings and music.
 | `--project-cap` | `DOLLARS` | no | `2.00` | The most one project may spend in all. |
 | `--day-cap` | `DOLLARS` | no | `5.00` | The most that may be spent in one day across all projects. |
 
-### `studio make`
+### `topslate make`
 
 Make one picture, voice or music track from your own words, kept in the project. A price above nothing stops and says the price unless `--approve` covers it; `--price-only` says the price and makes nothing. The same request made before is reused for free.
 
@@ -360,7 +360,7 @@ Make one picture, voice or music track from your own words, kept in the project.
 | `--project-cap` | `DOLLARS` | no | `2.00` | The most one project may spend in all. |
 | `--day-cap` | `DOLLARS` | no | `5.00` | The most that may be spent in one day across all projects. |
 
-### `studio resume`
+### `topslate resume`
 
 Finish the slow jobs (video, picture edits, lip sync, upscales) a stopped program left started at the provider: each is waited for and collected, never started again.
 
@@ -375,7 +375,7 @@ Finish the slow jobs (video, picture edits, lip sync, upscales) a stopped progra
 | `--if-unavailable` | `upgrade|downgrade|stop` | no |  | What to do when a text model or picture size that is asked for is not offered: `stop` (the default) refuses and says what is offered; `upgrade` uses the nearest one that costs more or is larger; `downgrade` the nearest that costs less or is smaller. What was used instead, and its price, is told. Only text models and picture sizes can be replaced. One of: stop, upgrade, downgrade. |
 | `--offline` | none | no | `false` | Call no cloud service. Every step must be done on this computer: pictures with `--pictures`, voices with `--voices` or `--voice-provider`, word timings with `--recogniser` or `--no-transcribe`, no music (`--no-music`), research with `--text-provider local`; or `--stand-in`. A step that would use the cloud stops the command before anything is made, and says which. |
 
-### `studio render`
+### `topslate render`
 
 Write the finished videos.
 
@@ -388,7 +388,7 @@ Write the finished videos.
 | `--captions` | `CAPTIONS` | no |  | How the captions are written: `script` (as the script is written; the default) or `hinglish` (Hindi in Roman letters, the everyday way; English words kept as written). Remembered by the project. A `hinglish.toml` in the project folder can fix any word's spelling (`[words]`, `"बारिश" = "baarish"`). One of: script, hinglish. |
 | `--copy` | none | no | `false` | Copy the picture from the footage, key frame to key frame, instead of drawing it again, when every scene is footage from one video that already has the export's size, frame rate and codec and has no captions drawn on it. Says why when it cannot. |
 
-### `studio run`
+### `topslate run`
 
 The whole way: spec file (or project) to finished videos.
 
@@ -405,8 +405,8 @@ The whole way: spec file (or project) to finished videos.
 | `--voice` | `VOICE` | no |  | The narrator's voice. Default: the project's last choice, else Kore. |
 | `--language` | `LANGUAGE` | no |  | Language code for speech and word timings, such as `en` or `mr`. |
 | `--image-size` | `IMAGE_SIZE` | no |  | Picture size. Default: the project's last choice, else 2k. One of: 1k, 2k, 4k. |
-| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one. |
-| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
+| `--pictures` | `FOLDER` | no |  | Use your own pictures from this folder instead of having them drawn: free, and each scene takes the image named for its id, its title in lower case with dashes, or its number (`2.png`, `02-hook.jpg`). Every scene needs exactly one, except a scene that plays your own clip. |
+| `--voices` | `FOLDER` | no |  | Use your own voice recordings from this folder instead of a made voice: free. One recording (`.wav`, `.mp3`, `.m4a` or `.aac`) for each scene that has narration and is not your own clip, named like a scene's picture: its id, its title in lower case with dashes, or its number (`2.wav`, `02-hook.mp3`). |
 | `--no-music` | none | no | `false` | Make no music track. |
 | `--music` | none | no | `false` | Make a music track again, after an earlier `--no-music`. |
 | `--no-transcribe` | none | no | `false` | Estimate word timings from the script instead of asking a transcriber. |
@@ -421,19 +421,19 @@ The whole way: spec file (or project) to finished videos.
 | `--preset` | `NAME` | no |  | An export size to write; repeat for several. Default: landscape-1080 and vertical-1080. |
 | `--captions` | `CAPTIONS` | no |  | How the captions are written: `script` (as the script is written; the default) or `hinglish` (Hindi in Roman letters, the everyday way; English words kept as written). Remembered by the project. A `hinglish.toml` in the project folder can fix any word's spelling (`[words]`, `"बारिश" = "baarish"`). One of: script, hinglish. |
 
-### `studio doctor`
+### `topslate doctor`
 
 Check that everything the tool needs is in place.
 
 **Effects:** Reads files and changes nothing.
 
-### `studio commands`
+### `topslate commands`
 
 List every command and its options. With --json, as data an agent can read.
 
 **Effects:** Reads and writes nothing.
 
-### `studio mcp`
+### `topslate mcp`
 
 Serve the studio to an AI agent over MCP, on standard input and output. The agent can reach only the --root folders, can approve spending only up to --max-approve in one call, and has no tool that deletes, changes a limit or reads the key.
 
@@ -445,11 +445,11 @@ Serve the studio to an AI agent over MCP, on standard input and output. The agen
 | `--max-approve` | `DOLLARS` | no | `1.00` | The most one call may approve to spend. |
 | `--level` | `LEVEL` | no | `2` | How much the agent may do: 0 advise (read only), 1 draft (also edit the script and render, spend nothing), 2 make (also generate, within your limits). Default 2. Nothing an agent says raises it. |
 
-### `studio key`
+### `topslate key`
 
 Keep, check or remove an AI provider's API key in the macOS Keychain.
 
-#### `studio key set`
+#### `topslate key set`
 
 Store the key. It is typed at a hidden prompt, never as an argument.
 
@@ -460,7 +460,7 @@ Store the key. It is typed at a hidden prompt, never as an argument.
 | `provider` | `PROVIDER` | yes |  |  One of: gemini, anthropic, openai-compatible. |
 | `--profile` | `NAME` | no |  | With `openai-compatible`: which service of `data/providers/openai-compatible.toml`. |
 
-#### `studio key test`
+#### `topslate key test`
 
 Check that the key is accepted and the configured models exist. Free. With --spend (Gemini only), also makes one picture, one short recording and one transcription (about four cents) to prove each call works.
 
@@ -473,7 +473,7 @@ Check that the key is accepted and the configured models exist. Free. With --spe
 | `--spend` | none | no | `false` |  |
 | `--approve` | `DOLLARS` | no |  | With --spend: permission to spend up to this many dollars. |
 
-#### `studio key delete`
+#### `topslate key delete`
 
 Remove the key from the Keychain.
 
@@ -484,7 +484,7 @@ Remove the key from the Keychain.
 | `provider` | `PROVIDER` | yes |  |  One of: gemini, anthropic, openai-compatible. |
 | `--profile` | `NAME` | no |  | With `openai-compatible`: which service of `data/providers/openai-compatible.toml`. |
 
-### `studio chat`
+### `topslate chat`
 
 Talk to an AI assistant about a project, in the terminal. It uses the same tools, folder guard and limits as `topslate mcp`, shows what it plans before it acts, and never spends money without asking you the price. Everything is recorded in the project's `logs` folder, and a later chat can go on from it with `--resume`.
 
@@ -500,11 +500,11 @@ Talk to an AI assistant about a project, in the terminal. It uses the same tools
 | `--max-approve` | `DOLLARS` | no | `1.00` | The most you can approve for one `generate` in this chat. |
 | `--resume` | `LOG` | no |  | Go on from an earlier chat: `latest`, or the path of one of its logs. |
 
-### `studio spec`
+### `topslate spec`
 
 Work with spec files (`video.spec.md`) without making a project.
 
-#### `studio spec check`
+#### `topslate spec check`
 
 Check a spec file: that it opens, that every scene can be made into a video, and anything that works but may not be what was meant. Reads the file only; makes nothing and spends nothing. The format is described in `spec/SPEC.md`.
 
@@ -514,17 +514,17 @@ Check a spec file: that it opens, that every scene can be made into a video, and
 |---|---|---|---|---|
 | `file` | `FILE` | yes |  |  |
 
-### `studio models`
+### `topslate models`
 
 The model registry: the local models this program knows, with the licence, size and hash of each (`data/models.toml`).
 
-#### `studio models list`
+#### `topslate models list`
 
 List the registered models: what each is for, its licence and where that was read, whether it is gated, its size and where to get it. Downloads nothing.
 
 **Effects:** Reads and writes nothing.
 
-#### `studio models check`
+#### `topslate models check`
 
 Say whether a file on this computer is one of the registered models, by its SHA-256. Reads the file only. A file that is not registered ends the command with exit code 1.
 
@@ -534,11 +534,11 @@ Say whether a file on this computer is one of the registered models, by its SHA-
 |---|---|---|---|---|
 | `file` | `FILE` | yes |  |  |
 
-### `studio sidecar`
+### `topslate sidecar`
 
 Sidecars: local models that run as separate programs (`docs/dev/sidecar-protocol.md`).
 
-#### `studio sidecar stand-in`
+#### `topslate sidecar stand-in`
 
 Be a stand-in sidecar: speak the sidecar protocol on standard input and output with no model. As `speech` it writes a quiet tone for each request; as `transcribe` it returns evenly spaced words. Free. It is what `--voice-provider stand-in-voice` and `--recogniser stand-in-recogniser` run, and an example of a sidecar.
 
@@ -548,7 +548,7 @@ Be a stand-in sidecar: speak the sidecar protocol on standard input and output w
 |---|---|---|---|---|
 | `kind` | `KIND` | yes |  |  One of: speech, transcribe. |
 
-#### `studio sidecar whisper`
+#### `topslate sidecar whisper`
 
 Be the whisper.cpp sidecar: hear word timings with `whisper-cli` and a model file in `~/Library/Application Support/TopSlate/models` (or `TOPSLATE_MODELS_DIR`). Downloads nothing.
 
@@ -558,7 +558,7 @@ Be the whisper.cpp sidecar: hear word timings with `whisper-cli` and a model fil
 |---|---|---|---|---|
 | `--model` | `FILE` | yes |  | The model file's name in the models folder, such as `ggml-small.bin`. |
 
-#### `studio sidecar parler`
+#### `topslate sidecar parler`
 
 Be the Indic Parler-TTS voice: runs `tools/parler/sidecar.py` (built into this program) with the Python environment in `~/Library/Application Support/TopSlate/sidecars/parler`, offline, and the model in the models folder (`indic-parler-tts`). Downloads nothing.
 
