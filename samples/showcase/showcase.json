@@ -1,0 +1,93 @@
+{
+  "about": "Five sample videos for the README gallery, one genre each. Pictures by SDXL, voices by Kokoro (English, Spanish, Hindi) and MMS-TTS (Marathi), clips by Wan 2.1, all made on a free Colab T4 (tools/colab/tests/showcase_*.py); assembled, captioned, checked and rendered by TopSlate on the Mac, offline. The Hindi, Marathi and Spanish lines need a native reader before they are published.",
+  "style": "cinematic photo, natural light, rich detail, no text, no watermark",
+  "videos": [
+    {
+      "id": "sunset-explainer",
+      "genre": "Science explainer",
+      "for": "YouTube educators",
+      "title": "Why the sky turns orange at sunset",
+      "thesis": "At sunset sunlight crosses much more air, which scatters the blue away and leaves the warm colours.",
+      "language": "en",
+      "voice": {"engine": "kokoro", "lang": "a", "name": "af_heart"},
+      "aspect": "16:9",
+      "preset": "landscape-1080",
+      "scenes": [
+        {"title": "Sunlight is white", "narration": "Sunlight looks white, but it is really a mix of every colour.", "callout": "White light holds every colour", "camera": "push_in_35mm", "style": "documentary_evidence", "picture": "sunlight streaming through a glass prism on a wooden desk, a rainbow spread across white paper"},
+        {"title": "Air scatters blue", "narration": "Tiny molecules in the air scatter blue light much more than red light. That is why the daytime sky looks blue.", "callout": null, "camera": "low_angle_24mm", "style": "documentary_evidence", "picture": "deep blue midday sky above green hills, a few white clouds"},
+        {"title": "A longer path at sunset", "narration": "At sunset, the light reaches you at a low angle, through far more air than at noon.", "callout": "Low sun, long path", "camera": "default", "style": "documentary_evidence", "picture": "the sun low on the horizon over the sea, long golden light across the water"},
+        {"title": "Blue is scattered away", "narration": "On that long path, most of the blue is scattered away before it arrives. Mostly orange and red light is left.", "callout": null, "camera": "push_in_35mm", "style": "documentary_evidence", "picture": "orange and red sunset sky over a city skyline, warm haze"},
+        {"title": "More air, warmer colours", "narration": "So the sky glows orange. The same sun, seen through more air.", "callout": "More air, warmer colours", "camera": "closeup_85mm", "style": "documentary_evidence", "picture": "a person silhouetted on a hilltop watching a vivid orange sunset"}
+      ]
+    },
+    {
+      "id": "rainwater-hindi",
+      "genre": "Civic how-to",
+      "for": "Hindi creators and NGOs",
+      "title": "बारिश का पानी कैसे बचाएँ",
+      "thesis": "छत पर गिरने वाला बारिश का पानी थोड़ी सी व्यवस्था से साल भर काम आ सकता है।",
+      "language": "hi",
+      "voice": {"engine": "kokoro", "lang": "h", "name": "hf_alpha"},
+      "aspect": "16:9",
+      "preset": "landscape-1080",
+      "scenes": [
+        {"title": "बारिश का पानी", "narration": "हर साल बारिश का पानी हमारी छतों पर गिरता है और नालियों में बह जाता है।", "callout": "छत ही पानी का पहला स्रोत", "camera": "default", "style": "documentary_evidence", "picture": "monsoon rain pouring off the flat concrete rooftop of an Indian house, water running into a drain"},
+        {"title": "छत से टंकी तक", "narration": "पाइप से उतरता पानी पहले एक जाली से गुज़रता है, ताकि पत्ते और मिट्टी टंकी तक न पहुँचें।", "callout": null, "camera": "closeup_85mm", "style": "documentary_evidence", "picture": "rainwater flowing from a rooftop pipe through a mesh filter into a plastic water tank, close up"},
+        {"title": "जमा करें या ज़मीन में उतारें", "narration": "छना हुआ पानी टंकी में जमा होता है, या कुएँ और बोरवेल के आसपास ज़मीन में उतारा जाता है।", "callout": "जमा करें या ज़मीन में उतारें", "camera": "push_in_35mm", "style": "documentary_evidence", "picture": "a round stone recharge well beside a borewell in a village courtyard after rain"},
+        {"title": "छोटा कदम, बड़ा असर", "narration": "घर पर बारिश का पानी बचाना एक छोटा कदम है, लेकिन इसका असर बड़ा हो सकता है।", "callout": "छोटा कदम, बड़ा असर", "camera": "low_angle_24mm", "style": "documentary_evidence", "picture": "an Indian family smiling on their rooftop beside a full rainwater tank, green trees, clearing sky"}
+      ]
+    },
+    {
+      "id": "misal-marathi",
+      "genre": "Food short for Reels and Moj",
+      "for": "Marathi regional creators",
+      "title": "पुण्याची मिसळ",
+      "thesis": "पुण्यात आलात तर एकदा तरी गरम, झणझणीत मिसळ चाखायलाच हवी.",
+      "language": "mr",
+      "voice": {"engine": "mms", "model": "facebook/mms-tts-mar"},
+      "aspect": "9:16",
+      "preset": "moj-vertical",
+      "scenes": [
+        {"title": "पुण्याची सकाळ", "narration": "पुण्याची सकाळ अनेकदा एका गरम मिसळीच्या प्लेटने सुरू होते.", "callout": "पुण्याची मिसळ", "camera": "push_in_35mm", "style": "editorial_kinetic", "picture": "a busy small Pune eatery in the morning, steam rising from plates, warm light, vertical frame"},
+        {"title": "तर्री", "narration": "मटकीची उसळ, वर झणझणीत तर्री, आणि कुरकुरीत फरसाण.", "callout": null, "camera": "closeup_85mm", "style": "editorial_kinetic", "picture": "close up of a steel bowl of misal: sprouted moth bean curry with red spicy oil on top and crunchy farsan, vertical frame"},
+        {"title": "पाव आणि लिंबू", "narration": "सोबत मऊ पाव, बारीक चिरलेला कांदा आणि लिंबाची फोड.", "callout": null, "camera": "default", "style": "editorial_kinetic", "picture": "soft pav bread rolls beside chopped onion and a lemon wedge on a steel plate, vertical frame"},
+        {"title": "एकदा तरी चाखा", "narration": "पुण्यात आलात, तर एकदा तरी मिसळ नक्की चाखा!", "callout": "एकदा तरी नक्की चाखा", "camera": "low_angle_24mm", "style": "editorial_kinetic", "picture": "a happy young man eating misal pav at a crowded Pune restaurant table, vertical frame"}
+      ]
+    },
+    {
+      "id": "chai-promo",
+      "genre": "Small-business promo",
+      "for": "Shop owners and marketers",
+      "title": "Sunrise Chai, open at 6",
+      "thesis": "A small roadside tea stall that opens at six and makes every cup fresh is worth the early walk.",
+      "language": "en",
+      "voice": {"engine": "kokoro", "lang": "b", "name": "bf_emma"},
+      "aspect": "9:16",
+      "preset": "vertical-1080",
+      "scenes": [
+        {"title": "Dawn at the stall", "narration": "Sunrise Chai", "callout": null, "camera": "default", "style": "editorial_kinetic", "clip": "A clay cup of masala chai steaming on a wooden counter of a roadside tea stall at dawn, warm golden light, gentle camera push-in, cinematic"},
+        {"title": "The first pot", "narration": "Every morning at six, the first pot is already on the boil.", "callout": null, "camera": "push_in_35mm", "style": "editorial_kinetic", "picture": "a large dented aluminium pot of tea boiling on a gas stove at a roadside stall at dawn, steam, vertical frame"},
+        {"title": "Fresh, every cup", "narration": "Fresh ginger, cardamom, and milk from the dairy next door.", "callout": "Made fresh, every cup", "camera": "closeup_85mm", "style": "editorial_kinetic", "picture": "fresh ginger root, green cardamom pods and a steel jug of milk on a wooden counter, vertical frame"},
+        {"title": "The pour", "narration": "Made fresh, every cup", "callout": null, "camera": "default", "style": "editorial_kinetic", "clip": "Hot masala chai being poured from a steel kettle into small clay cups on a roadside tea stall counter, steam rising, morning light, close up, cinematic"},
+        {"title": "Come early", "narration": "Sunrise Chai, by the bus stop. Come early. The first cup is the best.", "callout": "Open daily from 6 am", "camera": "low_angle_24mm", "style": "editorial_kinetic", "picture": "a small colourful roadside tea stall by a bus stop at sunrise, a few people holding clay cups, vertical frame"}
+      ]
+    },
+    {
+      "id": "water-cycle-spanish",
+      "genre": "Kids' lesson",
+      "for": "Teachers, anywhere",
+      "title": "El ciclo del agua",
+      "thesis": "El agua viaja sin parar entre el mar, el cielo y la tierra.",
+      "language": "es",
+      "voice": {"engine": "kokoro", "lang": "e", "name": "ef_dora"},
+      "aspect": "16:9",
+      "preset": "landscape-1080",
+      "scenes": [
+        {"title": "El sol calienta el agua", "narration": "El sol calienta el agua de los ríos y del mar, y una parte se convierte en vapor.", "callout": "El agua se evapora", "camera": "default", "style": "blueprint_technical", "picture": "bright children's book illustration of the sun warming a blue sea, wavy lines of vapour rising"},
+        {"title": "Nacen las nubes", "narration": "Arriba hace frío. El vapor se enfría y forma gotitas: así nacen las nubes.", "callout": null, "camera": "push_in_35mm", "style": "blueprint_technical", "picture": "bright children's book illustration of fluffy white clouds forming high in a blue sky"},
+        {"title": "La lluvia", "narration": "Cuando las gotas pesan demasiado, caen como lluvia o como nieve.", "callout": "Llueve o nieva", "camera": "closeup_85mm", "style": "blueprint_technical", "picture": "bright children's book illustration of rain falling from grey clouds onto green mountains, snow on the peaks"},
+        {"title": "Y vuelta a empezar", "narration": "El agua vuelve a los ríos y al mar, y el ciclo empieza otra vez.", "callout": "El agua siempre vuelve", "camera": "low_angle_24mm", "style": "blueprint_technical", "picture": "bright children's book illustration of a river flowing from mountains to the sea under a smiling sun, circular arrows"}
+      ]
+    }
+  ]
+}
