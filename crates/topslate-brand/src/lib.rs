@@ -1,7 +1,7 @@
 //! Product name and identifiers, generated at build time from `brand.toml`
 //! at the workspace root. No other crate may spell these values out.
 
-include!(concat!(env!("OUT_DIR"), "/brand.rs"));
+include!(   concat!(env!("OUT_DIR"),"/brand.rs")   );
 
 #[cfg(test)]
 mod tests {
