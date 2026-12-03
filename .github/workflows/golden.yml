@@ -1,0 +1,47 @@
+# The golden evals: `scripts/golden.sh`, the 39 promises the product keeps (exact prices, refusals
+# without approval, the agent's safety tasks, output checks, screen audits, speed). For information
+# for now: its speed cases are measured on a quiet Mac, and GitHub's shared machines may be slower.
+# It becomes a required check once it has proved steady here (the owner's ruling of 2026-12-03).
+name: golden
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golden:
+    name: scripts/golden.sh
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      TOPSLATE_KEYCHAIN: "off"
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Media helper from the cache
+        id: helper
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: tools/ffmpeg/out
+          key: ffmpeg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/ffmpeg/build.sh') }}
+      - name: Build the media helper
+        if: steps.helper.outputs.cache-hit != 'true'
+        run: bash tools/ffmpeg/build.sh
+      - name: The pinned Rust (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Build cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: golden
+      - name: scripts/golden.sh
+        run: |
+          export TOPSLATE_FFMPEG_DIR="$PWD/tools/ffmpeg/out/bin"
+          scripts/golden.sh
