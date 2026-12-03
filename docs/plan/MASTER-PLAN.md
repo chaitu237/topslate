@@ -569,6 +569,58 @@ Older order, kept for the record: E1a, E1b, E2, E6, E3a, E4, E3b, E3c, E3f, E3d,
 - **Owner's part:** a yes before any other tool's numbers are published.
 
 
+**REVISED 2026-12-04 (the owner: "add the to do priorities that you told in the plan as well", after the
+review of whether TopSlate is ready for production).** Five tasks are added; the order becomes H13, E23,
+E26, E27, E19, E20, E21, E7, E8, then the first release: H0, H14, E24, H15. Reason: a public app or sample
+needs the models behind it read and its languages checked by native readers first; the two gaps the
+showcase found (no music of your own, silent clip scenes) are what a creator meets first; and nobody outside
+the project has used TopSlate yet.
+
+**H13.** Licences read for every model behind something we publish (S)
+
+- **Do:** TopSlate's own models already carry a read licence in `data/models.toml`. This task covers the
+  models that made the showcase samples and were measured on Colab (`tools/colab/tests/`, `samples/showcase/
+  showcase.json`): for each, the licence read on the model's own page, whether its outputs may be used and
+  shown commercially, and any credit it asks for, written with the date in `THIRD_PARTY_NOTICES/models.md`.
+  A sample made with a model whose licence does not allow that is not published.
+- **Test first:** a check that fails when `samples/showcase/showcase.json` or a Colab test names a model with
+  no entry in `THIRD_PARTY_NOTICES/models.md`.
+- **Owner's part:** decides on any licence that is unclear; the lawyer's review stays H6.
+
+**E26.** Music of your own (M)
+
+- **Do:** `topslate run --music-file FILE` (and the same choice in the app) uses the creator's own audio
+  file as the music: trimmed or looped to the video's length, lowered under the voice, mixed to the loudness
+  target, spending nothing; a project remembers it like any other asset.
+- **Test first:** a run with a music file passes the render checks, spends nothing and meets the loudness
+  target; a file that is not audio is refused, naming it.
+- **Owner's part:** none.
+
+**E27.** Clip scenes that have no sound of their own (M)
+
+- **Do:** a footage scene whose clip is silent gets the music under it, and its line, if the script says so,
+  is spoken by the voice and captioned like any other scene; a clip with its own sound keeps it as now.
+- **Test first:** with a silent clip as a scene, the render's sound over that scene is not silent and the
+  caption file holds its line; with a clip that has sound, that sound is kept.
+- **Owner's part:** none.
+
+**H14.** Native readers check what we publish in their language (S)
+
+- **Do:** each Hindi, Marathi and Spanish sample (the showcase and the README demo) is checked by a native
+  reader: the words, the captions and the voice. Their corrections are made; the Marathi voice is replaced if
+  the reader finds it flat (a better voice measured on Colab first). What each reader said goes in the ledger.
+- **Test first:** `showcase.json` records the reader and date for each language; a check fails when a
+  non-English sample in the gallery has none.
+- **Owner's part:** finds the readers.
+
+**H15.** An early preview with five creators (M)
+
+- **Do:** with E23's download, labelled "early preview", five creators from outside the project (at least
+  two writing in Hindi or Marathi) each make one video of their own idea without help. Every place someone
+  got stuck is written down and becomes a fix or a task before the first release.
+- **Measure:** how many finished, the time to each first video, and what each one hit.
+- **Owner's part:** finds the creators; a yes before the preview is shared.
+
 **E1a. The preview feeder (no window).** Size M.
 - *Do:* new crate `topslate-app` (its library has no Dioxus in it): a feeder that, for a project and a time, hands over a 960×540 frame from the one frame function, plays a range at 24 frames a second, and records every frame's time. Footage scenes come from a proxy when the file has one (D1). The safe-zone guides can be switched on.
 - *Test first:* the same bytes as the render's frame at that time; 24 frames a second sustained for ten seconds on the seed project with no frame slower than 41 ms (measured, with no window); a footage scene scrubs to any time in 100 ms or less; a time past the end gives the last frame, never a panic.
