@@ -1,0 +1,8 @@
+{
+  "model": "lyria-3.5",
+  "input": "Instrumental background music for a documentary video titled \"Solid-State Batteries\". Steady and unobtrusive, no vocals.",
+  "response_format": {
+    "type": "audio"
+  },
+  "store": false
+}

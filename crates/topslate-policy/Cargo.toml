@@ -1,0 +1,19 @@
+[package]
+name = "topslate-policy"
+description = "One function that decides every action an agent, a chat or the operator wants to take: allow, ask a person, or refuse."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+topslate-data = { workspace = true }
+
+[lints]
+workspace = true

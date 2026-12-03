@@ -1,0 +1,30 @@
+[package]
+name = "topslate-render"
+description = "The compositor: one function from a project and a time to a frame. Preview, thumbnails and export all call it."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+topslate-media = { workspace = true }
+thiserror = { workspace = true }
+tiny-skia = { workspace = true }
+cosmic-text = { workspace = true }
+fontdb = { workspace = true }
+unicode-script = { workspace = true }
+miniz_oxide = { workspace = true }
+
+[build-dependencies]
+miniz_oxide = { workspace = true }
+
+[dev-dependencies]
+sha2 = { workspace = true }
+topslate-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

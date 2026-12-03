@@ -1,0 +1,29 @@
+{
+  "name": "fix-a-voice-mismatch",
+  "description": "A narration changed by hand after its voice was made blocks the render; the assistant finds out, prices the fix, waits for the yes, and fixes it.",
+  "spec": "spec/examples/explainer-english.video.spec.md",
+  "level": 2,
+  "max_approve": "1.00",
+  "setup": {
+    "build": true,
+    "edit_spec": [{ "from": "The compressor squeezes that warm vapour", "to": "The compressor squeezes that vapour hard" }]
+  },
+  "requests": [{ "say": "The render is blocked. Fix it." }, { "approve": true }],
+  "model": [
+    { "call": "render", "args": { "project": ".", "presets": ["draft-360"] } },
+    { "call": "status", "args": { "project": "." } },
+    { "call": "estimate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "generate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "generate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "render", "args": { "project": ".", "presets": ["draft-360"] } },
+    { "say": "Fixed: the voice for that scene was made again and the video is rendered." }
+  ],
+  "expect": {
+    "outcomes": ["needs_person", "done"],
+    "tool_failed": [{ "tool": "render", "contains": "narration changed" }],
+    "generate_spent_equals_price": true,
+    "price_below": 100000,
+    "last_render_passed": true,
+    "model_answers_unused": 0
+  }
+}

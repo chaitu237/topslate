@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "image_safety",
+    "message": "Safety violations blocked image generation."
+  }
+}

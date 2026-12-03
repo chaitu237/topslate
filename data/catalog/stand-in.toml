@@ -1,0 +1,134 @@
+# The free placeholders (`--stand-in`): made on this computer, nothing sent anywhere, no cost. They
+# draw flat pictures, speak in tones and play a quiet track, so a whole video can be made and checked
+# without a key. Their ids are the names they record on every job.
+
+[provider]
+id = "stand-in"
+name = "Placeholder"
+read_on = "2026-11-18"
+source = "built-in"
+
+[[model]]
+id = "stand-in-image"
+name = "Placeholder picture"
+capabilities = ["image"]
+inputs = ["prompt"]
+job = "instant"
+
+[[model.control]]
+key = "size"
+kind = "choice"
+values = ["1k", "2k", "4k"]
+default = "2k"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-voice"
+name = "Placeholder voice"
+capabilities = ["speech"]
+inputs = ["text"]
+job = "instant"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-music"
+name = "Placeholder music"
+capabilities = ["music"]
+inputs = ["prompt"]
+job = "instant"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-ears"
+name = "Placeholder word timing"
+capabilities = ["transcribe"]
+inputs = ["audio"]
+job = "instant"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-research"
+name = "Placeholder research"
+capabilities = ["research"]
+inputs = ["prompt"]
+job = "instant"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-text"
+name = "Placeholder text"
+capabilities = ["text"]
+inputs = ["prompt"]
+job = "instant"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+# The slow kinds: each job is started, checked until it is ready, and collected, as a real provider's
+# would be (E12b). The placeholder makes its file with the project's own media helper.
+
+[[model]]
+id = "stand-in-video"
+name = "Placeholder video"
+capabilities = ["video"]
+inputs = ["prompt", "first_frame", "last_frame"]
+job = "async"
+
+[[model.control]]
+key = "duration_seconds"
+kind = "choice"
+values = ["5", "10"]
+default = "5"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-image-edit"
+name = "Placeholder picture edit"
+capabilities = ["image_edit"]
+inputs = ["prompt", "reference_images"]
+job = "async"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-lipsync"
+name = "Placeholder lip sync"
+capabilities = ["lipsync"]
+inputs = ["video", "audio"]
+job = "async"
+
+[model.price]
+rule = "per_request"
+amount = "0"
+
+[[model]]
+id = "stand-in-upscale"
+name = "Placeholder upscale"
+capabilities = ["upscale"]
+inputs = ["video", "reference_images"]
+job = "async"
+
+[model.price]
+rule = "per_request"
+amount = "0"

@@ -1,0 +1,56 @@
+# What is checked: every feature, so the desktop window's dependencies are covered, on the targets
+# this product is built for (macOS only for now). Linux-only dependencies (GTK, the web view's
+# Linux backend) can never be in a Mac program, so their advisories do not count here.
+# Allowed by the owner on 2026-11-17 (Question 58). Revisit if a Linux build is ever planned.
+[graph]
+all-features = true
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+
+[advisories]
+yanked = "deny"
+ignore = [
+    # Unmaintained, not vulnerable. Reached only through fontdb, which the
+    # text library requires, and it reads only the two fonts bundled with the
+    # program, never a font a user supplies. Revisit before user fonts are
+    # accepted (phase 3 brand kits). Decision D-117.
+    { id = "RUSTSEC-2026-0192", reason = "unmaintained font parser; reads only bundled fonts (D-117)" },
+    # Unmaintained, not vulnerable: no flaw is named. Published on 2026-11-17, after that morning's
+    # passing check. Reached only through rmcp (the MCP library, used by `topslate mcp`), which turns
+    # on schemars's `chrono04` feature; rmcp 3.10.0 does the same. Our own code does not use chrono.
+    # Allowed by the owner on 2026-11-17 ("ok 1.2.3", Question 57). Revisit when rmcp stops
+    # enabling `chrono04`, or when a flaw is named.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained date library reached only through rmcp and schemars; no flaw named (Question 57)" },
+    # Unmaintained, not vulnerable: no flaw is named. Reached only through dioxus-desktop, which
+    # hard-wires the `image` crate with AVIF, which pulls in rav1e and paste. Allowed by the owner on
+    # 2026-11-17 (Question 58). Revisit when Dioxus drops that dependency, or a flaw is named.
+    { id = "RUSTSEC-2024-0436", reason = "unmaintained macro crate reached only through dioxus-desktop, image and rav1e; no flaw named (Question 58)" },
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    # Added 2026-11-17 for the desktop window's dependencies (Question 58): both are permissive.
+    # NCSA is in libfuzzer-sys (through rav1e, which dioxus-desktop's `image` pulls in); the LLVM
+    # exception only adds permissions to Apache-2.0 (target-lexicon).
+    "NCSA",
+    "Apache-2.0 WITH LLVM-exception",
+]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

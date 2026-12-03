@@ -1,0 +1,30 @@
+# What the Home screen's free path does: a project from an idea, and its first video, with no key,
+# no model and no cost.
+
+# `topslate draft`: the placeholder script. It uses the person's own words, one scene a sentence; no
+# model writes anything. A real script comes from `topslate research`, which uses a text model and
+# costs money.
+[draft]
+# A longer idea is joined into at most this many scenes (neighbouring sentences together).
+max_scenes = 8
+# A sentence longer than this many words is split, at a comma when there is one.
+max_words = 24
+# The pace a scene is planned for before its voice is made. Once the voice is made, the voice's own
+# length sets the scene's.
+words_a_minute = 150
+
+[free_video]
+# The export presets of the free video made from a card on Home, for each shape (names from
+# `data/presets.toml`). Small, so it is quick.
+preset = "draft-360"
+preset_vertical = "draft-360-vertical"
+
+[paid_video]
+# The presets of a video made with a priced provider (Gemini), for each shape: full size.
+preset = "landscape-1080"
+preset_vertical = "vertical-1080"
+
+[ai_script]
+# What the AI writer (`topslate research`, priced) is asked for: about this many scenes and seconds.
+scenes = 6
+seconds = 45

@@ -1,0 +1,11 @@
+{
+  "id": "chatcmpl-t4", "object": "chat.completion", "model": "m",
+  "choices": [{
+    "index": 0,
+    "message": { "role": "assistant", "content": null, "tool_calls": [
+      { "id": "call_x", "type": "function", "function": { "name": "status", "arguments": "{project: batteries" } }
+    ] },
+    "finish_reason": "tool_calls"
+  }],
+  "usage": { "prompt_tokens": 100, "completion_tokens": 10 }
+}

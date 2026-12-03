@@ -1,0 +1,15 @@
+{
+  "id": "chatcmpl-t1", "object": "chat.completion", "model": "m",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant", "content": null,
+      "tool_calls": [{
+        "id": "call_abc", "type": "function",
+        "function": { "name": "status", "arguments": "{\"project\": \"batteries.topslate\"}" }
+      }]
+    },
+    "finish_reason": "tool_calls"
+  }],
+  "usage": { "prompt_tokens": 1500, "completion_tokens": 40, "total_tokens": 1540 }
+}

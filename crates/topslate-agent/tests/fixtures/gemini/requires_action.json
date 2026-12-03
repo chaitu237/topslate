@@ -1,0 +1,5 @@
+{
+  "id": "v1_fc_4", "status": "requires_action",
+  "steps": [{ "type": "function_call", "id": "fc_1", "name": "status", "arguments": { "project": "batteries.topslate" } }],
+  "usage": { "total_input_tokens": 100, "total_output_tokens": 10 }
+}

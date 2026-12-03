@@ -1,0 +1,9 @@
+{
+  "highlights": [
+    {"first": 1, "last": 40, "title": "The opening", "reason": "It states the claim.", "hook": "Here is the claim."},
+    {"first": 41, "last": 80, "title": "The example", "reason": "A concrete case.", "hook": "Watch this case."},
+    {"first": 81, "last": 120, "title": "The turn", "reason": "The argument changes.", "hook": "Then it turns."},
+    {"first": 121, "last": 160, "title": "The cost", "reason": "What it would take.", "hook": "Here is the cost."},
+    {"first": 161, "last": 200, "title": "The close", "reason": "The last step.", "hook": "This is the close."}
+  ]
+}

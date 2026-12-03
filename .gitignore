@@ -1,0 +1,94 @@
+# What git must never save for TopSlate.
+# If a file you need is caught by a rule here, add it with `git add -f` and say why in the commit.
+
+# --- Rust build output ---
+target/
+**/*.rs.bk
+*.pdb
+
+# --- Tools built or fetched on this computer ---
+tools/ffmpeg/work/
+tools/ffmpeg/out/
+
+# --- Projects, renders and real runs (made on this computer, can be large or private) ---
+*.topslate/cache/
+samples/real-run/
+
+# --- Media and model files: large, and footage may belong to someone else ---
+# Test footage and downloaded models live in ~/Library/Application Support/TopSlate, never here.
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.gguf
+*.onnx
+*.safetensors
+*.ckpt
+*.pt
+ggml-*.bin
+
+# --- Secrets: keys belong in the macOS Keychain, never in a file ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+credentials.json
+secrets.toml
+
+# --- Personal documents: never part of the project ---
+untitled folder/
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.pages
+*.numbers
+
+# --- Python (bench scripts and sidecars) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# --- JavaScript (the prototype) ---
+node_modules/
+
+# --- macOS ---
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# --- Editors ---
+.vscode/
+.idea/
+.fleet/
+*.swp
+*.swo
+*~
+
+# --- Logs and scratch ---
+*.log
+*.tmp
+*.partial
+
+# --- Local AI tool state (the shared agent instructions ARE tracked: AGENTS.md, .codex/, .gemini/, ...) ---
+.superpowers/
+.claude/settings.local.json

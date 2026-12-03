@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-13",
+  "source": "docs/plan/PROGRESS.md, B2 entry",
+  "engine": {
+    "label": "studio (this repository), real provider",
+    "commit": "75e6316",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": 5.3
+  },
+  "tasks": [
+    {
+      "id": "build-real-provider",
+      "title": "Whole video from the spec with the real provider (Gemini): 12 scenes, 37 jobs, 1080p landscape, $0.7808",
+      "recorded": {
+        "wall_s": 67.8,
+        "max_rss_mb": 612,
+        "sys_s": 9.46,
+        "page_reclaims": 814668
+      }
+    }
+  ],
+  "note": "B2, after the scheduler change; two 'slow down' answers that did not hold the run open"
+}

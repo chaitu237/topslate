@@ -1,0 +1,39 @@
+{
+  "model": "gemini-3.8-flash",
+  "input": "Plan a two-scene documentary about solid-state batteries.",
+  "response_format": {
+    "type": "text",
+    "mime_type": "application/json",
+    "schema": {
+      "type": "object",
+      "required": [
+        "title",
+        "scenes"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "narration"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "narration": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "store": false
+}

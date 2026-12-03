@@ -1,0 +1,15 @@
+Write the script for a documentary video titled "{title}".
+Topic: {topic}
+The video argues: {thesis}
+
+Facts you may use. Each is marked as sourced or unsourced. Use unsourced ones only with care, and never invent figures:
+{research}
+
+Write {scenes} scenes of about {seconds_each} seconds each. For each scene give:
+- title: a short heading
+- narration: what the narrator says, about {words_each} words, in plain spoken sentences with no stage directions
+- camera: one of {cameras}
+- style: a short snake_case label for the look, for example documentary_evidence, blueprint_technical, data_motion or editorial_kinetic
+- callout: an optional short fact to show on screen, such as "Charge window: 9 min"
+- seconds: the scene's length in whole seconds
+Write every title, narration and callout in the same language as the title, the topic and the argument above (if they are in Hindi, write in Hindi; if in Marathi, in Marathi), in the script that language is usually written in. Keep every figure consistent with the facts above.

@@ -1,0 +1,5 @@
+{
+  "id": "chatcmpl-t6", "object": "chat.completion", "model": "m",
+  "choices": [{ "index": 0, "message": { "role": "assistant", "content": "The proj" }, "finish_reason": "length" }],
+  "usage": { "prompt_tokens": 100, "completion_tokens": 4096 }
+}

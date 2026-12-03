@@ -1,0 +1,36 @@
+[package]
+name = "topslate-pipeline"
+description = "Production steps as one engine: estimate, generate pictures, voices, timings and music through jobs, and render the finished videos."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-audio = { workspace = true }
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+topslate-export = { workspace = true }
+topslate-jobs = { workspace = true }
+topslate-media = { workspace = true }
+topslate-providers = { workspace = true }
+topslate-render = { workspace = true }
+topslate-secrets = { workspace = true }
+topslate-spec = { workspace = true }
+topslate-store = { workspace = true }
+futures = { workspace = true }
+rustix = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+ulid = { workspace = true }
+
+[dev-dependencies]
+async-trait = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "topslate-jobs"
+description = "Every slow or paid action as a durable job: reused when already done, retried when the network fails, stopped before it crosses a spend cap."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-brand = { workspace = true }
+topslate-core = { workspace = true }
+topslate-providers = { workspace = true }
+topslate-secrets = { workspace = true }
+topslate-store = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+ulid = { workspace = true }
+
+[dev-dependencies]
+topslate-spec = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,37 @@
+# Camera moves by name. A scene's `camera_rig` picks one; a name that is not
+# here uses `default`.
+#
+# scale: how far in, 1.0 = the picture just covers the frame. Never below 1.0.
+# x, y:  the point of the picture held at the centre of the frame, 0 to 1
+#        from the left and from the top. A view that would show past the
+#        picture's edge is pulled back inside.
+# ease:  "in_out" starts and ends gently; "linear" moves at one speed.
+
+[default]
+start = { scale = 1.04, x = 0.50, y = 0.50 }
+end = { scale = 1.10, x = 0.50, y = 0.50 }
+ease = "in_out"
+
+# Looking up at the subject: starts low in the picture and rises.
+[low_angle_24mm]
+start = { scale = 1.10, x = 0.50, y = 0.60 }
+end = { scale = 1.18, x = 0.50, y = 0.52 }
+ease = "in_out"
+
+# Tight on the subject, creeping closer.
+[closeup_85mm]
+start = { scale = 1.35, x = 0.50, y = 0.50 }
+end = { scale = 1.45, x = 0.50, y = 0.50 }
+ease = "in_out"
+
+# Over the shoulder: a sideways drift.
+[ots_50mm]
+start = { scale = 1.20, x = 0.44, y = 0.50 }
+end = { scale = 1.20, x = 0.56, y = 0.50 }
+ease = "in_out"
+
+# From the whole picture to its centre.
+[push_in_35mm]
+start = { scale = 1.00, x = 0.50, y = 0.50 }
+end = { scale = 1.25, x = 0.50, y = 0.50 }
+ease = "in_out"

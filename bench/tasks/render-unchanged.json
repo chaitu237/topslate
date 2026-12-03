@@ -1,0 +1,9 @@
+{
+  "id": "render-unchanged",
+  "title": "Render again with nothing changed",
+  "description": "Every scene piece is kept: only the sound, the join and the checks run.",
+  "kind": "render",
+  "before_each": "none",
+  "spec": "samples/batteries-80s.video.spec.md",
+  "preset": "landscape-1080"
+}

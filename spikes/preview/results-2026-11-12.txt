@@ -1,0 +1,17 @@
+candidate=A custom protocol, raw RGBA to canvas
+frame_size=960x540
+frames_rendered=1201
+rust_render_ms_avg=4.65
+frames_shown=1201
+seconds=20.02
+fps_avg=60.00
+frame_gap_ms_p50=17.00
+frame_gap_ms_p95=18.00
+frame_gap_ms_max=21.00
+frames_slower_than_24fps=0
+fetch_and_copy_ms_p50=5.00
+fetch_and_copy_ms_p95=7.00
+timeline_scenes=200
+key_moves_measured=100
+key_to_selection_ms_p50=8.00
+key_to_selection_ms_p95=9.00

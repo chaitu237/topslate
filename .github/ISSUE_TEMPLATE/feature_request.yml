@@ -1,0 +1,19 @@
+name: An idea
+description: Something TopSlate could do, or do better.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to make
+      description: The video or the job you are trying to do, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What gets in the way today
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help

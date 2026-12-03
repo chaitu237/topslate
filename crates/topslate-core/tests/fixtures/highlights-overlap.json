@@ -1,0 +1,6 @@
+{
+  "highlights": [
+    {"first": 1, "last": 40, "title": "One", "reason": "The first.", "hook": "One."},
+    {"first": 31, "last": 70, "title": "Two", "reason": "The second.", "hook": "Two."}
+  ]
+}

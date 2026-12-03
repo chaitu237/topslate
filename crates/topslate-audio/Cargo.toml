@@ -1,0 +1,22 @@
+[package]
+name = "topslate-audio"
+description = "The sound of a video: voice and music mixed as a stream, music ducked under the voice, loudness measured to EBU R128."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+ebur128 = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+topslate-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

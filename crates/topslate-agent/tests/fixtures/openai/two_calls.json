@@ -1,0 +1,15 @@
+{
+  "id": "chatcmpl-t2", "object": "chat.completion", "model": "m",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant", "content": "Let me look at two things.",
+      "tool_calls": [
+        { "id": "call_1", "type": "function", "function": { "name": "status", "arguments": "{\"project\": \"batteries.topslate\"}" } },
+        { "id": "call_2", "type": "function", "function": { "name": "estimate", "arguments": "{\"project\": \"batteries.topslate\", \"stand_in\": \"priced\"}" } }
+      ]
+    },
+    "finish_reason": "tool_calls"
+  }],
+  "usage": { "prompt_tokens": 1600, "completion_tokens": 90, "total_tokens": 1690 }
+}

@@ -1,0 +1,40 @@
+# Text services that speak the OpenAI "chat completions" protocol: a server on this computer
+# (Ollama, llama.cpp, LM Studio and the like) or a cloud service. Each [[profile]] is one place
+# to send text requests to; choose it with --text-provider NAME. Prices are US dollars per million
+# tokens, written as text so they are read exactly; a price that is wrong or low makes an estimate
+# low, so read it from the service's own price page and write the date in `read_on`.
+#
+# A profile for a cloud service looks like this (no cloud service is listed until its model name
+# and price have been read from its page and the owner has agreed to spend there):
+#
+#   [[profile]]
+#   name = "example"
+#   base_url = "https://api.example.com/v1/"   # https, ending in a slash
+#   key_name = "example_api_key"               # the Keychain name the key is kept under
+#   read_on = "2026-01-01"
+#   [[profile.model]]
+#   model = "the-model-name"
+#   price_in_per_million = "0.50"
+#   price_out_per_million = "1.50"
+#   seconds = 30
+#   requests_per_minute = 0
+#
+# Only a server on this computer may be reached without https.
+
+[[profile]]
+name = "local"
+# A text server on this computer. Port 11434 is Ollama's; llama.cpp's `llama-server` is started on
+# it as docs/guide/local-text.md says. Another port: change it here, or set TOPSLATE_TEXT_PROVIDER_URL
+# for one run.
+base_url = "http://localhost:11434/v1/"
+read_on = "2026-11-15"
+
+[[profile.model]]
+# The name the local server answers to (`llama-server --alias qwen3-8b`, F6). Free: it runs on this
+# computer.
+model = "qwen3-8b"
+price_in_per_million = "0"
+price_out_per_million = "0"
+# A model on a laptop is slow: this is only the time shown in estimates.
+seconds = 120
+requests_per_minute = 0

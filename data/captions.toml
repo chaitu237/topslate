@@ -1,0 +1,41 @@
+# How captions look. Sizes are fractions of the frame's shorter side, so a
+# 1080p landscape and a 1080x1920 vertical video get the same text size.
+# Safe zones are fractions of the frame's width (side) or height (top, bottom)
+# that captions and callouts stay out of; the vertical zone leaves room for
+# the platforms' own buttons and titles.
+
+family = "Inter"
+weight = 650
+size = 0.052
+callout_size = 0.034
+# A caption shows at most this many characters before the next one starts.
+max_chars = 32
+max_lines = 2
+text = "#FFFFFF"
+highlight = "#FBBF24"
+# WCAG contrast ratio. Below this, a dark band is drawn behind the text.
+min_contrast = 4.5
+
+[landscape]
+bottom = 0.08
+side = 0.05
+top = 0.05
+
+[vertical]
+bottom = 0.22
+side = 0.06
+top = 0.12
+
+# How fast captions can be read: visible characters a second (a "visible character" is what a
+# reader sees as one, so Devanagari's vowel signs are not counted apart). A scene shorter than its
+# narration needs is reported. `latin` is also used for any script without a speed of its own, and
+# then the report says so. Names: latin, devanagari, bengali, gurmukhi, gujarati, odia, tamil,
+# telugu, kannada, malayalam.
+[reading]
+latin = 23.5
+# Calibrated 2026-11-15 by the owner reading Hindi (task F10): of 15, 19 and 23.5, only 15 was
+# comfortable. Method and answer: docs/phases/f10-reading-speed.md.
+devanagari = 15
+# Added for a scene with an on-screen callout, and the least time any scene needs.
+callout_seconds = 0.45
+floor_seconds = 1.8

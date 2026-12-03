@@ -1,0 +1,2 @@
+{ "id": "msg_06", "type": "message", "role": "assistant", "stop_reason": "pause_turn",
+  "content": [ { "type": "text", "text": "Working..." } ], "usage": { "input_tokens": 100, "output_tokens": 5 } }

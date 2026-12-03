@@ -1,0 +1,12 @@
+Choose the best moments of this talk for short videos.
+
+The words are numbered, one to a line: the number, the start time in seconds, then the word.
+Choose exactly {count} moments.
+Each moment lasts between {min_seconds} and {max_seconds} seconds.
+A moment starts at the first word of a sentence and ends at the last word of a sentence.
+Moments do not share a word.
+Answer with JSON only, in this shape and with no other fields:
+{shape}
+
+The words:
+{transcript}

@@ -1,0 +1,12 @@
+TopSlate
+Copyright 2026 The TopSlate contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or depends on third-party software and data. Each source that is
+copied or ported into this repository has its own file in THIRD_PARTY_NOTICES/
+with the original copyright and licence text. Bundled fonts keep their own
+licences (SIL Open Font License 1.1); see assets/fonts/*/OFL.txt.
+
+Sources whose own NOTICE text must be carried over (Apache License 2.0, section
+4(d)) are listed below. None has been copied yet.

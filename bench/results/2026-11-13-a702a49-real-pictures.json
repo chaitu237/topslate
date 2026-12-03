@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kind": "measured",
+  "date": "2026-11-13",
+  "engine": {
+    "label": "studio (this repository), real pictures",
+    "commit": "a702a49",
+    "dirty": false,
+    "program_bytes": 20829424,
+    "helper": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "model": "Mac16,10",
+    "cores": 10,
+    "memory_gb": 16,
+    "os": "macOS 26.6.2",
+    "load_1m_start": 7.02
+  },
+  "runs_per_task": 3,
+  "tasks": [
+    {
+      "id": "render-cold",
+      "title": "Cold render of the 12-scene sample: 12 pictures, 12 voices, music, captions; 1080p, 24 fps, 73.2 s",
+      "runs": [
+        {
+          "wall_s": 15.154,
+          "user_s": 48.377,
+          "sys_s": 5.863,
+          "max_rss_mb": 350.0,
+          "page_reclaims": 712343,
+          "frames": 1756,
+          "passed": true,
+          "fps": 116.1
+        },
+        {
+          "wall_s": 13.592,
+          "user_s": 45.271,
+          "sys_s": 5.783,
+          "max_rss_mb": 417.8,
+          "page_reclaims": 707874,
+          "frames": 1756,
+          "passed": true,
+          "fps": 129.3
+        },
+        {
+          "wall_s": 13.42,
+          "user_s": 43.754,
+          "sys_s": 5.86,
+          "max_rss_mb": 410.2,
+          "page_reclaims": 707664,
+          "frames": 1756,
+          "passed": true,
+          "fps": 131.0
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 13.592,
+          "min": 13.42,
+          "max": 15.154
+        },
+        "user_s": {
+          "median": 45.271,
+          "min": 43.754,
+          "max": 48.377
+        },
+        "sys_s": {
+          "median": 5.86,
+          "min": 5.783,
+          "max": 5.863
+        },
+        "max_rss_mb": {
+          "median": 410.2,
+          "min": 350.0,
+          "max": 417.8
+        },
+        "page_reclaims": {
+          "median": 707874,
+          "min": 707664,
+          "max": 712343
+        },
+        "frames": {
+          "median": 1756,
+          "min": 1756,
+          "max": 1756
+        },
+        "fps": {
+          "median": 129.3,
+          "min": 116.1,
+          "max": 131.0
+        }
+      }
+    },
+    {
+      "id": "render-edit",
+      "title": "Render after changing one scene's camera move",
+      "runs": [
+        {
+          "wall_s": 2.49,
+          "user_s": 4.826,
+          "sys_s": 0.744,
+          "max_rss_mb": 258.8,
+          "page_reclaims": 94528,
+          "frames": 1756,
+          "passed": true
+        },
+        {
+          "wall_s": 2.603,
+          "user_s": 4.843,
+          "sys_s": 0.791,
+          "max_rss_mb": 259.0,
+          "page_reclaims": 94356,
+          "frames": 1756,
+          "passed": true
+        },
+        {
+          "wall_s": 2.927,
+          "user_s": 4.743,
+          "sys_s": 0.742,
+          "max_rss_mb": 258.8,
+          "page_reclaims": 95357,
+          "frames": 1756,
+          "passed": true
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 2.603,
+          "min": 2.49,
+          "max": 2.927
+        },
+        "user_s": {
+          "median": 4.826,
+          "min": 4.743,
+          "max": 4.843
+        },
+        "sys_s": {
+          "median": 0.744,
+          "min": 0.742,
+          "max": 0.791
+        },
+        "max_rss_mb": {
+          "median": 258.8,
+          "min": 258.8,
+          "max": 259.0
+        },
+        "page_reclaims": {
+          "median": 94528,
+          "min": 94356,
+          "max": 95357
+        },
+        "frames": {
+          "median": 1756,
+          "min": 1756,
+          "max": 1756
+        }
+      }
+    },
+    {
+      "id": "render-unchanged",
+      "title": "Render again with nothing changed",
+      "runs": [
+        {
+          "wall_s": 1.597,
+          "user_s": 1.229,
+          "sys_s": 0.237,
+          "max_rss_mb": 22.7,
+          "page_reclaims": 25740,
+          "frames": 1756,
+          "passed": true
+        },
+        {
+          "wall_s": 1.844,
+          "user_s": 1.2,
+          "sys_s": 0.237,
+          "max_rss_mb": 23.2,
+          "page_reclaims": 25857,
+          "frames": 1756,
+          "passed": true
+        },
+        {
+          "wall_s": 1.795,
+          "user_s": 1.224,
+          "sys_s": 0.253,
+          "max_rss_mb": 22.6,
+          "page_reclaims": 25695,
+          "frames": 1756,
+          "passed": true
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 1.795,
+          "min": 1.597,
+          "max": 1.844
+        },
+        "user_s": {
+          "median": 1.224,
+          "min": 1.2,
+          "max": 1.229
+        },
+        "sys_s": {
+          "median": 0.237,
+          "min": 0.237,
+          "max": 0.253
+        },
+        "max_rss_mb": {
+          "median": 22.7,
+          "min": 22.6,
+          "max": 23.2
+        },
+        "page_reclaims": {
+          "median": 25740,
+          "min": 25695,
+          "max": 25857
+        },
+        "frames": {
+          "median": 1756,
+          "min": 1756,
+          "max": 1756
+        }
+      }
+    }
+  ],
+  "note": "the project from the B1 paid run, copied; real 2K pictures and voices"
+}

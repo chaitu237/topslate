@@ -1,0 +1,1 @@
+{ "id": "chatcmpl-fixture-5", "object": "chat.completion", "model": "m", "choices": [] }

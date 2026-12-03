@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-12",
+  "source": "docs/phases/measurements-2026-11-12.md, section H1",
+  "engine": {
+    "label": "studio (this repository), real provider (before this plan)",
+    "commit": null,
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": null
+  },
+  "tasks": [
+    {
+      "id": "build-real-provider",
+      "title": "Whole video from the spec with the real provider (Gemini): 12 scenes, 37 jobs, 1080p landscape, $0.7808",
+      "recorded": {
+        "wall_s": 217,
+        "max_rss_mb": 500
+      }
+    }
+  ],
+  "note": "two 'slow down' waits (44 s and 59 s)"
+}

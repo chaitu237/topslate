@@ -1,0 +1,8 @@
+{
+  "id": "v1_fc_1", "status": "completed",
+  "steps": [
+    { "type": "thought", "signature": "c2lnbmF0dXJlLW9wYXF1ZQ==", "summary": [{ "type": "text", "text": "I should look at the project first." }] },
+    { "type": "function_call", "id": "fc_1", "name": "status", "arguments": { "project": "batteries.topslate" } }
+  ],
+  "usage": { "total_input_tokens": 1500, "total_output_tokens": 40, "total_thought_tokens": 200, "total_tool_use_tokens": 0 }
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gemini-3.8-flash-lite-tts",
+  "input": [
+    {
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Inside a sub-zero dry-room lab, engineers stack ceramic separators."
+        }
+      ]
+    }
+  ],
+  "response_format": {
+    "type": "audio"
+  },
+  "generation_config": {
+    "speech_config": [
+      {
+        "voice": "Kore"
+      }
+    ]
+  },
+  "store": false
+}

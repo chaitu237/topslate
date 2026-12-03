@@ -1,0 +1,124 @@
+# Gemini models, prices and limits. Prices are US dollars, written as text so
+# they are read exactly. Where a price is due to rise, the higher one is used
+# (D-114), so estimates can be high but never low.
+# Read from https://aistudio.google.com/docs/pricing on 2026-11-11.
+
+name = "gemini"
+host = "generativelanguage.googleapis.com"
+read_on = "2026-11-11"
+# Grounding with Google Search, per request beyond the free monthly allowance.
+grounding_per_request = "0.014"
+# The most calls to one model that may run at once. After a "slow down" answer
+# the program halves this for that model and raises it again one at a time.
+max_at_once = 8
+
+[image]
+model = "gemini-nano-banana-2.1"
+# A word in the model's name, to find others like it in the provider's list when it is withdrawn.
+family = "image"
+# The picture sizes this model offers, smallest first.
+sizes = ["1k", "2k", "4k"]
+price_1k = "0.0336"
+price_2k = "0.0504"
+price_4k = "0.113"
+seconds = 20
+# Calls a minute this model allows. 0 = not known, so calls are not spaced.
+# The run of 2026-11-13 (B1) had no "slow down" answer, so none is known yet.
+requests_per_minute = 0
+
+[speech]
+model = "gemini-3.8-flash-lite-tts"
+family = "tts"
+# Languages this voice has been tried with (the owner listened to Hindi and Marathi: 2 of 5, 2026-11-13).
+# Others may work; they have not been checked.
+tested_languages = ["en", "hi", "mr"]
+# Billed per started 10 seconds of audio.
+price_per_10s = "0.003"
+# For estimates: how fast the voices speak.
+words_per_minute = 156
+seconds = 10
+requests_per_minute = 0
+
+[transcribe]
+model = "gemini-3.5-transcribe"
+family = "transcribe"
+# Audio in plus text out, per started minute.
+price_per_minute = "0.005"
+# Word timings are only given for audio up to this long.
+max_timed_minutes = 30
+seconds = 10
+requests_per_minute = 0
+
+[music]
+model = "lyria-3.5"
+family = "lyria"
+price_per_track = "0.08"
+seconds = 60
+requests_per_minute = 0
+
+[text]
+model = "gemini-3.8-flash"
+price_in_per_million = "1.50"
+price_out_per_million = "7.50"
+seconds = 20
+requests_per_minute = 0
+# How many tokens one research answer, and the script after it, are assumed to hold when a price is
+# estimated, thinking included. A model that thinks more needs a bigger figure.
+research_output_tokens = 2000
+script_output_tokens = 4000
+
+# Other models the text work (research and the script) may use instead of the one above, chosen by
+# name with --text-model. Prices are those on the provider's page (the Gemini 4 models read on
+# 2026-11-13, the others 2026-11-04; per million
+# tokens); where a price is due to rise, the higher one is used (D-114), so an estimate is high and
+# never low. Whether a key can use a model is checked by `topslate key test gemini`.
+[[text_alternative]]
+model = "gemini-4-hydrogen"
+# $1.50 and $7.50, no rise announced (the page read 2026-11-13).
+# Measured 2026-11-13: one research cost $0.1507 against an estimate of $0.0572 for that call, because
+# this model thinks far more than the usual 2,000 output tokens. The figure below is about 40 percent
+# above what that one run implies (about 14,500 tokens); it comes from ONE run, so re-measure it.
+price_in_per_million = "1.50"
+price_out_per_million = "7.50"
+seconds = 25
+requests_per_minute = 0
+research_output_tokens = 20000
+script_output_tokens = 4000
+
+[[text_alternative]]
+model = "gemini-4-argon"
+# $2.00 and $10.00 until 2026-11-30, then $4.00 and $20.00.
+price_in_per_million = "4.00"
+price_out_per_million = "20.00"
+seconds = 40
+requests_per_minute = 0
+
+[[text_alternative]]
+model = "gemini-4-carbon"
+# $2.00 and $10.00 through 2026-11-30, then $4.00 and $20.00 (the page read 2026-11-13).
+price_in_per_million = "4.00"
+price_out_per_million = "20.00"
+seconds = 50
+requests_per_minute = 0
+
+[[text_alternative]]
+model = "gemini-3.1-pro-preview"
+# $2.00 and $12.00 up to 200 thousand prompt tokens, $4.00 and $18.00 above.
+price_in_per_million = "4.00"
+price_out_per_million = "18.00"
+seconds = 40
+requests_per_minute = 0
+
+[[text_alternative]]
+model = "gemini-3.5-flash-lite"
+price_in_per_million = "0.30"
+price_out_per_million = "2.50"
+seconds = 15
+requests_per_minute = 0
+
+[[text_alternative]]
+model = "gemini-3.1-flash-lite"
+price_in_per_million = "0.25"
+price_out_per_million = "1.50"
+seconds = 15
+requests_per_minute = 0

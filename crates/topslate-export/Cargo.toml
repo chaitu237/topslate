@@ -1,0 +1,27 @@
+[package]
+name = "topslate-export"
+description = "Turns a project into a finished MP4 with caption files, checks the result, and never leaves a half-written file under a final name."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+topslate-media = { workspace = true }
+topslate-render = { workspace = true }
+topslate-audio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+topslate-core = { workspace = true, features = ["testing"] }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

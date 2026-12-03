@@ -1,0 +1,6 @@
+{
+  "name": "OpusCraft Studio",
+  "description": "Hybrid AI video creation engine, stateless Q-Map non-linear editor, 6-camera AI cinematography simulator, hardware-aware local model router, MCP agent bridge, workflow cloner, and multi-platform publisher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

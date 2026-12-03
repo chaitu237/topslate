@@ -1,0 +1,8 @@
+# Settings for every build of this workspace.
+
+[env]
+# The SQLite built into the program (rusqlite's `bundled`) leaves out the add-ons nothing here uses:
+# full-text search (FTS3, FTS5), map indexes (R-tree) and page statistics (dbstat). About 0.4 MB less
+# in both the program and the desktop app (measured 2026-11-17). `libsqlite3-sys` reads this setting
+# in its build script; `crates/topslate-store/tests/sqlite_build.rs` checks it took effect.
+LIBSQLITE3_FLAGS = "-USQLITE_ENABLE_FTS3 -USQLITE_ENABLE_FTS3_PARENTHESIS -USQLITE_ENABLE_FTS5 -USQLITE_ENABLE_RTREE -USQLITE_ENABLE_DBSTAT_VTAB"

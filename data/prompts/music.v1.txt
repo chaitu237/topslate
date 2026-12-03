@@ -1,0 +1,3 @@
+Instrumental background music for a documentary video titled "{title}".
+The mood follows this argument: {thesis}
+Steady and unobtrusive, no vocals, no sudden changes, suitable to sit quietly under narration.

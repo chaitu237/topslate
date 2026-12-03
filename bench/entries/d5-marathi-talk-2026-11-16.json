@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-16",
+  "source": "docs/plan/PROGRESS.md, D5: one run of topslate transcribe --language mr on the Marathi talk",
+  "engine": {
+    "label": "studio (this repository), whisper-small",
+    "commit": "a7c821a",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": 3.29
+  },
+  "tasks": [
+    {
+      "id": "transcribe-whisper-small",
+      "title": "Hear the words of the Marathi talk (38 min 36 s, 640×360) with whisper-small, in pieces at quiet moments",
+      "recorded": {
+        "wall_s": 834.94,
+        "max_rss_mb": 934,
+        "sys_s": 38.15,
+        "page_reclaims": 2594602
+      }
+    }
+  ],
+  "note": "3870 words, 20 pieces, $0.00. Processor time 359.08 s. Memory is whisper-cli's peak, 956112 KB, which matches time -l maximum resident set size 979238912 bytes. The studio process itself stayed near 1 MB."
+}

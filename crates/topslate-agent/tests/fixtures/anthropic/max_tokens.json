@@ -1,0 +1,2 @@
+{ "id": "msg_04", "type": "message", "role": "assistant", "stop_reason": "max_tokens",
+  "content": [ { "type": "text", "text": "The proj" } ], "usage": { "input_tokens": 100, "output_tokens": 8192 } }

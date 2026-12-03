@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-11-11T05:30:00Z",
+  "discoverySources": [
+    {
+      "id": "hf_safetensors_gguf",
+      "name": "Hugging Face Hub (Safetensors & GGUF Verified Feed)",
+      "endpoint": "https://huggingface.co/api/models",
+      "pollIntervalMinutes": 360,
+      "requirePickleFree": true
+    },
+    {
+      "id": "video_arena_shotbench",
+      "name": "Video Arena & ShotBench Perceptual Telemetry",
+      "endpoint": "https://artificialanalysis.ai/api/v2/media-benchmarks",
+      "pollIntervalMinutes": 720,
+      "requirePickleFree": true
+    },
+    {
+      "id": "cloud_multimodal_gateways",
+      "name": "Managed Cloud Multimodal Endpoints (Gemini / Veo / fal)",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
+      "pollIntervalMinutes": 240,
+      "requirePickleFree": true
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "qualityFidelity",
+      "label": "Quality & Fidelity",
+      "unit": "0-100 Elo",
+      "higherIsBetter": true
+    },
+    {
+      "key": "temporalPromptAdherence",
+      "label": "Temporal & Prompt Lock",
+      "unit": "0-100 VBench",
+      "higherIsBetter": true
+    },
+    {
+      "key": "vramEfficiency",
+      "label": "VRAM Efficiency",
+      "unit": "0-100 Fit",
+      "higherIsBetter": true
+    },
+    {
+      "key": "latencyThroughput",
+      "label": "Latency & RTF Speed",
+      "unit": "0-100 Speed",
+      "higherIsBetter": true
+    },
+    {
+      "key": "licenseCommercialSafety",
+      "label": "License & Safety",
+      "unit": "0-100 Indemnity",
+      "higherIsBetter": true
+    },
+    {
+      "key": "costEfficiency",
+      "label": "FinOps Cost Efficiency",
+      "unit": "0-100 $/min",
+      "higherIsBetter": true
+    },
+    {
+      "key": "ecosystemMaturity",
+      "label": "Worker Maturity",
+      "unit": "0-100 Native",
+      "higherIsBetter": true
+    }
+  ],
+  "weightProfiles": {
+    "hybrid_prosumer_16gb": {
+      "label": "Hybrid Prosumer Studio (16 GB VRAM Balanced)",
+      "description": "Balances perceptual cinema quality with 16 GB MemoryGovernor fit and Apache-2.0 commercial safety.",
+      "weights": {
+        "qualityFidelity": 0.22,
+        "temporalPromptAdherence": 0.18,
+        "vramEfficiency": 0.16,
+        "latencyThroughput": 0.12,
+        "licenseCommercialSafety": 0.12,
+        "costEfficiency": 0.10,
+        "ecosystemMaturity": 0.10
+      }
+    },
+    "offline_zero_credit_laptop": {
+      "label": "Air-Gapped / Zero-Credit Laptop (8–12 GB VRAM)",
+      "description": "Heavily prioritizes low VRAM quantization, zero cloud spend, and permissive offline weights.",
+      "weights": {
+        "qualityFidelity": 0.12,
+        "temporalPromptAdherence": 0.12,
+        "vramEfficiency": 0.28,
+        "latencyThroughput": 0.14,
+        "licenseCommercialSafety": 0.12,
+        "costEfficiency": 0.14,
+        "ecosystemMaturity": 0.08
+      }
+    },
+    "flagship_cinema_master": {
+      "label": "Flagship Cinema Master (Max Visual & Temporal Fidelity)",
+      "description": "Maximizes perceptual fidelity and temporal trajectory lock across Tier 3/4 GPUs and cloud bursts.",
+      "weights": {
+        "qualityFidelity": 0.34,
+        "temporalPromptAdherence": 0.28,
+        "vramEfficiency": 0.06,
+        "latencyThroughput": 0.08,
+        "licenseCommercialSafety": 0.10,
+        "costEfficiency": 0.05,
+        "ecosystemMaturity": 0.09
+      }
+    },
+    "rapid_social_turnaround": {
+      "label": "Rapid News & Shorts Turnaround (Low Latency)",
+      "description": "Optimizes sub-second throughput, real-time speech alignment, and predictable cloud/local dispatch.",
+      "weights": {
+        "qualityFidelity": 0.16,
+        "temporalPromptAdherence": 0.15,
+        "vramEfficiency": 0.14,
+        "latencyThroughput": 0.28,
+        "licenseCommercialSafety": 0.10,
+        "costEfficiency": 0.08,
+        "ecosystemMaturity": 0.09
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "ltx_2_5_gguf",
+      "name": "LTX-2.5 22B DiT (Synced Audio+Video)",
+      "modality": "video",
+      "execution": "local_weights",
+      "format": "gguf",
+      "minVramGb": 14,
+      "license": "Commercial-Cap-10M",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 82,
+      "scores7d": {
+        "qualityFidelity": 91,
+        "temporalPromptAdherence": 93,
+        "vramEfficiency": 78,
+        "latencyThroughput": 86,
+        "licenseCommercialSafety": 84,
+        "costEfficiency": 96,
+        "ecosystemMaturity": 88
+      }
+    },
+    {
+      "id": "wan_2_2_ti2v_5b",
+      "name": "Wan 2.2 TI2V-5B (GGUF Q5)",
+      "modality": "video",
+      "execution": "local_weights",
+      "format": "gguf",
+      "minVramGb": 12,
+      "license": "Apache-2.0",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 80,
+      "scores7d": {
+        "qualityFidelity": 87,
+        "temporalPromptAdherence": 89,
+        "vramEfficiency": 86,
+        "latencyThroughput": 84,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 98,
+        "ecosystemMaturity": 92
+      }
+    },
+    {
+      "id": "z_image_turbo_6b",
+      "name": "Z-Image-Turbo 6B",
+      "modality": "image",
+      "execution": "local_weights",
+      "format": "safetensors",
+      "minVramGb": 8,
+      "license": "Apache-2.0",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 80,
+      "scores7d": {
+        "qualityFidelity": 89,
+        "temporalPromptAdherence": 90,
+        "vramEfficiency": 91,
+        "latencyThroughput": 94,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 98,
+        "ecosystemMaturity": 93
+      }
+    },
+    {
+      "id": "qwen_image_2512",
+      "name": "Qwen-Image-2512 (20B FP8)",
+      "modality": "image",
+      "execution": "local_weights",
+      "format": "safetensors",
+      "minVramGb": 20,
+      "license": "Apache-2.0",
+      "discoveredFrom": "video_arena_shotbench",
+      "autoPromoteAbove": 84,
+      "scores7d": {
+        "qualityFidelity": 96,
+        "temporalPromptAdherence": 95,
+        "vramEfficiency": 62,
+        "latencyThroughput": 74,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 94,
+        "ecosystemMaturity": 85
+      }
+    },
+    {
+      "id": "flux_2_klein_4b",
+      "name": "FLUX.2 [klein] 4B INT8",
+      "modality": "image",
+      "execution": "local_weights",
+      "format": "gguf",
+      "minVramGb": 8,
+      "license": "Apache-2.0",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 78,
+      "scores7d": {
+        "qualityFidelity": 85,
+        "temporalPromptAdherence": 86,
+        "vramEfficiency": 94,
+        "latencyThroughput": 96,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 99,
+        "ecosystemMaturity": 94
+      }
+    },
+    {
+      "id": "parakeet_tdt_v3",
+      "name": "NVIDIA Parakeet TDT v3",
+      "modality": "stt",
+      "execution": "local_weights",
+      "format": "onnx",
+      "minVramGb": 2,
+      "license": "Apache-2.0",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 82,
+      "scores7d": {
+        "qualityFidelity": 94,
+        "temporalPromptAdherence": 96,
+        "vramEfficiency": 98,
+        "latencyThroughput": 98,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 100,
+        "ecosystemMaturity": 95
+      }
+    },
+    {
+      "id": "kokoro_82m_tts",
+      "name": "Kokoro-82M Multi-Voice TTS",
+      "modality": "tts",
+      "execution": "local_weights",
+      "format": "onnx",
+      "minVramGb": 0,
+      "license": "Apache-2.0",
+      "discoveredFrom": "hf_safetensors_gguf",
+      "autoPromoteAbove": 80,
+      "scores7d": {
+        "qualityFidelity": 86,
+        "temporalPromptAdherence": 88,
+        "vramEfficiency": 100,
+        "latencyThroughput": 97,
+        "licenseCommercialSafety": 99,
+        "costEfficiency": 100,
+        "ecosystemMaturity": 96
+      }
+    },
+    {
+      "id": "cloud_gemini_suite",
+      "name": "Google Gemini 3.8 Flash + TTS + Search Grounding",
+      "modality": "tts",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 85,
+      "scores7d": {
+        "qualityFidelity": 95,
+        "temporalPromptAdherence": 96,
+        "vramEfficiency": 100,
+        "latencyThroughput": 93,
+        "licenseCommercialSafety": 95,
+        "costEfficiency": 84,
+        "ecosystemMaturity": 97
+      }
+    },
+    {
+      "id": "cloud_multi_router",
+      "name": "Multi-Cloud Cinema Router (Veo 3.1 · Kling 3.0)",
+      "modality": "video",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 85,
+      "scores7d": {
+        "qualityFidelity": 97,
+        "temporalPromptAdherence": 96,
+        "vramEfficiency": 100,
+        "latencyThroughput": 82,
+        "licenseCommercialSafety": 92,
+        "costEfficiency": 64,
+        "ecosystemMaturity": 91
+      }
+    },
+    {
+      "id": "gemini_nano_banana_2_1",
+      "name": "Gemini Nano Banana 2.1 (1K/2K/4K Keyframe Create & Edit)",
+      "modality": "image",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 84,
+      "scores7d": {
+        "qualityFidelity": 97,
+        "temporalPromptAdherence": 95,
+        "vramEfficiency": 100,
+        "latencyThroughput": 90,
+        "licenseCommercialSafety": 96,
+        "costEfficiency": 80,
+        "ecosystemMaturity": 96
+      }
+    },
+    {
+      "id": "gemini_omni_1_2_flash",
+      "name": "Gemini Omni 1.2 Flash (Interactions T2V & Photo I2V)",
+      "modality": "video",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 84,
+      "scores7d": {
+        "qualityFidelity": 95,
+        "temporalPromptAdherence": 94,
+        "vramEfficiency": 100,
+        "latencyThroughput": 88,
+        "licenseCommercialSafety": 95,
+        "costEfficiency": 76,
+        "ecosystemMaturity": 94
+      }
+    },
+    {
+      "id": "lyria_3_pro_preview",
+      "name": "Lyria 3 Clip & Pro (30s Cue + Full Score Synthesis)",
+      "modality": "music_sfx",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 83,
+      "scores7d": {
+        "qualityFidelity": 96,
+        "temporalPromptAdherence": 93,
+        "vramEfficiency": 100,
+        "latencyThroughput": 89,
+        "licenseCommercialSafety": 95,
+        "costEfficiency": 81,
+        "ecosystemMaturity": 93
+      }
+    },
+    {
+      "id": "gemini_3_5_transcribe",
+      "name": "Gemini 3.5 Transcribe (Live Mic & File Word Alignment)",
+      "modality": "stt",
+      "execution": "cloud_api",
+      "format": "managed_https",
+      "minVramGb": 0,
+      "license": "Cloud-API",
+      "discoveredFrom": "cloud_multimodal_gateways",
+      "autoPromoteAbove": 85,
+      "scores7d": {
+        "qualityFidelity": 96,
+        "temporalPromptAdherence": 97,
+        "vramEfficiency": 100,
+        "latencyThroughput": 95,
+        "licenseCommercialSafety": 96,
+        "costEfficiency": 90,
+        "ecosystemMaturity": 97
+      }
+    }
+  ]
+}

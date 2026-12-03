@@ -1,0 +1,15 @@
+[package]
+name = "topslate-brand"
+description = "The only place the product's name and identifiers live."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+toml = { workspace = true }

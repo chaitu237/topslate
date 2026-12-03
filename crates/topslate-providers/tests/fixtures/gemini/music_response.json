@@ -1,0 +1,20 @@
+{
+  "id": "v1_music_example",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "[Intro] Soft piano, 70 bpm. [Verse] Warm pads enter."
+        },
+        {
+          "type": "audio",
+          "mime_type": "audio/mp3",
+          "data": "SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYyLjMuMTAwAAAAAAAAAAAAAAD/+0DAAAAAAAAAAAAAAAAAAAAAAABJbmZvAAAADwAAABEAAAemACUlJSUlMzMzMzMzQEBAQEBATk5OTk5OXFxcXFxcaWlpaWlpd3d3d3d3hYWFhYWFkpKSkpKgoKCgoKCurq6urq67u7u7u7vJycnJycnX19fX19fk5OTk5OTy8vLy8vL//////wAAAABMYXZjNjIuMTEAAAAAAAAAAAAAAAAkBVgAAAAAAAAHppaH3ycAAAAAAP/7EMQAAAScE1u0YIAwp4ioAzZQAAAASm45dbAATT0wgCECEROHwfKAgCBzE4f4Icuf/dy/nOXfpDBgYAfmtl5T2IYRghyN2YYJtKVb7JvZc5X//gKAPgCJB78PAqd6gaEvzqkAAE7b//sSxAIARSgbO72wADCcA6T1v2REUAQMAPs8aCUyKpN77jORYw0AddyY1K4ds37Cmi9n//2pqV/8kwAAAff7YRNYoDQxPOmUjaYCbAw0Ae+JKIbsPdCbufTF7M7dM/t/+pUAAACwACAA//sQxAOCxQQbI6z7AGCYg2Ohn2gMAGIWY8BgNAxmDqUgabqIJhJg4Hj4NE3WFNrA077F///3gGQBGXSYHgQxh3m3nJetcYloUZznBnzJjBRZhBdlkX/0//////qVogAAMBGHAJmIwd3/+xLEBYPEpBskTfsiMJKDYgG/ZBB9m6INUYcwDYPqJmU+2lvVEa3/s2/31f//95my+ZHZGA8NCYJcrBmN+qmCiO4FgvwIC4adZqgj2BQkuH6//6kmCgxJCMyuI44t7E1BUYcMKtAszyH/+xDECoIFKBsUDv9iAKaDZPWPYAwY18pMwIDDBIwEFSEdtv//////+oC0AWyIAAEBkaYDoGhg/DNmpgVcYTwHp9QXReaOv9GbXvV//u937P5P1gACThhRbAAAUixDmBHg8LXMCAgFkv/7EsQKgETUGzul7YBwkQNiQa/sCAQzNQ/1XL97v1NHx9V12hJAmbg6esUAgcEwrMAANihABRIabAfobmFmaDBgwsFwtJxsrf//1zUujVbTBLECMOxfc44pzDEeEnOHuMQtHAyeA0GTNf/7EMQPAEPgGxYNe0BgegNotD2wDr4AFNDjjDWgDhgwgOkSUKAHkwRzMmL+891e3+O+7yqVAASOFtorCAD+teSJM3APqn0IJykYUTREKVirX16KNn9/f+j/9JkqUYRLkotRgYwZmXHr//sSxBmAxKQbOa1x4nCFg2JBv2wMgYKIz5iVMYeomKExiAELE5MEKfUMDoxOBAy3Gs5Cu41MgThMLGAij0Tc2AgMxHzCxMAAyVbgaAEgYSAsKj0ABEy3aOaV5MPQWLWteAWARS/Xp/9X//sQxCACBFgdFA7/YiCEg2YxvoxO//+j1gACiBuBbIwAWBdQwCsJ59gBgcECWJBgT1H/Vt/+4d93oNa+n0AAJEbYWiS6BWbAMJ34IEQ1IpKFjP9cSs5C/d1fSj/852atG+oAAAADgYD/+xLEJ4BElBs9pO2AcI6DJ7WOPEYAAFuQq4CB+YRuocD4aYXiUDHpvOnF4TIr3+j/uWW0OeswbgkjF/O1PhdiAx2wsThkIz0hMcFjBAYs2sR/6gACSLaAZAOUzku8aDCf+WAGLKXTyhP/+xDELQPEbBsprHcAYH+DYwGfbAwuRKy96tP///0f/pAAKGAAoAaAERbESgYglDOUFCgIZG+ghmYsN+vb/2f///9vojCwBwMZZm0Jh1PMJsH4fwYaCA3n7FhuY+ZwRGHDAFC0QG5gAP/7EsQ0gAQwGzeNcSJwjQNnNb4wTkiwCAALDIYgkUMk7TiJkjDIGy5TWQsShol26tvrNLoIAAaKICGBIZmKTMH5VXmNgfHFpaRMdnbiRex///UAAQBdhIGEAHdacjic8xxyKYkNSULZw//7EMQ8AERMGxIO/2IggINmNb6kTsKkON7Ft29f7P/ru/+aMzUjJpkwMRaDCSglNbDVowrBmzAZCiLAJZk8DqFcSIrFvcoOBMw2CYyPJE3U7I0QIYdMJAAsjp0U0wkMnGzCQ0AACgbs//sSxEQAA8QbKEx3AHCTgyb1nrBOVQACBgBQBAAA3Nm62yFHHhVOY/CpgsCp9v3K5XL89n6DLf//mL2oSOzHo+Hw+H42AAAAAAmRhymAAXWlzCfpXVgPX+Yxl64ezwHgik4c3GDCqDkH//sQxEyDxGAbEg37AKCIg2LB3+xEsoy80JAehKF5dL58wNCXcxNQmd4PvB2dEAuwKYCELEznKdMBDoieQ5m3WuLQMBHg0DQCDpVR7/oyqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqr/+xLEUwAEwBs5tcAAMRQObXcw0AKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+xDER4PELCsCPPGAEAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg=="
+        }
+      ]
+    }
+  ]
+}

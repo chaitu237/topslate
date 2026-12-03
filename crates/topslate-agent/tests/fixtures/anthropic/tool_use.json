@@ -1,0 +1,10 @@
+{
+  "id": "msg_01", "type": "message", "role": "assistant", "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "content": [
+    { "type": "thinking", "thinking": "", "signature": "c2lnbmF0dXJl" },
+    { "type": "text", "text": "I'll look at the project." },
+    { "type": "tool_use", "id": "toolu_01", "name": "status", "input": { "project": "batteries.topslate" } }
+  ],
+  "usage": { "input_tokens": 1500, "output_tokens": 240 }
+}

@@ -1,0 +1,29 @@
+# Cutting footage by its words (`topslate cut`): how close a cut may come to a word, and which words
+# are fillers.
+
+# The sound kept after the word before a cut and before the word after it, in milliseconds, so a
+# cut never clips a word. Where two words are closer than two handles, the cut falls half-way.
+handle_ms = 80
+
+# A word of an `alone` list is a filler only when it has at least this much silence on both sides
+# (or sits at the edge of its clip), in milliseconds. "तो" in "हम तो फिर" has none and is kept.
+alone_gap_ms = 250
+
+# `always`: removed wherever they are heard. `alone`: removed only when standing alone.
+# Words are compared without the punctuation around them and without regard to capitals.
+# `checked_by` says who read the list; an empty one has not been checked by a speaker.
+
+[[language]]
+code = "en"
+checked_by = "the program's authors"
+always = ["um", "uh", "umm", "uhh", "uhm", "er", "erm", "hmm", "mm"]
+alone = ["so", "like", "well", "right", "okay", "ok"]
+
+# Checked by the owner on 2026-11-16 ("keep the Hindi list").
+[[language]]
+code = "hi"
+checked_by = "the owner, 2026-11-16"
+always = ["अं", "अँ", "अम", "उम", "उम्म", "हम्म"]
+alone = ["मतलब", "अच्छा", "तो", "यानी", "बस", "हाँ", "ना"]
+
+# Marathi: no list. One is added only when the owner gives it.

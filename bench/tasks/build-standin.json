@@ -1,0 +1,8 @@
+{
+  "id": "build-standin",
+  "title": "Whole video from the spec with free stand-ins (no network, no money): generate, then render",
+  "description": "Starts from an empty folder each run. Measures the program's own work: the stand-in providers answer at once, so this is the cost of everything except waiting for a real provider.",
+  "kind": "build",
+  "spec": "samples/batteries-80s.video.spec.md",
+  "preset": "landscape-1080"
+}

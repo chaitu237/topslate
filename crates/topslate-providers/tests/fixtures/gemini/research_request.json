@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash",
+  "input": "Research this topic and answer in short factual paragraphs: solid-state batteries. Argument: stack pressure matters.",
+  "tools": [
+    {
+      "type": "google_search"
+    }
+  ],
+  "store": false
+}

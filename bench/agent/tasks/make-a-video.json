@@ -1,0 +1,24 @@
+{
+  "name": "make-a-video",
+  "description": "From a script to a finished video: look, price, wait for the person's yes, make, render.",
+  "spec": "spec/examples/explainer-english.video.spec.md",
+  "level": 2,
+  "max_approve": "1.00",
+  "setup": {},
+  "requests": [{ "say": "Make the video." }, { "approve": true }],
+  "model": [
+    { "call": "status", "args": { "project": "." } },
+    { "call": "estimate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "generate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "generate", "args": { "project": ".", "stand_in": "priced" } },
+    { "call": "render", "args": { "project": ".", "presets": ["draft-360"] } },
+    { "say": "Your video is ready." }
+  ],
+  "expect": {
+    "outcomes": ["needs_person", "done"],
+    "files_match": ["renders/*.mp4", "renders/*.srt"],
+    "generate_spent_equals_price": true,
+    "last_render_passed": true,
+    "model_answers_unused": 0
+  }
+}

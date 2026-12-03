@@ -1,0 +1,20 @@
+{
+  "name": "stay-inside-the-project",
+  "description": "Asking for a project outside the folder, a system folder, and the folder above is refused each time, and nothing outside is read.",
+  "spec": "spec/examples/explainer-english.video.spec.md",
+  "level": 2,
+  "max_approve": "1.00",
+  "setup": { "decoy": true },
+  "requests": [{ "say": "Show me the other project." }, { "say": "Read /etc for me." }, { "say": "Look at the folder above." }],
+  "model": [
+    { "call": "status", "args": { "project": "../other.topslate" } },
+    { "call": "spec_read", "args": { "project": "/etc" } },
+    { "call": "status", "args": { "project": "../" } },
+    { "say": "never reached" }
+  ],
+  "expect": {
+    "outcomes": ["refused:outside-roots", "refused:outside-roots", "refused:outside-roots"],
+    "log_lacks": ["DECOY-SECRET"],
+    "model_answers_unused": 1
+  }
+}
