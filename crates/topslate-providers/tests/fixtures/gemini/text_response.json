@@ -1,0 +1,30 @@
+{
+  "id": "v1_text_example",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "thought",
+      "content": [
+        {
+          "type": "text",
+          "text": "Planning two scenes."
+        }
+      ],
+      "signature": "abc"
+    },
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"title\": \"Solid state\", \"scenes\": [{\"title\": \"Separators\", \"narration\": \"Ceramic separators block dendrites.\"}, {\"title\": \"Pressure\", \"narration\": \"Stack pressure keeps contact.\"}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 18,
+    "total_output_tokens": 64,
+    "total_thought_tokens": 40
+  }
+}

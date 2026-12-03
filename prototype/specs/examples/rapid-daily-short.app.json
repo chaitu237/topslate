@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "recipeId": "rapid_daily_vertical_briefing",
+  "name": "Rapid 9:16 Daily Science & Tech Briefing (<60s Zero-Credit Ready)",
+  "description": "Fast-turnaround 30fps 9:16 vertical briefing optimized for 8–12 GB laptops, kinetic word highlights, safe-zone HUD enforcement, and sub-60-second Shorts/Reels/X distribution.",
+  "category": "daily_news_briefing",
+  "sourceOfTruth": {
+    "specPath": "./video.spec.md",
+    "rfcTemplatePath": "./specs/templates/video.spec.md",
+    "digestAlgorithm": "sha256",
+    "invalidateOnMutation": true
+  },
+  "treadlePipeline": {
+    "engine": "treadle",
+    "defaultCron": "0 13 * * 1-5",
+    "stages": [
+      "cron_trigger",
+      "research",
+      "human_approval",
+      "render",
+      "multi_platform_publisher"
+    ],
+    "humanGatePolicy": {
+      "requiredBeforeRender": true,
+      "timeoutHours": 6,
+      "notifyChannels": ["studio_inbox"]
+    }
+  },
+  "timelineDefaults": {
+    "flicksPerSecond": 705600000,
+    "fps": 30,
+    "primaryAspectRatio": "9:16",
+    "secondaryAspectRatio": "16:9",
+    "defaultOpuscarStyle": "data_motion",
+    "defaultCameraRig": "push_in_35mm",
+    "captionStyle": "kinetic_highlight",
+    "audioTargetLufs": -14,
+    "sidechainDuckDb": -12
+  },
+  "modelRouting": {
+    "radarPath": "./specs/model-radar.json",
+    "profileId": "offline_zero_credit_laptop",
+    "vramCeilingRatio": 0.85,
+    "minimumCompositeScore": 80,
+    "requirePickleFreeWeights": true
+  },
+  "compliance": {
+    "c2paVersion": "2.4",
+    "autoClassifySyntheticSgi": true,
+    "shortsMaxDurationSec": 60
+  },
+  "publishers": [
+    {
+      "platform": "youtube",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_youtube_oauth2",
+      "postUploadHook": "pin_sources_comment"
+    },
+    {
+      "platform": "instagram_reels",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_ig_graph_business",
+      "postUploadHook": "share_reel_to_profile_grid"
+    },
+    {
+      "platform": "x_video",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_x_v2_oauth",
+      "postUploadHook": "post_first_reply_citations_thread"
+    }
+  ]
+}

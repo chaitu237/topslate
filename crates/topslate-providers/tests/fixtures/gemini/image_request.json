@@ -1,0 +1,16 @@
+{
+  "model": "gemini-nano-banana-2.1",
+  "input": [
+    {
+      "type": "text",
+      "text": "A dry-room laboratory, ceramic separators on a bench, natural light."
+    }
+  ],
+  "response_format": {
+    "type": "image",
+    "mime_type": "image/jpeg",
+    "aspect_ratio": "16:9",
+    "image_size": "2K"
+  },
+  "store": false
+}

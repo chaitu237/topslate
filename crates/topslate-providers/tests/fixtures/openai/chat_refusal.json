@@ -1,0 +1,9 @@
+{
+  "id": "chatcmpl-fixture-4",
+  "object": "chat.completion",
+  "model": "m",
+  "choices": [
+    { "index": 0, "message": { "role": "assistant", "content": null, "refusal": "I cannot help with that request." }, "finish_reason": "stop" }
+  ],
+  "usage": { "prompt_tokens": 100, "completion_tokens": 10, "total_tokens": 110 }
+}

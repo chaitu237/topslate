@@ -1,0 +1,94 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["prototype", "spikes"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.98"
+license = "Apache-2.0"
+publish = false
+version = "0.1.0"
+repository = "https://github.com/chaitu237/topslate"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[workspace.dependencies]
+topslate-api = { path = "crates/topslate-api" }
+topslate-app = { path = "crates/topslate-app" }
+topslate-brand = { path = "crates/topslate-brand" }
+topslate-core = { path = "crates/topslate-core" }
+topslate-spec = { path = "crates/topslate-spec" }
+topslate-store = { path = "crates/topslate-store" }
+topslate-secrets = { path = "crates/topslate-secrets" }
+topslate-data = { path = "crates/topslate-data" }
+topslate-media = { path = "crates/topslate-media" }
+topslate-render = { path = "crates/topslate-render" }
+topslate-audio = { path = "crates/topslate-audio" }
+topslate-export = { path = "crates/topslate-export" }
+topslate-providers = { path = "crates/topslate-providers" }
+topslate-jobs = { path = "crates/topslate-jobs" }
+topslate-pipeline = { path = "crates/topslate-pipeline" }
+topslate-mcp = { path = "crates/topslate-mcp" }
+topslate-agent = { path = "crates/topslate-agent" }
+topslate-policy = { path = "crates/topslate-policy" }
+topslate-sidecar = { path = "crates/topslate-sidecar" }
+topslate-cli = { path = "crates/topslate-cli" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Packs the caption fonts at build time and unpacks them at start (already in the tree through png).
+miniz_oxide = "0.9.1"
+serde-saphyr = "2.1"
+sha2 = "0.11"
+thiserror = "2"
+unicode-segmentation = "1.13"
+rusqlite = { version = "0.42", features = ["bundled"] }
+ulid = "3"
+keyring-core = "1"
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+regex = "1"
+toml = "1.2"
+tiny-skia = "0.12"
+cosmic-text = { version = "0.19", default-features = false, features = ["std", "swash"] }
+fontdb = { version = "0.23", default-features = false, features = ["std"] }
+unicode-script = "0.5"
+ebur128 = "0.1.11"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "signal"] }
+clap = { version = "4.6", features = ["derive"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"] }
+base64 = "0.23"
+wiremock = "0.6"
+rpassword = "7.5"
+url = "2.5"
+assert_cmd = "2.2"
+async-trait = "0.1"
+futures = "0.3"
+proptest = "1.12"
+tempfile = "3"
+# Free disk space before an import (D1); already in the lock file through tempfile.
+rustix = { version = "1.1", default-features = false, features = ["std", "fs"] }
+
+# Dependencies (drawing, text shaping, hashing) are built optimised even in
+# development builds; the project's own code stays easy to debug.
+# The release program is built without its symbol table: about 3.9 MB smaller (GS10). The cost is
+# that a crash report shows addresses, not function names. Owner's choice, 2026-11-14 (Question 26).
+[profile.release]
+strip = true
+# Link-time optimisation across the whole workspace, with one code unit: a smaller program. Done
+# because the desktop app grew past its 17 MB cap with the Home screen (18.33 MB; 16.24 MB after);
+# the cap stays. Drawing speed did not change measurably (G5: 142 and 146 frames a second, noise).
+lto = "fat"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Debug builds keep line tables (so a failing test shows where) but not full symbols: the full debug
+# build of the workspace was 12 GB and filled the owner's disk (Question 59).
+[profile.dev]
+debug = "line-tables-only"

@@ -1,0 +1,21 @@
+{
+  "models": [
+    {
+      "name": "models/gemini-nano-banana-2.1",
+      "baseModelId": "gemini-nano-banana-2.1",
+      "displayName": "Nano Banana 2.1"
+    },
+    {
+      "name": "models/gemini-3.8-flash-lite-tts",
+      "baseModelId": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "models/gemini-3.5-transcribe",
+      "baseModelId": "gemini-3.5-transcribe"
+    },
+    {
+      "name": "models/gemini-3.8-flash",
+      "baseModelId": "gemini-3.8-flash"
+    }
+  ]
+}

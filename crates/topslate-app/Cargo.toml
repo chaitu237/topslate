@@ -1,0 +1,45 @@
+[package]
+name = "topslate-app"
+description = "The desktop app's engine side: what the preview shows. The window is a separate step; nothing here knows about it."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+# The window is behind a feature, so the default build (and `scripts/check.sh`) does not compile the
+# web view and its toolkit.
+[features]
+window = ["dep:dioxus", "dep:toml", "topslate-core/testing", "dep:tokio", "dep:topslate-api"]
+
+[[bin]]
+name = "topslate-app"
+path = "src/main.rs"
+required-features = ["window"]
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"], optional = true }
+toml = { workspace = true, optional = true }
+topslate-data = { workspace = true }
+topslate-media = { workspace = true }
+topslate-export = { workspace = true }
+topslate-store = { workspace = true }
+tokio = { workspace = true, optional = true }
+topslate-api = { workspace = true, optional = true }
+topslate-audio = { workspace = true }
+topslate-brand = { workspace = true }
+topslate-core = { workspace = true }
+topslate-render = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+topslate-data = { workspace = true }
+toml = { workspace = true }
+topslate-core = { workspace = true, features = ["testing"] }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-12",
+  "source": "docs/phases/measurements-2026-11-12.md, section E1",
+  "engine": {
+    "label": "filmcraft-cli 0.20.1, defaults (CPU render, own software H.264)",
+    "commit": null,
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": null
+  },
+  "tasks": [
+    {
+      "id": "render-cold",
+      "title": "Cold render of the 12-scene sample: 12 pictures, 12 voices, music, captions; 1080p, 24 fps, 73.2 s",
+      "recorded": {
+        "wall_s": 29.2,
+        "fps": 60,
+        "max_rss_mb": 2019
+      }
+    }
+  ],
+  "note": "its timeline had still pictures and one caption per scene, less work per frame than ours"
+}

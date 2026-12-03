@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "kind": "measured",
+  "date": "2026-11-13",
+  "engine": {
+    "label": "studio (this repository)",
+    "commit": "a702a49",
+    "dirty": false,
+    "program_bytes": 20829424,
+    "helper": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "model": "Mac16,10",
+    "cores": 10,
+    "memory_gb": 16,
+    "os": "macOS 26.6.2",
+    "load_1m_start": 5.52
+  },
+  "runs_per_task": 3,
+  "tasks": [
+    {
+      "id": "build-standin",
+      "title": "Whole video from the spec with free stand-ins (no network, no money): generate, then render",
+      "runs": [
+        {
+          "wall_s": 11.316,
+          "user_s": 35.672,
+          "sys_s": 3.864,
+          "max_rss_mb": 180.8,
+          "page_reclaims": 405023,
+          "frames": 1467,
+          "passed": true,
+          "fps": 141.5
+        },
+        {
+          "wall_s": 11.43,
+          "user_s": 35.673,
+          "sys_s": 3.792,
+          "max_rss_mb": 183.3,
+          "page_reclaims": 406501,
+          "frames": 1467,
+          "passed": true,
+          "fps": 142.0
+        },
+        {
+          "wall_s": 11.415,
+          "user_s": 36.013,
+          "sys_s": 3.881,
+          "max_rss_mb": 183.5,
+          "page_reclaims": 405500,
+          "frames": 1467,
+          "passed": true,
+          "fps": 141.0
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 11.415,
+          "min": 11.316,
+          "max": 11.43
+        },
+        "user_s": {
+          "median": 35.673,
+          "min": 35.672,
+          "max": 36.013
+        },
+        "sys_s": {
+          "median": 3.864,
+          "min": 3.792,
+          "max": 3.881
+        },
+        "max_rss_mb": {
+          "median": 183.3,
+          "min": 180.8,
+          "max": 183.5
+        },
+        "page_reclaims": {
+          "median": 405500,
+          "min": 405023,
+          "max": 406501
+        },
+        "frames": {
+          "median": 1467,
+          "min": 1467,
+          "max": 1467
+        },
+        "fps": {
+          "median": 141.5,
+          "min": 141.0,
+          "max": 142.0
+        }
+      }
+    },
+    {
+      "id": "render-cold",
+      "title": "Cold render of the 12-scene sample: 12 pictures, 12 voices, music, captions; 1080p, 24 fps, 73.2 s",
+      "runs": [
+        {
+          "wall_s": 10.464,
+          "user_s": 35.04,
+          "sys_s": 3.739,
+          "max_rss_mb": 178.8,
+          "page_reclaims": 367540,
+          "frames": 1467,
+          "passed": true,
+          "fps": 140.4
+        },
+        {
+          "wall_s": 10.499,
+          "user_s": 36.018,
+          "sys_s": 3.672,
+          "max_rss_mb": 175.4,
+          "page_reclaims": 368244,
+          "frames": 1467,
+          "passed": true,
+          "fps": 139.9
+        },
+        {
+          "wall_s": 10.498,
+          "user_s": 35.538,
+          "sys_s": 3.709,
+          "max_rss_mb": 174.0,
+          "page_reclaims": 367215,
+          "frames": 1467,
+          "passed": true,
+          "fps": 139.9
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 10.498,
+          "min": 10.464,
+          "max": 10.499
+        },
+        "user_s": {
+          "median": 35.538,
+          "min": 35.04,
+          "max": 36.018
+        },
+        "sys_s": {
+          "median": 3.709,
+          "min": 3.672,
+          "max": 3.739
+        },
+        "max_rss_mb": {
+          "median": 175.4,
+          "min": 174.0,
+          "max": 178.8
+        },
+        "page_reclaims": {
+          "median": 367540,
+          "min": 367215,
+          "max": 368244
+        },
+        "frames": {
+          "median": 1467,
+          "min": 1467,
+          "max": 1467
+        },
+        "fps": {
+          "median": 139.9,
+          "min": 139.9,
+          "max": 140.4
+        }
+      }
+    },
+    {
+      "id": "render-edit",
+      "title": "Render after changing one scene's camera move",
+      "runs": [
+        {
+          "wall_s": 1.75,
+          "user_s": 3.499,
+          "sys_s": 0.433,
+          "max_rss_mb": 152.9,
+          "page_reclaims": 63790,
+          "frames": 1467,
+          "passed": true
+        },
+        {
+          "wall_s": 1.83,
+          "user_s": 3.463,
+          "sys_s": 0.445,
+          "max_rss_mb": 152.7,
+          "page_reclaims": 64308,
+          "frames": 1467,
+          "passed": true
+        },
+        {
+          "wall_s": 1.779,
+          "user_s": 3.609,
+          "sys_s": 0.417,
+          "max_rss_mb": 152.8,
+          "page_reclaims": 63529,
+          "frames": 1467,
+          "passed": true
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 1.779,
+          "min": 1.75,
+          "max": 1.83
+        },
+        "user_s": {
+          "median": 3.499,
+          "min": 3.463,
+          "max": 3.609
+        },
+        "sys_s": {
+          "median": 0.433,
+          "min": 0.417,
+          "max": 0.445
+        },
+        "max_rss_mb": {
+          "median": 152.8,
+          "min": 152.7,
+          "max": 152.9
+        },
+        "page_reclaims": {
+          "median": 63790,
+          "min": 63529,
+          "max": 64308
+        },
+        "frames": {
+          "median": 1467,
+          "min": 1467,
+          "max": 1467
+        }
+      }
+    },
+    {
+      "id": "render-unchanged",
+      "title": "Render again with nothing changed",
+      "runs": [
+        {
+          "wall_s": 0.999,
+          "user_s": 0.841,
+          "sys_s": 0.131,
+          "max_rss_mb": 22.2,
+          "page_reclaims": 28845,
+          "frames": 1467,
+          "passed": true
+        },
+        {
+          "wall_s": 1.063,
+          "user_s": 0.872,
+          "sys_s": 0.148,
+          "max_rss_mb": 22.2,
+          "page_reclaims": 28907,
+          "frames": 1467,
+          "passed": true
+        },
+        {
+          "wall_s": 1.066,
+          "user_s": 0.871,
+          "sys_s": 0.151,
+          "max_rss_mb": 21.9,
+          "page_reclaims": 28823,
+          "frames": 1467,
+          "passed": true
+        }
+      ],
+      "summary": {
+        "wall_s": {
+          "median": 1.063,
+          "min": 0.999,
+          "max": 1.066
+        },
+        "user_s": {
+          "median": 0.871,
+          "min": 0.841,
+          "max": 0.872
+        },
+        "sys_s": {
+          "median": 0.148,
+          "min": 0.131,
+          "max": 0.151
+        },
+        "max_rss_mb": {
+          "median": 22.2,
+          "min": 21.9,
+          "max": 22.2
+        },
+        "page_reclaims": {
+          "median": 28845,
+          "min": 28823,
+          "max": 28907
+        },
+        "frames": {
+          "median": 1467,
+          "min": 1467,
+          "max": 1467
+        }
+      }
+    }
+  ],
+  "note": "free stand-ins; the pictures are small placeholders, so memory and speed are lower than with real pictures"
+}

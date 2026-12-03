@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-12",
+  "source": "docs/phases/measurements-2026-11-12.md, section H1",
+  "engine": {
+    "label": "studio (this repository), real provider (before this plan)",
+    "commit": null,
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": null
+  },
+  "tasks": [
+    {
+      "id": "edit-real-provider",
+      "title": "One narration line reworded with the real provider: 3 jobs remade, 34 reused, $0.0584",
+      "recorded": {
+        "wall_s": 33.2
+      }
+    }
+  ],
+  "note": "re-render drew every frame (9 to 10 s)"
+}

@@ -1,0 +1,138 @@
+# Hindi in Roman letters, the everyday way (Hinglish captions, task F4). Not a scholarly
+# transliteration: long and short vowels are mostly written alike, and the "a" a consonant carries
+# but that is not said is dropped (कमल: kamal, करना: karna) by the program.
+#
+# Written 2026-11-15 by Claude Code / Opus 5.5, not by a native speaker: the owner checks it.
+# A project can fix any word's spelling in its own `hinglish.toml` (same [words] format).
+
+[consonants]
+"क" = "k"
+"ख" = "kh"
+"ग" = "g"
+"घ" = "gh"
+"ङ" = "n"
+"च" = "ch"
+"छ" = "chh"
+"ज" = "j"
+"झ" = "jh"
+"ञ" = "n"
+"ट" = "t"
+"ठ" = "th"
+"ड" = "d"
+"ढ" = "dh"
+"ण" = "n"
+"त" = "t"
+"थ" = "th"
+"द" = "d"
+"ध" = "dh"
+"न" = "n"
+"प" = "p"
+"फ" = "ph"
+"ब" = "b"
+"भ" = "bh"
+"म" = "m"
+"य" = "y"
+"र" = "r"
+"ल" = "l"
+"ळ" = "l"
+"व" = "v"
+"श" = "sh"
+"ष" = "sh"
+"स" = "s"
+"ह" = "h"
+# The same letters with a nukta, as single characters.
+"क़" = "q"
+"ख़" = "kh"
+"ग़" = "gh"
+"ज़" = "z"
+"ड़" = "r"
+"ढ़" = "rh"
+"फ़" = "f"
+"य़" = "y"
+
+[clusters]
+# A letter followed by the nukta sign (़), and conjuncts read otherwise than letter by letter.
+"ज़" = "z"
+"फ़" = "f"
+"क़" = "q"
+"ख़" = "kh"
+"ग़" = "gh"
+"ड़" = "r"
+"ढ़" = "rh"
+"ज्ञ" = "gy"
+"क्ष" = "ksh"
+
+[vowels]
+"अ" = "a"
+"आ" = "aa"
+"इ" = "i"
+"ई" = "i"
+"उ" = "u"
+"ऊ" = "u"
+"ऋ" = "ri"
+"ए" = "e"
+"ऐ" = "ai"
+"ओ" = "o"
+"औ" = "au"
+"ऑ" = "o"
+
+[signs]
+"ा" = "a"
+"ि" = "i"
+"ी" = "i"
+"ु" = "u"
+"ू" = "u"
+"ृ" = "ri"
+"े" = "e"
+"ै" = "ai"
+"ो" = "o"
+"ौ" = "au"
+"ॉ" = "o"
+"ॅ" = "e"
+
+[after_i]
+# A vowel letter after a syllable ending in an "i" sound takes a "y": लिए is liye, चाहिए chahiye.
+"ए" = "ye"
+
+[marks]
+"ं" = "n"
+"ँ" = "n"
+"ः" = "h"
+
+[others]
+"।" = "."
+"॥" = "."
+"०" = "0"
+"१" = "1"
+"२" = "2"
+"३" = "3"
+"४" = "4"
+"५" = "5"
+"६" = "6"
+"७" = "7"
+"८" = "8"
+"९" = "9"
+
+[words]
+# Common words whose everyday spelling the rules alone would not give.
+"है" = "hai"
+"हैं" = "hain"
+"में" = "mein"
+"मैं" = "main"
+"नहीं" = "nahin"
+"यह" = "yeh"
+"वह" = "woh"
+"ये" = "ye"
+"वो" = "woh"
+"हम" = "hum"
+"अच्छा" = "accha"
+"दुःख" = "dukh"
+"सिंह" = "singh"
+"हूँ" = "hoon"
+# English words written in Devanagari keep their English spelling.
+"बैटरी" = "battery"
+"लिथियम" = "lithium"
+"फ़ोन" = "phone"
+"मिनट" = "minute"
+"चार्ज" = "charge"
+"टेक्नोलॉजी" = "technology"

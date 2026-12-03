@@ -1,0 +1,16 @@
+{
+  "id": "chatcmpl-fixture-2",
+  "object": "chat.completion",
+  "model": "m",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "### Findings\n- A solid separator must be thinner than thirty micrometres.\n- Stack pressure keeps the layers in contact.\n\nDry rooms keep moisture out of the cells."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": { "prompt_tokens": 500, "completion_tokens": 3000, "total_tokens": 3500 }
+}

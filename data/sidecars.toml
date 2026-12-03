@@ -1,0 +1,63 @@
+# Sidecars: local models that run as separate programs (`docs/dev/sidecar-protocol.md`).
+# The limits are TopSlate's; a sidecar cannot change them.
+
+# The longest a sidecar may take to start and say hello, in seconds. Generous on purpose: loading a
+# model takes time, and the first run of a new program can take seconds while the system checks it.
+start_seconds = 120
+
+# The least time any one request is given, in seconds. On top of it a request gets the time the
+# sidecar itself declared for that much audio, times `slack`.
+request_floor_seconds = 60
+slack = 3.0
+
+# The longest one answer may be, in bytes.
+max_answer_bytes = 4000000
+
+# A sidecar that declares more memory than this share of the computer's installed memory is refused.
+# (Installed, not free: free memory is not measured.)
+memory_share = 0.6
+
+# `command` is the program to run: `@topslate` is this program itself; a bare name is looked for in the
+# folder this program is in, then in the folder named by TOPSLATE_SIDECAR_DIR; an absolute path is used
+# as it is. `kind` is `speech` or `transcribe`. `seconds_per_audio_minute` is used for the time shown
+# in an estimate. `install` is what a person is told when the program cannot be started.
+
+[[sidecar]]
+name = "stand-in-voice"
+kind = "speech"
+command = "@topslate"
+args = ["sidecar", "stand-in", "speech"]
+seconds_per_audio_minute = 1.0
+install = "It is part of this program; nothing needs installing."
+
+[[sidecar]]
+name = "stand-in-recogniser"
+kind = "transcribe"
+command = "@topslate"
+args = ["sidecar", "stand-in", "transcribe"]
+seconds_per_audio_minute = 1.0
+install = "It is part of this program; nothing needs installing."
+
+# whisper.cpp (MIT) hearing word timings with the small model (F3). Needs `whisper-cli`
+# (`brew install whisper-cpp`) and `ggml-small.bin` in ~/Library/Application Support/TopSlate/models
+# (or the folder named by TOPSLATE_MODELS_DIR). Measured on an Apple M4: about 0.9 GB of memory and 1
+# to 10 seconds for 18 seconds of speech; 40 s a minute is declared to leave room.
+[[sidecar]]
+name = "whisper-small"
+kind = "transcribe"
+command = "@topslate"
+args = ["sidecar", "whisper", "--model", "ggml-small.bin"]
+seconds_per_audio_minute = 40.0
+install = "Install whisper.cpp with `brew install whisper-cpp`, and put ggml-small.bin in ~/Library/Application Support/TopSlate/models (`topslate models list` says where to get it)."
+
+# AI4Bharat's Indic Parler-TTS as a voice (F2b), in Python outside the program (the owner's yes,
+# 2026-11-15). Needs the environment and the model of tools/parler/README.md. Measured on an Apple
+# M4: 3.9 GB of memory; 40 s of speech in 113 s (about 170 s for a minute of speech); declared with
+# room. Default speakers are the page's recommended ones; `known` is every speaker the page lists.
+[[sidecar]]
+name = "parler-indic"
+kind = "speech"
+command = "@topslate"
+args = ["sidecar", "parler", "--speaker", "hi=Divya", "--speaker", "mr=Sunita", "--known", "hi=Rohit,Divya,Aman,Rani", "--known", "mr=Sanjay,Sunita,Nikhil,Radha,Varun,Isha"]
+seconds_per_audio_minute = 600.0
+install = "Set up the Indic Parler-TTS environment and model as tools/parler/README.md says (about 5 GB; the model needs your own Hugging Face account)."

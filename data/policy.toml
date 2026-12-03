@@ -1,0 +1,28 @@
+# What an AI agent, a chat or the unattended operator may do, in four steps. A person works at the
+# level they choose; nothing an agent says can raise it. The rules that use these levels are in
+# `crates/topslate-policy`; this file holds the words and the numbers a person may want to change.
+
+# The most items one day may publish, in total. Publishing needs level 3 and a channel the person
+# has authorised; this limit is on top of that. Raise it deliberately: a channel that posts too
+# much sameness gets demonetised.
+max_publishes_per_day = 1
+
+[[level]]
+number = 0
+name = "advise"
+meaning = "Read, explain and propose. Changes nothing."
+
+[[level]]
+number = 1
+name = "draft"
+meaning = "Also edit the script and the project. Spends nothing."
+
+[[level]]
+number = 2
+name = "make"
+meaning = "Also make pictures, voices and videos, within the project and day spending limits."
+
+[[level]]
+number = 3
+name = "publish"
+meaning = "Also publish through official services to channels you have authorised, with the AI label set and the checks passed, at most the daily limit."

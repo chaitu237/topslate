@@ -1,0 +1,88 @@
+{
+  "$schema": "./specs/schemas/app.schema.json",
+  "schemaVersion": "1.0.0",
+  "recipeId": "opuscraft_flagship_autonomous_studio",
+  "name": "OpusCraft Flagship Multimodal & 3D Documentary Studio",
+  "description": "Canonical recipe-based studio definition binding ./video.spec.md to the Rust Treadle 5-stage scheduler, 7D model-radar.json auto-discovery, Three.js PBR 3D Soundstage blocking, and Gemini/Omni/Lyria multimodal synthesis.",
+  "category": "science_documentary",
+  "sourceOfTruth": {
+    "specPath": "./video.spec.md",
+    "rfcTemplatePath": "./specs/templates/video.spec.md",
+    "digestAlgorithm": "sha256",
+    "invalidateOnMutation": true
+  },
+  "treadlePipeline": {
+    "engine": "treadle",
+    "defaultCron": "0 14 * * 1,4",
+    "stages": [
+      "cron_trigger",
+      "research",
+      "human_approval",
+      "render",
+      "multi_platform_publisher"
+    ],
+    "humanGatePolicy": {
+      "requiredBeforeRender": true,
+      "timeoutHours": 48,
+      "notifyChannels": ["studio_inbox", "webhook_slack"]
+    }
+  },
+  "timelineDefaults": {
+    "flicksPerSecond": 705600000,
+    "fps": 24,
+    "primaryAspectRatio": "16:9",
+    "secondaryAspectRatio": "9:16",
+    "defaultOpuscarStyle": "documentary_evidence",
+    "defaultCameraRig": "low_angle_24mm",
+    "captionStyle": "kinetic_highlight",
+    "audioTargetLufs": -14,
+    "sidechainDuckDb": -12
+  },
+  "modelRouting": {
+    "radarPath": "./specs/model-radar.json",
+    "profileId": "hybrid_prosumer_16gb",
+    "vramCeilingRatio": 0.85,
+    "minimumCompositeScore": 80,
+    "requirePickleFreeWeights": true
+  },
+  "multimodalCapabilities": {
+    "imageGenerationEditModel": "gemini-nano-banana-2.1",
+    "videoAndImageAnimationModel": "gemini-omni-1.2-flash",
+    "musicClipModel": "lyria-3-clip-preview",
+    "musicFullTrackModel": "lyria-3-pro-preview",
+    "micTranscriptionModel": "gemini-3.5-transcribe",
+    "voiceoverTtsModel": "gemini-3.8-flash-lite-tts",
+    "copilotChatModels": [
+      "gemini-3.8-flash",
+      "gemini-3.1-flash-lite",
+      "gemini-4-argon",
+      "gemini-4-carbon"
+    ],
+    "soundstage3dEngine": "threejs_pbr_room_environment"
+  },
+  "compliance": {
+    "c2paVersion": "2.4",
+    "autoClassifySyntheticSgi": true,
+    "shortsMaxDurationSec": 180
+  },
+  "publishers": [
+    {
+      "platform": "youtube",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_youtube_oauth_refresh",
+      "postUploadHook": "upload_multilingual_vtt_and_chapters"
+    },
+    {
+      "platform": "instagram_reels",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_ig_graph_token",
+      "postUploadHook": "verify_9_16_safe_zone_and_cover_frame"
+    },
+    {
+      "platform": "x_video",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_x_v2_media_oauth",
+      "postUploadHook": "post_grounded_citations_in_reply_thread"
+    }
+  ]
+}

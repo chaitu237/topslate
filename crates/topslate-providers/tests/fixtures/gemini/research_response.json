@@ -1,0 +1,53 @@
+{
+  "id": "v1_research_example",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "google_search_call",
+      "arguments": {
+        "queries": [
+          "solid-state battery stack pressure"
+        ]
+      }
+    },
+    {
+      "type": "google_search_result",
+      "call_id": "search_001",
+      "result": [
+        {
+          "search_suggestions": "<div>widget</div>"
+        }
+      ]
+    },
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "Sulfide electrolytes conduct lithium ions at room temperature. Stack pressure keeps the layers in contact. Costs are expected to fall.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://example.org/sulfide",
+              "title": "example.org",
+              "start_index": 0,
+              "end_index": 62
+            },
+            {
+              "type": "url_citation",
+              "url": "https://example.org/pressure",
+              "title": "example.org",
+              "start_index": 63,
+              "end_index": 106
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 30,
+    "total_output_tokens": 80,
+    "total_tool_use_tokens": 120
+  }
+}

@@ -1,0 +1,8 @@
+# Limits on how a video is drawn.
+
+# The most threads that draw frames at the same time. On the real 12-scene sample on an
+# Apple M4 (10 cores), a cold render took 12.3 to 12.7 s with 4 threads and 12.8 to 14.2 s
+# with 8, while 8 used 25 percent more processor time and 1.4 to 1.9 times the memory
+# (measured 2026-11-13): the encoder, not the drawing, sets the speed past about 4. A smaller
+# machine uses fewer (all cores but two).
+max_draw_threads = 4

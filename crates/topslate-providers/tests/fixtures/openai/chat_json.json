@@ -1,0 +1,14 @@
+{
+  "id": "chatcmpl-fixture-1",
+  "object": "chat.completion",
+  "created": 1700000000,
+  "model": "m",
+  "choices": [
+    {
+      "index": 0,
+      "message": { "role": "assistant", "content": "{\"scenes\": [{\"title\": \"A\"}, {\"title\": \"B\"}]}" },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": { "prompt_tokens": 1200, "completion_tokens": 800, "total_tokens": 2000 }
+}

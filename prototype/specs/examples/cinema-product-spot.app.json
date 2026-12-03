@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "recipeId": "cinema_product_spot_higgsfield",
+  "name": "Cinema Commercial & Launch Spot Recipe (24fps Anamorphic)",
+  "description": "High-contrast 24fps product and industrial launch spot recipe using dramatic 24mm low-angle and 85mm macro lens blocking, Cinema 2.35:1 framing, and C2PA 2.4 provenance.",
+  "category": "product_launch_essay",
+  "sourceOfTruth": {
+    "specPath": "./video.spec.md",
+    "rfcTemplatePath": "./specs/templates/video.spec.md",
+    "digestAlgorithm": "sha256",
+    "invalidateOnMutation": true
+  },
+  "treadlePipeline": {
+    "engine": "treadle",
+    "defaultCron": "0 16 * * 2",
+    "stages": [
+      "cron_trigger",
+      "research",
+      "human_approval",
+      "render",
+      "multi_platform_publisher"
+    ],
+    "humanGatePolicy": {
+      "requiredBeforeRender": true,
+      "timeoutHours": 24,
+      "notifyChannels": ["studio_inbox", "mcp_webhook"]
+    }
+  },
+  "timelineDefaults": {
+    "flicksPerSecond": 705600000,
+    "fps": 24,
+    "primaryAspectRatio": "16:9",
+    "secondaryAspectRatio": "9:16",
+    "defaultOpuscarStyle": "minimal_architectural",
+    "defaultCameraRig": "low_angle_24mm",
+    "captionStyle": "editorial_clean",
+    "audioTargetLufs": -14,
+    "sidechainDuckDb": -10
+  },
+  "modelRouting": {
+    "radarPath": "./specs/model-radar.json",
+    "profileId": "flagship_cinema_master",
+    "vramCeilingRatio": 0.85,
+    "minimumCompositeScore": 84,
+    "requirePickleFreeWeights": true
+  },
+  "compliance": {
+    "c2paVersion": "2.4",
+    "autoClassifySyntheticSgi": true,
+    "shortsMaxDurationSec": 90
+  },
+  "publishers": [
+    {
+      "platform": "youtube",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_youtube_oauth2",
+      "postUploadHook": "pin_companion_spec_sheet"
+    },
+    {
+      "platform": "instagram_reels",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_ig_graph_business",
+      "postUploadHook": "share_reel_to_profile_grid"
+    },
+    {
+      "platform": "x_video",
+      "enabled": true,
+      "credentialHandle": "secret://keyring_x_v2_oauth",
+      "postUploadHook": "post_first_reply_launch_link"
+    }
+  ]
+}

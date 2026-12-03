@@ -1,0 +1,38 @@
+name: Something does not work
+description: A command, the app, a price or a video that is not what it should be.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please **never paste an API key** here. For a security problem, use
+        Security → Report a vulnerability instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command or screen
+      description: The exact `topslate` command, or the app screen and what you pressed.
+      render: shell
+  - type: textarea
+    id: output
+    attributes:
+      label: What it printed
+      description: The output or error, with any key removed.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `git rev-parse --short HEAD` in your clone.
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS
+      description: For example "MacBook Air M3, macOS 26.1".

@@ -1,0 +1,22 @@
+# Levels for the mix. Millibels are hundredths of a decibel: -600 is -6 dB.
+
+# Music sits this far below its own level all the time.
+music_millibel = -600
+# Under the voice it drops this much further.
+duck_millibel = -1200
+# The drop starts this long before the voice and ends this long after it.
+attack_ms = 150
+release_ms = 400
+# The finished mix never peaks above this, in decibels of true peak.
+ceiling_dbtp = -1.0
+# When a few loud peaks (a click, a hard consonant) would hold the whole mix
+# below its loudness target, they are turned down on their own instead, over
+# this long before and after each one.
+limiter_window_ms = 5
+# Peaks are never turned down by more than this. A mix that would need more
+# stays quieter than the target, as before.
+limiter_most_millibel = 900
+# Room left under the ceiling for what encoding adds to the peaks. Measured on
+# 2026-11-13: encoding added 0.2 dB to an untouched peak and 0.5 dB to peaks the
+# limiter had flattened.
+encode_margin_millibel = 100

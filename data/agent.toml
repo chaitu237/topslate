@@ -1,0 +1,17 @@
+# Limits for an AI agent that works through TopSlate's tools (`crates/topslate-agent`). A run
+# always ends in one of a few named ways; these numbers say when.
+
+# The most steps (each a question to the model and the tools it asks for) in one run.
+max_steps = 40
+
+# The same tool asked for with the same arguments this many times in a row ends the run: the model
+# is going round in a circle.
+max_same_call = 3
+
+# A tool's answer is cut to this many characters before the model sees it.
+max_result_chars = 8000
+
+# The most the model's own calls may cost in one run, in dollars. It is an estimate from the tokens
+# the model says it used, rounded up. The cost of making the video is a different matter: the
+# spending limits and the person's approval decide that.
+model_budget = "0.50"

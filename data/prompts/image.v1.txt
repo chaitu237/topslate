@@ -1,0 +1,7 @@
+Create one photographic still for a documentary video.
+The video's argument: {thesis}
+This scene: {title}
+What the narrator says over this picture: {narration}
+Visual style: {style}. Camera framing: {camera}.
+Show real, physical subjects with natural light and depth.
+Put no text, letters, numbers, labels, logos or watermarks anywhere in the picture.

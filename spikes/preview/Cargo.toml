@@ -1,0 +1,15 @@
+# Throwaway experiment. Not a workspace member; never shipped.
+[package]
+name = "spike-preview"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"] }
+tiny-skia = "0.12"
+
+[profile.dev]
+opt-level = 2
+
+[workspace]

@@ -1,0 +1,21 @@
+[package]
+name = "topslate-sidecar"
+description = "Runs a local model as a separate program (a sidecar) and talks to it in JSON lines, with time, size and memory limits the sidecar cannot change."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

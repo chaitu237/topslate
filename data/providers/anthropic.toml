@@ -1,0 +1,37 @@
+# Anthropic (Claude), for the agent. Prices are US dollars per million tokens, written as text so they
+# are read exactly. Read on 2026-11-14 from platform.claude.com/docs/en/about-claude/pricing and
+# /docs/en/models/overview; the model names are the "Claude API ID" column. Where a price depends on
+# the prompt (Haiku 5.5 costs more above 100,000 tokens), the higher one is used, so a cost is never
+# under-counted. No other price here comes from anywhere else.
+name = "anthropic"
+base_url = "https://api.anthropic.com/"
+# The Keychain name the key is kept under (`topslate key set anthropic`).
+key_name = "anthropic_api_key"
+# Sent with every request: the API refuses a request without it. The docs' own examples use this.
+api_version = "2026-10-21"
+read_on = "2026-11-14"
+# The most one answer may hold. Thinking counts against it, so it is generous.
+max_tokens = 8192
+
+# The first is the one used when none is chosen.
+[[model]]
+model = "claude-sonnet-5-5"
+price_in_per_million = "2.00"
+price_out_per_million = "10.00"
+seconds = 30
+requests_per_minute = 0
+
+[[model]]
+model = "claude-haiku-5-5"
+# $0.10 and $0.50 for prompts up to 100,000 tokens, $0.50 and $2.50 above: the higher.
+price_in_per_million = "0.50"
+price_out_per_million = "2.50"
+seconds = 15
+requests_per_minute = 0
+
+[[model]]
+model = "claude-opus-5-5"
+price_in_per_million = "4.00"
+price_out_per_million = "20.00"
+seconds = 45
+requests_per_minute = 0

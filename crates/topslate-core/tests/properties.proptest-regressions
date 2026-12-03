@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 66753c38eebb10d275452ef9bbff4a0eed5677ed4bd85985ca003f6d0120c8c6 # shrinks to ops = [Op { kind: 1, pick: 6760645813866815065, amount_ms: 592514, text: "" }, Op { kind: 4, pick: 321897181130432478, amount_ms: 0, text: "" }, Op { kind: 4, pick: 5208557584773542525, amount_ms: 0, text: "" }, Op { kind: 5, pick: 16077964625340885984, amount_ms: 1200, text: "" }, Op { kind: 12, pick: 7416282282798555676, amount_ms: 0, text: "" }, Op { kind: 2, pick: 1411189018355787806, amount_ms: 987, text: "" }]
+cc 9e56cde5f52a0940b43d70e02d99de359a31a77d596daff439eec5e5addf8155 # shrinks to ops = [Op { kind: 12, pick: 4974272244220295588, amount_ms: 0, text: "" }, Op { kind: 0, pick: 1303629328550857201, amount_ms: 0, text: "" }, Op { kind: 6, pick: 869075319723450565, amount_ms: 532617, text: "" }, Op { kind: 3, pick: 19681447885723549, amount_ms: 0, text: "" }, Op { kind: 1, pick: 6185153507049145229, amount_ms: 485166, text: "" }, Op { kind: 0, pick: 2940792150337426536, amount_ms: 0, text: "" }, Op { kind: 12, pick: 192999183262509229, amount_ms: 0, text: "" }, Op { kind: 2, pick: 2481196339854875508, amount_ms: 113634, text: "" }, Op { kind: 0, pick: 87584969347537, amount_ms: 0, text: "" }]

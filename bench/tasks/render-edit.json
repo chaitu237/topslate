@@ -1,0 +1,9 @@
+{
+  "id": "render-edit",
+  "title": "Render after changing one scene's camera move",
+  "description": "Each run changes the first scene's camera move to a different one, so exactly one scene piece is drawn again.",
+  "kind": "render",
+  "before_each": "edit_camera",
+  "spec": "samples/batteries-80s.video.spec.md",
+  "preset": "landscape-1080"
+}

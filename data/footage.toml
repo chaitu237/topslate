@@ -1,0 +1,29 @@
+# Hearing the words of the creator's own videos (`topslate transcribe`).
+
+[transcribe]
+# The local recogniser used unless another is named (a sidecar from `data/sidecars.toml`).
+recogniser = "whisper-small"
+
+# A long video is heard in pieces of about this many seconds, so that one piece fits a sidecar's
+# time limit and a mistake in one piece cannot shift the times of the rest.
+piece_seconds = 120
+
+# Each piece ends at the quietest moment within this many seconds either side of that length, so a
+# piece does not end in the middle of a word.
+search_seconds = 15
+
+# Showing a wide video in a 9:16 frame (`reframe`): the window follows the subject.
+[reframe]
+# How often the picture is looked at to find the subject, in times a second.
+samples_per_second = 5
+
+# The width, in pixels, of the small copy of the picture that is looked at.
+sample_width = 96
+
+# The most the window moves in a second, in thousandths of the picture's width. Slow on purpose:
+# a window that chases every movement is worse to watch than one that lags a little.
+speed_per_second = 150
+
+# The window stays where it is while the subject is within this far of its centre, in
+# thousandths of the picture's width, so small movements do not move it.
+dead_zone = 50

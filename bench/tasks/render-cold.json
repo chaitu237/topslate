@@ -1,0 +1,9 @@
+{
+  "id": "render-cold",
+  "title": "Cold render of the 12-scene sample: 12 pictures, 12 voices, music, captions; 1080p, 24 fps, 73.2 s",
+  "description": "The project is built once, then each run deletes the kept scene pieces and renders from nothing.",
+  "kind": "render",
+  "before_each": "clear_segments",
+  "spec": "samples/batteries-80s.video.spec.md",
+  "preset": "landscape-1080"
+}

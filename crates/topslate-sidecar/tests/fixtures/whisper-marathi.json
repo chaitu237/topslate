@@ -1,0 +1,406 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/chaitanyadawkhar/Library/Application Support/TopSlate/models/ggml-small.bin",
+		"language": "mr",
+		"translate": false
+	},
+	"result": {
+		"language": "mr"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,130"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 130
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,130",
+				"to": "00:00:00,700"
+			},
+			"offsets": {
+				"from": 130,
+				"to": 700
+			},
+			"text": " आज्जी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,700",
+				"to": "00:00:01,220"
+			},
+			"offsets": {
+				"from": 700,
+				"to": 1220
+			},
+			"text": " प्रतेक"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,220",
+				"to": "00:00:01,650"
+			},
+			"offsets": {
+				"from": 1220,
+				"to": 1650
+			},
+			"text": " लित्यम"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,650",
+				"to": "00:00:01,960"
+			},
+			"offsets": {
+				"from": 1650,
+				"to": 1960
+			},
+			"text": " आयन"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,960",
+				"to": "00:00:02,660"
+			},
+			"offsets": {
+				"from": 1960,
+				"to": 2660
+			},
+			"text": " बाटरी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,660",
+				"to": "00:00:03,000"
+			},
+			"offsets": {
+				"from": 2660,
+				"to": 3000
+			},
+			"text": " तीचे"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,000",
+				"to": "00:00:03,560"
+			},
+			"offsets": {
+				"from": 3000,
+				"to": 3560
+			},
+			"text": " आयन"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,560",
+				"to": "00:00:03,770"
+			},
+			"offsets": {
+				"from": 3560,
+				"to": 3770
+			},
+			"text": " एका"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,770",
+				"to": "00:00:04,260"
+			},
+			"offsets": {
+				"from": 3770,
+				"to": 4260
+			},
+			"text": " जोलन्षील"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,260",
+				"to": "00:00:04,670"
+			},
+			"offsets": {
+				"from": 4260,
+				"to": 4670
+			},
+			"text": " द्रवात"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,670",
+				"to": "00:00:05,040"
+			},
+			"offsets": {
+				"from": 4670,
+				"to": 5040
+			},
+			"text": " नहां"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,040",
+				"to": "00:00:06,000"
+			},
+			"offsets": {
+				"from": 5040,
+				"to": 6000
+			},
+			"text": " लवते."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,000",
+				"to": "00:00:06,700"
+			},
+			"offsets": {
+				"from": 6000,
+				"to": 6700
+			},
+			"text": " \"SOLID"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,700",
+				"to": "00:00:07,260"
+			},
+			"offsets": {
+				"from": 6700,
+				"to": 7260
+			},
+			"text": " STATE"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,260",
+				"to": "00:00:08,000"
+			},
+			"offsets": {
+				"from": 7260,
+				"to": 8000
+			},
+			"text": " CELLS\""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,000",
+				"to": "00:00:08,210"
+			},
+			"offsets": {
+				"from": 8000,
+				"to": 8210
+			},
+			"text": " ता"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,210",
+				"to": "00:00:09,000"
+			},
+			"offsets": {
+				"from": 8210,
+				"to": 9000
+			},
+			"text": " द्रवाचा"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,000",
+				"to": "00:00:09,310"
+			},
+			"offsets": {
+				"from": 9000,
+				"to": 9310
+			},
+			"text": " जागी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,310",
+				"to": "00:00:10,300"
+			},
+			"offsets": {
+				"from": 9310,
+				"to": 10300
+			},
+			"text": " गंबदार्ताचा"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,300",
+				"to": "00:00:10,660"
+			},
+			"offsets": {
+				"from": 10300,
+				"to": 10660
+			},
+			"text": " पातर"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,660",
+				"to": "00:00:12,000"
+			},
+			"offsets": {
+				"from": 10660,
+				"to": 12000
+			},
+			"text": " थर्वापरतात."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,000",
+				"to": "00:00:12,980"
+			},
+			"offsets": {
+				"from": 12000,
+				"to": 12980
+			},
+			"text": " कल्पना"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,980",
+				"to": "00:00:13,760"
+			},
+			"offsets": {
+				"from": 12980,
+				"to": 13760
+			},
+			"text": " सादिया"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,760",
+				"to": "00:00:14,160"
+			},
+			"offsets": {
+				"from": 13760,
+				"to": 14160
+			},
+			"text": " है,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,160",
+				"to": "00:00:14,560"
+			},
+			"offsets": {
+				"from": 14160,
+				"to": 14560
+			},
+			"text": " करने"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,560",
+				"to": "00:00:15,000"
+			},
+			"offsets": {
+				"from": 14560,
+				"to": 15000
+			},
+			"text": " साथी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,000",
+				"to": "00:00:15,660"
+			},
+			"offsets": {
+				"from": 15000,
+				"to": 15660
+			},
+			"text": " द्रव"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,660",
+				"to": "00:00:16,080"
+			},
+			"offsets": {
+				"from": 15660,
+				"to": 16080
+			},
+			"text": " नहीं"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,080",
+				"to": "00:00:16,480"
+			},
+			"offsets": {
+				"from": 16080,
+				"to": 16480
+			},
+			"text": " अनी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,480",
+				"to": "00:00:16,980"
+			},
+			"offsets": {
+				"from": 16480,
+				"to": 16980
+			},
+			"text": " जरने"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,980",
+				"to": "00:00:17,450"
+			},
+			"offsets": {
+				"from": 16980,
+				"to": 17450
+			},
+			"text": " साथी"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,450",
+				"to": "00:00:17,680"
+			},
+			"offsets": {
+				"from": 17450,
+				"to": 17680
+			},
+			"text": " ही"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,680",
+				"to": "00:00:18,000"
+			},
+			"offsets": {
+				"from": 17680,
+				"to": 18000
+			},
+			"text": " कमी."
+		}
+	]
+}

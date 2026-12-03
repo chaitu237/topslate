@@ -1,0 +1,67 @@
+# The model registry: the local models this program knows, with what each may be used for.
+#
+# An entry is added only after its licence was read on the model's own page, on the date written
+# here. A model whose licence does not allow commercial use is not registered at all. Nothing in
+# this file downloads anything: `get` tells a person where the file comes from, and
+# `topslate models check FILE` tells them whether the file they have is the one described here.
+#
+# [[model]]
+# name = "example-voice"              # lower-case letters, digits and `-`
+# purpose = "speech"                  # speech, transcribe, text or pictures
+# languages = ["hi", "mr"]
+# licence = "Apache-2.0"              # the SPDX name
+# licence_url = "https://..."         # the page the licence was read on
+# licence_read = "2026-11-14"         # the day it was read
+# commercial_use = true               # false is refused: such a model is not registered
+# gated = false                       # true when the publisher asks for an account or an agreement
+# bytes = 123456789                   # the size of the file
+# sha256 = "..."                      # 64 hex digits
+# get = "Where a person gets the file, in a sentence."
+#
+# Each model is added by the task that first uses it, after its page is read.
+
+# F3, 2026-11-15. The licence of the weights is OpenAI's (MIT, github.com/openai/whisper LICENSE);
+# the ggml conversion's page (huggingface.co/ggerganov/whisper.cpp) also shows MIT. Size and SHA-256
+# read from that page's file list; downloaded with the owner's yes and the hash checked.
+[[model]]
+name = "whisper-ggml-small"
+purpose = "transcribe"
+languages = ["hi", "mr", "en"]
+licence = "MIT"
+licence_url = "https://github.com/openai/whisper/blob/main/LICENSE"
+licence_read = "2026-11-15"
+commercial_use = true
+gated = false
+bytes = 487601967
+sha256 = "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"
+get = "Download ggml-small.bin from https://huggingface.co/ggerganov/whisper.cpp into ~/Library/Application Support/TopSlate/models/ (488 MB)."
+
+# F2b, 2026-11-15. Read on its own page: Apache-2.0, gated (the owner accepted its conditions with
+# their own account). Size and SHA-256 from Hugging Face's file list, checked equal after download.
+[[model]]
+name = "indic-parler-tts"
+purpose = "speech"
+languages = ["hi", "mr", "en"]
+licence = "Apache-2.0"
+licence_url = "https://huggingface.co/ai4bharat/indic-parler-tts"
+licence_read = "2026-11-15"
+commercial_use = true
+gated = true
+bytes = 3751321772
+sha256 = "c68daecb60f80c8f1faf0a6d2e6ddd6de8e224fb19750f3e9a33bca43c552c90"
+get = "Accept the conditions at https://huggingface.co/ai4bharat/indic-parler-tts with your own account, then download it as tools/parler/README.md says (3.75 GB)."
+
+# F6, 2026-11-15. Read on its own page: Apache-2.0, not gated, "100+ languages and dialects".
+# Size and SHA-256 from the GGUF repository's file list; downloaded with the owner's yes.
+[[model]]
+name = "qwen3-8b-q4-k-m"
+purpose = "text"
+languages = ["en", "hi", "mr"]
+licence = "Apache-2.0"
+licence_url = "https://huggingface.co/Qwen/Qwen3-8B-GGUF/blob/main/LICENSE"
+licence_read = "2026-11-15"
+commercial_use = true
+gated = false
+bytes = 5027783488
+sha256 = "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+get = "Download Qwen3-8B-Q4_K_M.gguf from https://huggingface.co/Qwen/Qwen3-8B-GGUF into ~/Library/Application Support/TopSlate/models/ (5.0 GB), and serve it with llama-server as docs/guide/local-text.md says."

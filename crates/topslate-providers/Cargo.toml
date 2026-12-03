@@ -1,0 +1,33 @@
+[package]
+name = "topslate-providers"
+description = "AI capabilities behind traits: pictures, speech, transcription, music, research, structured text. Gemini first; stand-ins for tests."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+topslate-media = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+reqwest = { workspace = true }
+url = { workspace = true }
+topslate-secrets = { workspace = true }
+topslate-sidecar = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tiny-skia = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+wiremock = { workspace = true }
+
+[lints]
+workspace = true

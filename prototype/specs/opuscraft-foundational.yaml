@@ -1,0 +1,165 @@
+# OpusCraft Studio — Foundational Architecture & Schema Specification
+# Version: 1.0.0
+# Canonical Source-of-Truth Contract: video.spec.md
+
+apiVersion: opuscraft.studio/v1
+kind: FoundationalStudioSpecification
+metadata:
+  name: opuscraft-studio-core
+  version: "1.0.0"
+  updatedAt: "2026-11-11"
+  summary: >
+    Declarative foundational YAML specification governing OpusCraft Studio's
+    Treadle lifecycle DAG scheduler, recipe-based app.json definitions,
+    RFC-style video.spec.md briefs, and 7-dimensional model-radar.json auto-discovery.
+
+sourceOfTruth:
+  canonicalPath: "./video.spec.md"
+  templatePath: "./specs/templates/video.spec.md"
+  digestAlgorithm: "sha256"
+  invalidationPolicy:
+    onSpecMutation: "invalidate_downstream_from_research"
+    requireDigestMatchAtHumanApproval: true
+    requireOriginalCreatorThesisMinChars: 15
+
+treadleLifecycleDag:
+  engineCrate: "crates/opuscraft-scheduler"
+  pattern: "treadle_persistent_resumable_dag"
+  guarantee: "acyclic_topological_kahn"
+  masterClockFlicksPerSec: 705600000
+  nodes:
+    - id: cron_trigger
+      label: "01. Cron Trigger"
+      rustExecutor: "opuscraft_scheduler::dag::CronTriggerStage"
+      readsFromSpec:
+        - "schedule.cron"
+        - "schedule.timezone"
+        - "schedule.max_concurrent_runs"
+      emits: "CronWindowToken"
+      dependsOn: []
+
+    - id: research
+      label: "02. Autonomous Grounded Research"
+      rustExecutor: "opuscraft_scheduler::dag::ResearchStage"
+      readsFromSpec:
+        - "title"
+        - "creator_thesis"
+        - "scenes"
+      emits: "ResearchArtifact"
+      dependsOn:
+        - cron_trigger
+
+    - id: human_approval
+      label: "03. Human Approval Checkpoint"
+      rustExecutor: "opuscraft_scheduler::dag::HumanApprovalStage"
+      suspensionBehavior: "suspend_until_approved_in_video_spec_md"
+      readsFromSpec:
+        - "human_approval.require_human_signoff"
+        - "human_approval.status"
+        - "human_approval.reviewer"
+        - "human_approval.approved_spec_sha256"
+      emits: "SignedApprovalTicket"
+      dependsOn:
+        - research
+
+    - id: render
+      label: "04. Stateless Flicks Render & C2PA Signing"
+      rustExecutor: "opuscraft_scheduler::dag::RenderStage"
+      vramCeilingRatio: 0.85
+      readsFromSpec:
+        - "render.fps"
+        - "render.primary_aspect_ratio"
+        - "render.secondary_aspect_ratio"
+        - "render.target_lufs"
+        - "render.c2pa_manifest_v2_4"
+        - "render.contains_synthetic_media"
+      emits: "RenderArtifact"
+      dependsOn:
+        - human_approval
+
+    - id: multi_platform_publisher
+      label: "05. Multi-Platform Publisher"
+      rustExecutor: "opuscraft_scheduler::dag::MultiPlatformPublisherStage"
+      oauthConcurrencyGuard: "singleflight_keyring_vault"
+      readsFromSpec:
+        - "target_platforms"
+        - "render.contains_synthetic_media"
+      emits: "Vec<PlatformPublishReceipt>"
+      dependsOn:
+        - render
+
+schemas:
+  appRecipe:
+    schemaFile: "./specs/schemas/app.schema.json"
+    exampleFile: "./specs/examples/documentary-shorts.app.json"
+    purpose: >
+      Declarative recipe-based studio app definition binding a Treadle DAG schedule,
+      camera & motion-graphic presets, MemoryGovernor hardware rules, and platform
+      publishing targets to a reusable content format.
+    requiredRootFields:
+      - schemaVersion
+      - recipeId
+      - name
+      - category
+      - sourceOfTruth
+      - treadlePipeline
+      - timelineDefaults
+      - modelRouting
+      - compliance
+      - publishers
+
+  videoSpecRfc:
+    templateFile: "./specs/templates/video.spec.md"
+    activeInstance: "./video.spec.md"
+    purpose: >
+      Human-readable, Git-versioned RFC Markdown document with YAML frontmatter
+      acting as the authoritative brief, scene Q-Map, and approval ledger.
+    requiredFrontmatterFields:
+      - rfc_id
+      - schema_version
+      - project_id
+      - title
+      - recipe_ref
+      - model_radar_profile
+      - creator_thesis
+      - schedule
+      - human_approval
+      - render
+      - target_platforms
+      - scenes
+
+  modelRadar7D:
+    schemaFile: "./specs/schemas/model-radar.schema.json"
+    registryFile: "./specs/model-radar.json"
+    purpose: >
+      Dynamic 7-dimensional telemetry and auto-discovery matrix for ranking local
+      Safetensors/GGUF weights and cloud multimodal APIs across hardware tiers.
+    dimensions:
+      - key: qualityFidelity
+        label: "Perceptual Quality & Fidelity"
+        range: [0, 100]
+        defaultWeight: 0.22
+      - key: temporalPromptAdherence
+        label: "Temporal & Prompt Adherence"
+        range: [0, 100]
+        defaultWeight: 0.18
+      - key: vramEfficiency
+        label: "VRAM & Quantization Efficiency"
+        range: [0, 100]
+        defaultWeight: 0.16
+      - key: latencyThroughput
+        label: "Throughput & RTF Latency"
+        range: [0, 100]
+        defaultWeight: 0.12
+      - key: licenseCommercialSafety
+        label: "Commercial License & Pickle-Free Safety"
+        range: [0, 100]
+        defaultWeight: 0.12
+      - key: costEfficiency
+        label: "Zero-Credit / FinOps Cost Efficiency"
+        range: [0, 100]
+        defaultWeight: 0.10
+      - key: ecosystemMaturity
+        label: "Rust / GGML / ONNX Worker Maturity"
+        range: [0, 100]
+        defaultWeight: 0.10

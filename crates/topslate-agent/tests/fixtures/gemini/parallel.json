@@ -1,0 +1,9 @@
+{
+  "id": "v1_fc_2", "status": "completed",
+  "steps": [
+    { "type": "model_output", "content": [{ "type": "text", "text": "Let me look at two things." }] },
+    { "type": "function_call", "id": "fc_a", "name": "status", "arguments": { "project": "batteries.topslate" } },
+    { "type": "function_call", "id": "fc_b", "name": "estimate", "arguments": { "project": "batteries.topslate", "stand_in": "priced" } }
+  ],
+  "usage": { "total_input_tokens": 1600, "total_output_tokens": 90 }
+}

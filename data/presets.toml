@@ -1,0 +1,65 @@
+# Export sizes and bit rates. Sizes must be even. Bit rates are in kilobits per second.
+
+[[preset]]
+name = "landscape-1080"
+width = 1920
+height = 1080
+aspect = "16:9"
+video_kbps = 8000
+audio_kbps = 192
+
+[[preset]]
+name = "landscape-2160"
+width = 3840
+height = 2160
+aspect = "16:9"
+video_kbps = 35000
+audio_kbps = 192
+
+[[preset]]
+name = "vertical-1080"
+width = 1080
+height = 1920
+aspect = "9:16"
+video_kbps = 8000
+audio_kbps = 192
+
+# Quick drafts: small and fast, for checking a cut before a full export.
+[[preset]]
+name = "draft-360"
+width = 640
+height = 360
+aspect = "16:9"
+video_kbps = 1000
+audio_kbps = 128
+
+[[preset]]
+name = "draft-360-vertical"
+width = 360
+height = 640
+aspect = "9:16"
+video_kbps = 1000
+audio_kbps = 128
+
+# Moj and ShareChat (task F5). Read 2026-11-15 on each platform's own pages; anything they do not
+# publish is said so, and the 9:16 default is used for it (the size here, and the vertical safe
+# area of data/captions.toml for captions and callouts). The bit rate is lower than vertical-1080 so
+# a longer video fits ShareChat's limit: at 4 Mb/s, 50 MB holds about 95 seconds.
+[[preset]]
+name = "moj-vertical"
+width = 1080
+height = 1920
+aspect = "9:16"
+video_kbps = 4000
+audio_kbps = 128
+source = "Moj (https://help.mojapp.in, read 2026-11-15): its own help pages hold only policies; size, length, file limit and button areas are not published. 9:16 default used."
+
+[[preset]]
+name = "sharechat-vertical"
+width = 1080
+height = 1920
+aspect = "9:16"
+video_kbps = 4000
+audio_kbps = 128
+max_bytes = 50000000
+source = "ShareChat (https://sharechat.com/faq/4/53, read 2026-11-15): maximum upload 50 MB, no limit on length. Size, aspect and button areas are not published. 9:16 default used."

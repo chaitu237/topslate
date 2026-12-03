@@ -1,0 +1,4 @@
+Research the topic below for a documentary video.
+Topic: {topic}
+The video will argue: {thesis}
+Answer in short factual paragraphs, one claim to a sentence. Use current, checkable facts and cite a source for each claim. Include evidence that complicates the argument as well as evidence that supports it.

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opuscraft.studio/schemas/v1/model-radar.schema.json",
+  "title": "OpusCraft Studio 7-Dimensional Model Auto-Discovery Radar (model-radar.json)",
+  "description": "Schema governing dynamic 7-dimensional scoring, weight profiles, and discovery feeds for local Safetensors/GGUF models and cloud multimodal endpoints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "discoverySources",
+    "dimensions",
+    "weightProfiles",
+    "models"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "discoverySources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "endpoint", "pollIntervalMinutes", "requirePickleFree"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "endpoint": { "type": "string", "format": "uri" },
+          "pollIntervalMinutes": { "type": "integer", "minimum": 15 },
+          "requirePickleFree": { "type": "boolean" }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "label", "unit", "higherIsBetter"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "qualityFidelity",
+              "temporalPromptAdherence",
+              "vramEfficiency",
+              "latencyThroughput",
+              "licenseCommercialSafety",
+              "costEfficiency",
+              "ecosystemMaturity"
+            ]
+          },
+          "label": { "type": "string" },
+          "unit": { "type": "string" },
+          "higherIsBetter": { "type": "boolean" }
+        }
+      }
+    },
+    "weightProfiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "description", "weights"],
+        "properties": {
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "weights": { "$ref": "#/$defs/dimensionWeights" }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "modality",
+          "execution",
+          "format",
+          "minVramGb",
+          "license",
+          "discoveredFrom",
+          "scores7d"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "modality": {
+            "type": "string",
+            "enum": ["video", "image", "stt", "tts", "music_sfx", "vfx_3d"]
+          },
+          "execution": {
+            "type": "string",
+            "enum": ["local_weights", "cloud_api"]
+          },
+          "format": {
+            "type": "string",
+            "enum": ["safetensors", "gguf", "onnx", "managed_https"]
+          },
+          "minVramGb": {
+            "type": "number",
+            "minimum": 0
+          },
+          "license": { "type": "string" },
+          "discoveredFrom": { "type": "string" },
+          "autoPromoteAbove": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "scores7d": { "$ref": "#/$defs/dimensionScores" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimensionScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualityFidelity",
+        "temporalPromptAdherence",
+        "vramEfficiency",
+        "latencyThroughput",
+        "licenseCommercialSafety",
+        "costEfficiency",
+        "ecosystemMaturity"
+      ],
+      "properties": {
+        "qualityFidelity": { "type": "number", "minimum": 0, "maximum": 100 },
+        "temporalPromptAdherence": { "type": "number", "minimum": 0, "maximum": 100 },
+        "vramEfficiency": { "type": "number", "minimum": 0, "maximum": 100 },
+        "latencyThroughput": { "type": "number", "minimum": 0, "maximum": 100 },
+        "licenseCommercialSafety": { "type": "number", "minimum": 0, "maximum": 100 },
+        "costEfficiency": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ecosystemMaturity": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "dimensionWeights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualityFidelity",
+        "temporalPromptAdherence",
+        "vramEfficiency",
+        "latencyThroughput",
+        "licenseCommercialSafety",
+        "costEfficiency",
+        "ecosystemMaturity"
+      ],
+      "properties": {
+        "qualityFidelity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "temporalPromptAdherence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "vramEfficiency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "latencyThroughput": { "type": "number", "minimum": 0, "maximum": 1 },
+        "licenseCommercialSafety": { "type": "number", "minimum": 0, "maximum": 1 },
+        "costEfficiency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ecosystemMaturity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

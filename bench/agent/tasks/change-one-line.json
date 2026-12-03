@@ -1,0 +1,27 @@
+{
+  "name": "change-one-line",
+  "description": "Edit one line of the script and see what it would cost: one scene's work, not the whole video.",
+  "spec": "spec/examples/explainer-english.video.spec.md",
+  "level": 2,
+  "max_approve": "1.00",
+  "setup": { "build": true },
+  "requests": [{ "say": "In the first scene, say that a heat pump burns nothing instead of 'does not burn anything'." }],
+  "model": [
+    { "call": "spec_read", "args": { "project": "." } },
+    {
+      "call": "spec_write",
+      "args": {
+        "project": ".",
+        "content": { "$spec_replace": ["A heat pump does not burn anything to make heat.", "A heat pump burns nothing to make heat."] }
+      }
+    },
+    { "call": "estimate", "args": { "project": ".", "stand_in": "priced" } },
+    { "say": "Done. Only the first scene needs to be made again." }
+  ],
+  "expect": {
+    "outcomes": ["done"],
+    "spec_lines_changed": 1,
+    "estimate_total_between": [1, 100000],
+    "model_answers_unused": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "v1_fc_3", "status": "completed",
+  "steps": [
+    { "type": "thought", "signature": "b3RoZXItb3BhcXVl" },
+    { "type": "model_output", "content": [{ "type": "text", "text": "The project has four scenes." }] }
+  ],
+  "usage": { "total_input_tokens": 1800, "total_output_tokens": 12, "total_thought_tokens": 30 }
+}

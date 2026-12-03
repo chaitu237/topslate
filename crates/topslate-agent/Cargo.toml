@@ -1,0 +1,31 @@
+[package]
+name = "topslate-agent"
+description = "A model-agnostic tool-calling loop over TopSlate's tools: plan, act, observe, with a step limit, a model budget and a refusal that ends the run."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+topslate-core = { workspace = true }
+topslate-data = { workspace = true }
+topslate-mcp = { workspace = true }
+topslate-policy = { workspace = true }
+topslate-providers = { workspace = true }
+topslate-secrets = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+wiremock = { workspace = true }
+topslate-spec = { workspace = true }
+topslate-store = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

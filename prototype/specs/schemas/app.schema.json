@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opuscraft.studio/schemas/v1/app.schema.json",
+  "title": "OpusCraft Studio Recipe App Definition (app.json)",
+  "description": "Declarative recipe-based studio pipeline schema binding video.spec.md to the Treadle scheduler, MemoryGovernor model routing, Flicks compositor defaults, and multi-platform publishers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recipeId",
+    "name",
+    "description",
+    "category",
+    "sourceOfTruth",
+    "treadlePipeline",
+    "timelineDefaults",
+    "modelRouting",
+    "compliance",
+    "publishers"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "recipeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{3,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "science_documentary",
+        "investigative_explainer",
+        "product_launch_essay",
+        "daily_news_briefing",
+        "multilingual_regional_short"
+      ]
+    },
+    "sourceOfTruth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["specPath", "digestAlgorithm", "invalidateOnMutation"],
+      "properties": {
+        "specPath": {
+          "type": "string",
+          "const": "./video.spec.md"
+        },
+        "rfcTemplatePath": {
+          "type": "string",
+          "default": "./specs/templates/video.spec.md"
+        },
+        "digestAlgorithm": {
+          "type": "string",
+          "enum": ["sha256"]
+        },
+        "invalidateOnMutation": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "treadlePipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "defaultCron", "stages", "humanGatePolicy"],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "const": "treadle"
+        },
+        "defaultCron": {
+          "type": "string"
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "enum": [
+              "cron_trigger",
+              "research",
+              "human_approval",
+              "render",
+              "multi_platform_publisher"
+            ]
+          }
+        },
+        "humanGatePolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requiredBeforeRender", "timeoutHours", "notifyChannels"],
+          "properties": {
+            "requiredBeforeRender": { "type": "boolean" },
+            "timeoutHours": { "type": "integer", "minimum": 1, "maximum": 168 },
+            "notifyChannels": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "timelineDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flicksPerSecond",
+        "fps",
+        "primaryAspectRatio",
+        "defaultOpuscarStyle",
+        "defaultCameraRig",
+        "captionStyle",
+        "audioTargetLufs",
+        "sidechainDuckDb"
+      ],
+      "properties": {
+        "flicksPerSecond": { "type": "integer", "const": 705600000 },
+        "fps": { "type": "integer", "enum": [24, 30, 60] },
+        "primaryAspectRatio": { "type": "string", "enum": ["16:9", "9:16"] },
+        "secondaryAspectRatio": { "type": "string", "enum": ["16:9", "9:16"] },
+        "defaultOpuscarStyle": {
+          "type": "string",
+          "enum": [
+            "documentary_evidence",
+            "editorial_kinetic",
+            "blueprint_technical",
+            "archival_dither",
+            "data_motion",
+            "minimal_architectural"
+          ]
+        },
+        "defaultCameraRig": {
+          "type": "string",
+          "enum": [
+            "low_angle_24mm",
+            "ots_50mm",
+            "closeup_85mm",
+            "push_in_35mm",
+            "birds_eye_18mm",
+            "dutch_28mm"
+          ]
+        },
+        "captionStyle": {
+          "type": "string",
+          "enum": [
+            "kinetic_highlight",
+            "doc_lower_third",
+            "editorial_clean",
+            "subtitle_minimal"
+          ]
+        },
+        "audioTargetLufs": { "type": "integer", "enum": [-14, -16] },
+        "sidechainDuckDb": { "type": "number", "minimum": -24, "maximum": -3 }
+      }
+    },
+    "modelRouting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radarPath", "profileId", "vramCeilingRatio", "minimumCompositeScore"],
+      "properties": {
+        "radarPath": { "type": "string", "const": "./specs/model-radar.json" },
+        "profileId": { "type": "string" },
+        "vramCeilingRatio": { "type": "number", "minimum": 0.5, "maximum": 0.9 },
+        "minimumCompositeScore": { "type": "number", "minimum": 50, "maximum": 100 },
+        "requirePickleFreeWeights": { "type": "boolean", "default": true }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["c2paVersion", "autoClassifySyntheticSgi", "shortsMaxDurationSec"],
+      "properties": {
+        "c2paVersion": { "type": "string", "const": "2.4" },
+        "autoClassifySyntheticSgi": { "type": "boolean" },
+        "shortsMaxDurationSec": { "type": "integer", "maximum": 180 }
+      }
+    },
+    "multimodalCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageGenerationEditModel": { "type": "string" },
+        "videoAndImageAnimationModel": { "type": "string" },
+        "musicClipModel": { "type": "string" },
+        "musicFullTrackModel": { "type": "string" },
+        "micTranscriptionModel": { "type": "string" },
+        "voiceoverTtsModel": { "type": "string" },
+        "copilotChatModels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "soundstage3dEngine": { "type": "string" }
+      }
+    },
+    "publishers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "enabled", "credentialHandle"],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": ["youtube", "instagram_reels", "x_video"]
+          },
+          "enabled": { "type": "boolean" },
+          "credentialHandle": {
+            "type": "string",
+            "pattern": "^secret://keyring_[a-z0-9_]+$"
+          },
+          "postUploadHook": { "type": "string" }
+        }
+      }
+    },
+    "generativeCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageGenerationModel": { "type": "string" },
+        "videoGenerationModel": { "type": "string" },
+        "musicClipModel": { "type": "string" },
+        "musicProModel": { "type": "string" },
+        "audioTranscribeModel": { "type": "string" },
+        "copilotModels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "soundstage3dEnabled": { "type": "boolean" }
+      }
+    }
+  }
+}

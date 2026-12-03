@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "recorded",
+  "date": "2026-11-13",
+  "source": "docs/phases/phase-b-exit.md and docs/plan/PROGRESS.md, B7 final run",
+  "engine": {
+    "label": "studio (this repository), real provider",
+    "commit": "06f6afd",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "load_1m_start": 2.7
+  },
+  "tasks": [
+    {
+      "id": "edit-real-provider",
+      "title": "One narration line reworded with the real provider: 3 jobs remade, 34 reused, $0.0584",
+      "recorded": {
+        "wall_s": 27.9,
+        "max_rss_mb": 189,
+        "sys_s": 0.71
+      }
+    }
+  ],
+  "note": "the picture call took 25.7 s of the 27.9 s; the re-render took about 2.2 s"
+}

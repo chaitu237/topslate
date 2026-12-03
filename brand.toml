@@ -1,0 +1,5 @@
+display_name = "TopSlate"
+binary_name = "topslate"
+bundle_id = "io.github.chaitu237.topslate"
+project_extension = "topslate"
+keychain_service = "io.github.chaitu237.topslate"

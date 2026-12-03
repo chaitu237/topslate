@@ -1,0 +1,5 @@
+{
+  "id": "chatcmpl-t3", "object": "chat.completion", "model": "m",
+  "choices": [{ "index": 0, "message": { "role": "assistant", "content": "The project has four scenes." }, "finish_reason": "stop" }],
+  "usage": { "prompt_tokens": 1800, "completion_tokens": 12, "total_tokens": 1812 }
+}
