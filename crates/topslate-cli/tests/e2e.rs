@@ -19,10 +19,18 @@ fn helper_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/ffmpeg/out/bin")
 }
 
+/// A sidecars folder of this test run's own. `topslate doctor` starts each sidecar, and starting the
+/// Indic voice writes its script there, never into the person's `~/Library/Application Support/...`.
+fn own_sidecars() -> &'static std::path::Path {
+    static DIR: std::sync::OnceLock<tempfile::TempDir> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| tempfile::tempdir().unwrap()).path()
+}
+
 fn studio() -> Command {
     let mut command = assert_cmd::cargo::cargo_bin_cmd!("topslate");
     command
         .env("TOPSLATE_FFMPEG_DIR", helper_dir())
+        .env("TOPSLATE_SIDECARS_DIR", own_sidecars())
         .env("TOPSLATE_KEYCHAIN", "off")
         .timeout(Duration::from_secs(300));
     command
