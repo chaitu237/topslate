@@ -22,12 +22,20 @@ fn studio() -> PathBuf {
     PathBuf::from(env!("CARGO_BIN_EXE_topslate"))
 }
 
+/// A sidecars folder of this test run's own. `topslate doctor` starts each sidecar, and starting the
+/// Indic voice writes its script there, never into the person's `~/Library/Application Support/...`.
+fn own_sidecars() -> &'static std::path::Path {
+    static DIR: std::sync::OnceLock<tempfile::TempDir> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| tempfile::tempdir().unwrap()).path()
+}
+
 fn api() -> Api {
     Api::new(studio())
         .with_env(
             "TOPSLATE_FFMPEG_DIR",
             &root().join("tools/ffmpeg/out/bin").to_string_lossy(),
         )
+        .with_env("TOPSLATE_SIDECARS_DIR", &own_sidecars().to_string_lossy())
         .with_env("TOPSLATE_KEYCHAIN", "off")
 }
 
@@ -379,6 +387,7 @@ fn the_health_checks_never_touch_the_keychain_even_when_it_is_on() {
             "TOPSLATE_FFMPEG_DIR",
             &root().join("tools/ffmpeg/out/bin").to_string_lossy(),
         )
+        .with_env("TOPSLATE_SIDECARS_DIR", &own_sidecars().to_string_lossy())
         .with_secrets(store);
     let health = api.health().unwrap();
     assert!(!health.checks.is_empty());

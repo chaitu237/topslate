@@ -16,6 +16,13 @@ const SIDECARS: [&str; 4] = [
     "stand-in-recogniser",
 ];
 
+/// A sidecars folder of this test run's own. Starting a sidecar (`doctor` starts each one) writes its
+/// script there, never into the person's `~/Library/Application Support/...`.
+fn own_sidecars() -> &'static Path {
+    static DIR: std::sync::OnceLock<tempfile::TempDir> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| tempfile::tempdir().unwrap()).path()
+}
+
 fn studio() -> Command {
     let mut command = assert_cmd::cargo::cargo_bin_cmd!("topslate");
     command
@@ -23,6 +30,7 @@ fn studio() -> Command {
             "TOPSLATE_FFMPEG_DIR",
             Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/ffmpeg/out/bin"),
         )
+        .env("TOPSLATE_SIDECARS_DIR", own_sidecars())
         .env("TOPSLATE_KEYCHAIN", "off")
         .timeout(Duration::from_secs(300));
     command
